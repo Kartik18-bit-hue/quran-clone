@@ -1,6 +1,8 @@
+import 'dart:convert' show json;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'dart:convert' show json;
+import 'package:string_similarity/string_similarity.dart';
 
 import 'surah_details.dart';
 
@@ -35,13 +37,41 @@ class _SurahListScreenState extends State<SurahListScreen> {
         return surahName.contains(query.toLowerCase());
       }).toList();
     });
+
+    if (filteredSurahData.isEmpty) {
+      ///do ai search here
+      List<Map<String, dynamic>> list = surahData.toList();
+      setState(() {
+        filteredSurahData = getSuggestions(query, list);
+      });
+    }
+    print(filteredSurahData);
+  }
+
+  List<Map<String, dynamic>> getSuggestions(
+      String query, List<Map<String, dynamic>> surahList) {
+    final List<Map<String, dynamic>> suggestions = [];
+
+    for (var data in surahList) {
+      final double similarity = data['name']
+          .toString()
+          .toLowerCase()
+          .similarityTo(query
+              .toLowerCase()); // Calculate similarity using Jaccard similarity.
+      if (similarity >= 0.3) {
+        // Adjust the threshold based on your desired similarity score.
+        suggestions.add(data);
+      }
+    }
+
+    return suggestions;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Surah List'),
+        title: const Text('Surah List'),
       ),
       body: Column(
         children: [
@@ -49,7 +79,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
             padding: const EdgeInsets.all(8.0),
             child: TextField(
               onChanged: _filterSurahs,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Search Surah',
                 prefixIcon: Icon(Icons.search),
               ),

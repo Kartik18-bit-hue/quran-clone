@@ -27,22 +27,25 @@ class SurahDetailsScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       verse['text'],
-                      textAlign: TextAlign.right,  // Align text to the right
-                      style: TextStyle(
+                      textAlign: TextAlign.right, // Align text to the right
+                      style: const TextStyle(
                         fontSize: 25,
-                        fontFamily: 'Amiri', // Replace font family name
+                        fontFamily: 'MeQuran2', // Replace font family name
                       ),
                     ),
                   ),
                 ),
                 subtitle: Align(
-                  alignment: Alignment.centerRight,  // Align verse number to the right
+                  alignment:
+                      Alignment.centerRight, // Align verse number to the right
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       'Verse ${verse['verse']}',
-                      textAlign: TextAlign.right,  // Align verse number text to the right
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      textAlign: TextAlign
+                          .right, // Align verse number text to the right
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),

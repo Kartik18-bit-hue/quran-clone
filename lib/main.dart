@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'surah/surah_list.dart';
 
 void main() async {
   await Hive.initFlutter();
-  await Hive.openBox<Map>('surahBox'); // Open the Hive box for storing Surah data
+  await Hive.openBox<Map>(
+      'surahBox'); // Open the Hive box for storing Surah data
   runApp(MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   @override
@@ -24,11 +24,13 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('QURAN TAJWEED'),
+        title: const Text('QURAN TAJWEED'),
       ),
       body: Center(
         child: ElevatedButton(
@@ -40,7 +42,7 @@ class MyHomePage extends StatelessWidget {
               ),
             );
           },
-          child: Text('Surah'),
+          child: const Text('View all Surah'),
         ),
       ),
     );
