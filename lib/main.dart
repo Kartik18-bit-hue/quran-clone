@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'surah/surah_list.dart';
 
 void main() async {
   await Hive.initFlutter();
-  await Hive.openBox<Map>('surahBox'); // Open the Hive box for storing Surah data
+  await Hive.openBox<Map>(
+      'surahBox'); // Open the Hive box for storing Surah data
   runApp(MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   @override
