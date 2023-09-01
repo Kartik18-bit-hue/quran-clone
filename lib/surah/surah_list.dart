@@ -157,28 +157,31 @@ class _SurahListScreenState extends State<SurahListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-            textAlign: TextAlign.start,
-            style: TextStyle(
-              color: tertiaryColor,
-              fontSize: 30,
-            ),
-            "Quran"),
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              primaryColor,
-              secondaryColor,
-            ],
-          ),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            primaryColor,
+            secondaryColor,
+          ],
         ),
-        child: Column(
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.transparent,
+          title: Text(
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                color: tertiaryColor,
+                fontSize: 30,
+              ),
+              "Quran"),
+        ),
+        body: Column(
           children: [
             const SizedBox(
               height: 40,
