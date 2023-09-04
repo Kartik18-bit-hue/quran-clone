@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-
+import 'bookmark/group.dart';
+import 'hive_manager.dart'; // Import your Hive manager file
 import 'surah/surah_list.dart';
+import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 
-void main() async {
-  await Hive.initFlutter();
-  await Hive.openBox<Map>(
-      'surahBox'); // Open the Hive box for storing Surah data
+Future<void> main() async {
+  Hive.initFlutter();
+
+  // Register the adapter
+  Hive.registerAdapter(BookmarkedVerseAdapter());
+
+  await openHiveBox(); // Call the openHiveBox function
+  await Hive.openBox<Map>('surahBox'); // Open the Hive box for storing Surah data
   runApp(MyApp());
 }
 
@@ -18,13 +24,13 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: const MyHomePage(),
+      home: MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
+  const MyHomePage({Key? key}); // Use 'Key?' instead of 'super.key'
 
   @override
   Widget build(BuildContext context) {
@@ -33,16 +39,33 @@ class MyHomePage extends StatelessWidget {
         title: const Text('QURAN TAJWEED'),
       ),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => SurahListScreen(),
-              ),
-            );
-          },
-          child: const Text('View all Surah'),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SurahListScreen(),
+                  ),
+                );
+              },
+              child: const Text('View all Surah'),
+            ),
+            SizedBox(height: 20), // Adding some spacing between buttons
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => groupBookmark(),
+                  ),
+                );
+              },
+              child: const Text('Bookmark'),
+            ),
+          ],
         ),
       ),
     );
