@@ -20,19 +20,22 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
       fields[0] as String,
       fields[1] as int,
       fields[2] as String,
+      fields[3] as int,
     );
   }
 
   @override
   void write(BinaryWriter writer, BookmarkedVerse obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
       ..write(obj.verse)
       ..writeByte(2)
-      ..write(obj.name);
+      ..write(obj.name)
+      ..writeByte(3)
+      ..write(obj.suraId);
   }
 
   @override

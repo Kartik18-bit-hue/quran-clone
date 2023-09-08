@@ -92,13 +92,16 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 return ListTile(
                   title: Text(filteredSurahData[index]['name']),
                   onTap: () {
-                   Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => SurahDetailsScreen(surah: filteredSurahData[index], verseIndex: 0,),
-                  ),
-                );
-
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SurahDetailsScreen(
+                          surah: filteredSurahData[index],
+                          verseIndex: 0,
+                          surahIndex: index + 1,
+                        ),
+                      ),
+                    );
                   },
                 );
               },

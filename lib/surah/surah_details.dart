@@ -11,14 +11,19 @@ import 'surah_list.dart';
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
   final int verseIndex; // Add this field to specify the verse to scroll to
-
-  SurahDetailsScreen({required this.surah, required this.verseIndex});
+  final int surahIndex;
+  const SurahDetailsScreen({
+    super.key,
+    required this.surah,
+    required this.verseIndex,
+    required this.surahIndex,
+  });
 
   @override
-  _SurahDetailsScreenState createState() => _SurahDetailsScreenState();
+  SurahDetailsScreenState createState() => SurahDetailsScreenState();
 }
 
-class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
+class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
@@ -47,7 +52,8 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
       BookmarkProvider bookmarkProvider) async {
     final verseText = verses[verseIndex]['text'];
     final verseVerse = verses[verseIndex]['verse'];
-    final bookmark = model.BookmarkedVerse(verseText, verseVerse, surahName);
+    final bookmark = model.BookmarkedVerse(
+        verseText, verseVerse, surahName, widget.surahIndex);
 
     final isBookmarked = isVerseBookmarked(verseIndex);
 

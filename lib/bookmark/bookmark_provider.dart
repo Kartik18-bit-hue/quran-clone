@@ -13,7 +13,9 @@ class BookmarkProvider extends ChangeNotifier {
     final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
     allBookmarkedVerses = box.values.toList();
     // Sort the bookmarked verses based on reference ID
-    allBookmarkedVerses.sort((a, b) => a.name.compareTo(b.name));
+    allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
+    allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
+
     notifyListeners();
   }
 
@@ -23,6 +25,8 @@ class BookmarkProvider extends ChangeNotifier {
     } else {
       allBookmarkedVerses.remove(data);
     }
+    allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
+    allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
     notifyListeners();
   }
 }

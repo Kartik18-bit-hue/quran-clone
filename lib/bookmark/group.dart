@@ -49,9 +49,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
         context,
         MaterialPageRoute(
           builder: (context) => SurahDetailsScreen(
-            surah: matchingSurah, // Pass the entire Surah data
-            verseIndex: bookmarkedVerse.verse, // Corrected
-          ),
+              surah: matchingSurah, // Pass the entire Surah data
+              verseIndex: bookmarkedVerse.verse, // Corrected
+              surahIndex: bookmarkedVerse.suraId),
         ),
       );
     } else {
