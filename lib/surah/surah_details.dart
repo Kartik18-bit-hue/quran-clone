@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/hive_manager.dart';
+
 import '../bookmark/group.dart';
 import 'surah_list.dart';
 
@@ -28,7 +31,7 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
         List.generate(verses.length, (index) => isVerseBookmarked(index));
 
     // Scroll to the specified verse when the screen loads
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       scrollToVerse(widget.verseIndex);
     });
   }
@@ -40,7 +43,8 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return box.values.any((bookmark) => bookmark.text == verseText);
   }
 
-  void toggleBookmark(int verseIndex, String surahName) async {
+  void toggleBookmark(int verseIndex, String surahName,
+      BookmarkProvider bookmarkProvider) async {
     final verseText = verses[verseIndex]['text'];
     final verseVerse = verses[verseIndex]['verse'];
     final bookmark = model.BookmarkedVerse(verseText, verseVerse, surahName);
@@ -54,11 +58,15 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
       if (indexToRemove >= 0) {
         removeBookmark(indexToRemove);
+        // remove from provider
+        bookmarkProvider.update(box.values.toList()[indexToRemove], false);
         // Show a red snackbar for deletion
         showSnackbar('Bookmark removed!', Colors.red);
       }
     } else {
       addBookmark(bookmark);
+      // add to provider
+      bookmarkProvider.update(bookmark, true);
       // Show a green snackbar for addition
       showSnackbar('Bookmark added!', Colors.green);
     }
@@ -71,43 +79,43 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
   void showSnackbar(String message, Color backgroundColor) {
     final snackBar = SnackBar(
       content: Text(message),
-      duration: Duration(seconds: 2),
+      duration: const Duration(seconds: 2),
       backgroundColor: backgroundColor,
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
-void scrollToVerse(int verseIndex) {
-  if (verseIndex >= 0 && verseIndex < verses.length) {
-    final scrollOffset = verseIndex * 200.0; // Adjust the scrolling offset as needed
-    _scrollController.animateTo(
-      scrollOffset,
-      duration: Duration(seconds: 1), // Adjust the duration
-      curve: Curves.easeInOut,
-    );
+  void scrollToVerse(int verseIndex) {
+    if (verseIndex >= 0 && verseIndex < verses.length) {
+      final scrollOffset =
+          verseIndex * 200.0; // Adjust the scrolling offset as needed
+      _scrollController.animateTo(
+        scrollOffset,
+        duration: const Duration(seconds: 1), // Adjust the duration
+        curve: Curves.easeInOut,
+      );
+    }
   }
-}
-
-
 
   @override
   Widget build(BuildContext context) {
+    var bookmark = Provider.of<BookmarkProvider>(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.surah['name']),
         actions: [
           IconButton(
-            icon: Icon(Icons.bookmarks),
+            icon: const Icon(Icons.bookmarks),
             onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => groupBookmark()));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const GroupBookmark()));
             },
           ),
           IconButton(
-            icon: Icon(Icons.list),
+            icon: const Icon(Icons.list),
             onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => SurahListScreen()));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => SurahListScreen()));
             },
           ),
         ],
@@ -130,7 +138,7 @@ void scrollToVerse(int verseIndex) {
                     child: Text(
                       verse['text'],
                       textAlign: TextAlign.right,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 25,
                         fontFamily: 'MeQuran2',
                       ),
@@ -144,7 +152,7 @@ void scrollToVerse(int verseIndex) {
                     child: Text(
                       'Verse ${verse['verse']}',
                       textAlign: TextAlign.right,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
@@ -153,10 +161,10 @@ void scrollToVerse(int verseIndex) {
                 ),
                 trailing: IconButton(
                   icon: bookmarkStatus[index]
-                      ? Icon(Icons.bookmark)
-                      : Icon(Icons.bookmark_border),
+                      ? const Icon(Icons.bookmark)
+                      : const Icon(Icons.bookmark_border),
                   onPressed: () {
-                    toggleBookmark(index, widget.surah['name']);
+                    toggleBookmark(index, widget.surah['name'], bookmark);
                   },
                 ),
               ),

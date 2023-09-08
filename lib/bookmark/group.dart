@@ -1,17 +1,23 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
+
 import '../surah/surah_details.dart';
 import '../surah/surah_list.dart';
 import 'bookmarked_verse_model.dart';
-import 'dart:convert';
-import 'package:flutter/services.dart' show rootBundle;
 
-class groupBookmark extends StatefulWidget {
+class GroupBookmark extends StatefulWidget {
+  const GroupBookmark({super.key});
+
   @override
-  _groupBookmarkState createState() => _groupBookmarkState();
+  GroupBookmarkState createState() => GroupBookmarkState();
 }
 
-class _groupBookmarkState extends State<groupBookmark> {
+class GroupBookmarkState extends State<GroupBookmark> {
   List<Map<String, dynamic>> surahData = [];
 
   @override
@@ -34,7 +40,8 @@ class _groupBookmarkState extends State<groupBookmark> {
     // Find the matching surah data based on its name
     final matchingSurah = surahData.firstWhere(
       (surah) => surah['name'] == surahName,
-      orElse: () => {'name': '', 'verses': []}, // Return an empty map as a placeholder
+      orElse: () =>
+          {'name': '', 'verses': []}, // Return an empty map as a placeholder
     );
 
     if (matchingSurah['name'].isNotEmpty) {
@@ -59,25 +66,12 @@ class _groupBookmarkState extends State<groupBookmark> {
 
   @override
   Widget build(BuildContext context) {
-    final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
-    final List<BookmarkedVerse> allBookmarkedVerses = [];
-
-    for (int index = 0; index < box.length; index++) {
-      final bookmark = box.getAt(index);
-      if (bookmark != null) {
-        allBookmarkedVerses.add(bookmark);
-      }
-    }
-
-    // Sort the bookmarked verses based on reference ID
-    allBookmarkedVerses.sort((a, b) => a.name.compareTo(b.name));
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Bookmarked'),
         actions: [
           IconButton(
-            icon: Icon(Icons.list),
+            icon: const Icon(Icons.list),
             onPressed: () {
               Navigator.push(
                 context,
@@ -87,39 +81,43 @@ class _groupBookmarkState extends State<groupBookmark> {
           ),
         ],
       ),
-      body: allBookmarkedVerses.isEmpty
-          ? Center(
-              child: Text(
-                'No Bookmarked Verses',
-                style: TextStyle(fontSize: 18),
-              ),
-            )
-          : ListView.builder(
-              itemCount: allBookmarkedVerses.length,
-              itemBuilder: (context, index) {
-                final bookmarkedVerse = allBookmarkedVerses[index];
+      body: Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
+        return snapshot.allBookmarkedVerses.isEmpty
+            ? const Center(
+                child: Text(
+                  'No Bookmarked Verses',
+                  style: TextStyle(fontSize: 18),
+                ),
+              )
+            : ListView.builder(
+                itemCount: snapshot.allBookmarkedVerses.length,
+                itemBuilder: (context, index) {
+                  final bookmarkedVerse = snapshot.allBookmarkedVerses[index];
 
-                return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  elevation: 4,
-                  child: ListTile(
-                    title: Text(
-                      bookmarkedVerse.name,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(
-                      'Ayat ${bookmarkedVerse.verse}',
-                      style: TextStyle(
-                        fontSize: 16, // Adjust the font size as needed
+                  return Card(
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    elevation: 4,
+                    child: ListTile(
+                      title: Text(
+                        bookmarkedVerse.name,
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.bold),
                       ),
+                      subtitle: Text(
+                        'Ayat ${bookmarkedVerse.verse}',
+                        style: const TextStyle(
+                          fontSize: 16, // Adjust the font size as needed
+                        ),
+                      ),
+                      onTap: () {
+                        handleItemTap(bookmarkedVerse);
+                      },
                     ),
-                    onTap: () {
-                      handleItemTap(bookmarkedVerse);
-                    },
-                  ),
-                );
-              },
-            ),
+                  );
+                },
+              );
+      }),
     );
   }
 }

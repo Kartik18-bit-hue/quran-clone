@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 import 'bookmark/group.dart';
@@ -21,12 +23,18 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'QURAN TAJWEED',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<BookmarkProvider>(
+            create: (context) => BookmarkProvider())
+      ],
+      child: MaterialApp(
+        title: 'QURAN TAJWEED',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const MyHomePage(),
       ),
-      home: const MyHomePage(),
     );
   }
 }
@@ -61,7 +69,7 @@ class MyHomePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => groupBookmark(),
+                    builder: (context) => GroupBookmark(),
                   ),
                 );
               },
