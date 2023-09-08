@@ -1,80 +1,120 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import '../surah/surah_details.dart';
-import 'bookmarked_verse_model.dart'; // Import your model class
+import '../surah/surah_list.dart';
+import 'bookmarked_verse_model.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
 
-class groupBookmark extends StatelessWidget {
+class groupBookmark extends StatefulWidget {
+  @override
+  _groupBookmarkState createState() => _groupBookmarkState();
+}
+
+class _groupBookmarkState extends State<groupBookmark> {
+  List<Map<String, dynamic>> surahData = [];
+
+  @override
+  void initState() {
+    super.initState();
+    loadSurahData();
+  }
+
+  Future<void> loadSurahData() async {
+    final jsonString = await rootBundle.loadString('assets/json/surahs.json');
+    final List<dynamic> jsonData = json.decode(jsonString);
+    setState(() {
+      surahData = jsonData.cast<Map<String, dynamic>>();
+    });
+  }
+
+  Future<void> handleItemTap(BookmarkedVerse bookmarkedVerse) async {
+    final surahName = bookmarkedVerse.name;
+
+    // Find the matching surah data based on its name
+    final matchingSurah = surahData.firstWhere(
+      (surah) => surah['name'] == surahName,
+      orElse: () => {'name': '', 'verses': []}, // Return an empty map as a placeholder
+    );
+
+    if (matchingSurah['name'].isNotEmpty) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => SurahDetailsScreen(
+            surah: matchingSurah, // Pass the entire Surah data
+            verseIndex: bookmarkedVerse.verse, // Corrected
+          ),
+        ),
+      );
+    } else {
+      // Handle if the surah data was not found
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Surah data not found for $surahName.'),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
+    final List<BookmarkedVerse> allBookmarkedVerses = [];
 
-    // Create a map to group bookmarked verses by Surah name
-    final Map<String, List<BookmarkedVerse>> groupedVerses = {};
-
-    // Iterate through the bookmarks and group them by Surah name
     for (int index = 0; index < box.length; index++) {
       final bookmark = box.getAt(index);
-      final surahName = bookmark?.name ?? '';
-
-      if (!groupedVerses.containsKey(surahName)) {
-        groupedVerses[surahName] = [];
+      if (bookmark != null) {
+        allBookmarkedVerses.add(bookmark);
       }
-
-      groupedVerses[surahName]!.add(bookmark!);
     }
+
+    // Sort the bookmarked verses based on reference ID
+    allBookmarkedVerses.sort((a, b) => a.name.compareTo(b.name));
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Bookmarked'),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.list),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => SurahListScreen()),
+              );
+            },
+          ),
+        ],
       ),
-      body: groupedVerses.isEmpty
-          ? const Center(
+      body: allBookmarkedVerses.isEmpty
+          ? Center(
               child: Text(
                 'No Bookmarked Verses',
                 style: TextStyle(fontSize: 18),
               ),
             )
           : ListView.builder(
-              itemCount: groupedVerses.length,
+              itemCount: allBookmarkedVerses.length,
               itemBuilder: (context, index) {
-                final surahName = groupedVerses.keys.elementAt(index);
-                final bookmarkedVerses = groupedVerses[surahName]!;
+                final bookmarkedVerse = allBookmarkedVerses[index];
 
                 return Card(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   elevation: 4,
                   child: ListTile(
                     title: Text(
-                      surahName,
-                      style: const TextStyle(fontSize: 16),
+                      bookmarkedVerse.name,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
-                    // subtitle: Column(
-                    //   crossAxisAlignment: CrossAxisAlignment.start,
-                    //   children: bookmarkedVerses.map((bookmark) {
-                    //     return Text(
-                    //       'Verse ${bookmark.verse}',
-                    //       style: const TextStyle(fontSize: 14),
-                    //     );
-                    //   }).toList(),
-                    // ),
+                    subtitle: Text(
+                      'Ayat ${bookmarkedVerse.verse}',
+                      style: TextStyle(
+                        fontSize: 16, // Adjust the font size as needed
+                      ),
+                    ),
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SurahDetailsScreen(
-                            surah: {
-                              'name': surahName,
-                              'verses': bookmarkedVerses
-                                  .map((bookmark) => {
-                                        'text': bookmark.text,
-                                        'verse': bookmark.verse,
-                                      })
-                                  .toList(),
-                            },
-                          ),
-                        ),
-                      );
+                      handleItemTap(bookmarkedVerse);
                     },
                   ),
                 );
