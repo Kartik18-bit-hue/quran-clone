@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'bookmark/group.dart';
-import 'hive_manager.dart'; // Import your Hive manager file
+import 'hive_manager.dart'; // Import Hive manager file
 import 'surah/surah_list.dart';
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 

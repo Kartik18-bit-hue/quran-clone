@@ -59,7 +59,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           .similarityTo(query
               .toLowerCase()); // Calculate similarity using Jaccard similarity.
       if (similarity >= 0.3) {
-        // Adjust the threshold based on your desired similarity score.
+        // Adjust the threshold based on desired similarity score.
         suggestions.add(data);
       }
     }
@@ -95,7 +95,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                    Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => SurahDetailsScreen(surah: filteredSurahData[index]),
+                    builder: (context) => SurahDetailsScreen(surah: filteredSurahData[index], verseIndex: 0,),
                   ),
                 );
 

@@ -1,41 +1,41 @@
-// Import the necessary packages and files
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
-import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart'
-    as model; // Import your model class with an alias
-import 'package:quran_tajweed3/hive_manager.dart'; 
+import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
+import 'package:quran_tajweed3/hive_manager.dart';
 import '../bookmark/group.dart';
+import 'surah_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
+  final int verseIndex; // Add this field to specify the verse to scroll to
 
-   SurahDetailsScreen({required this.surah});
-
+  SurahDetailsScreen({required this.surah, required this.verseIndex});
 
   @override
   _SurahDetailsScreenState createState() => _SurahDetailsScreenState();
 }
 
 class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
+  final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
-  late List<Map<String, dynamic>> names;
   late List<bool> bookmarkStatus;
 
   @override
   void initState() {
     super.initState();
     verses = List.from(widget.surah['verses']);
-    //names = List.from(widget.surah['name']);
-
-    // Initialize bookmarkStatus based on saved bookmarks
     bookmarkStatus =
         List.generate(verses.length, (index) => isVerseBookmarked(index));
+
+    // Scroll to the specified verse when the screen loads
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      scrollToVerse(widget.verseIndex);
+    });
   }
 
   // Check if a verse is bookmarked
   bool isVerseBookmarked(int verseIndex) {
-    final box = Hive.box<model.BookmarkedVerse>(
-        'bookmarked_verses'); // Use the alias 'model'
+    final box = Hive.box<model.BookmarkedVerse>('bookmarked_verses');
     final verseText = verses[verseIndex]['text'];
     return box.values.any((bookmark) => bookmark.text == verseText);
   }
@@ -43,34 +43,52 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
   void toggleBookmark(int verseIndex, String surahName) async {
     final verseText = verses[verseIndex]['text'];
     final verseVerse = verses[verseIndex]['verse'];
-    //final name = names[surahIndex]['name'];
+    final bookmark = model.BookmarkedVerse(verseText, verseVerse, surahName);
 
-    final bookmark =
-        model.BookmarkedVerse(verseText, verseVerse, surahName); // Use the alias 'model'
-
-    // Check if the verse is already bookmarked
     final isBookmarked = isVerseBookmarked(verseIndex);
 
     if (isBookmarked) {
-      // Find the index of the bookmark in the Hive box
-      final box = Hive.box<model.BookmarkedVerse>(
-          'bookmarked_verses'); // Use the alias 'model'
+      final box = Hive.box<model.BookmarkedVerse>('bookmarked_verses');
       final indexToRemove = box.values.toList().indexWhere((bookmark) =>
-          bookmark.text == bookmark.text && bookmark.verse == bookmark.verse);
+          bookmark.text == verseText && bookmark.verse == verseVerse);
 
       if (indexToRemove >= 0) {
-        // Remove the bookmark if found
         removeBookmark(indexToRemove);
+        // Show a red snackbar for deletion
+        showSnackbar('Bookmark removed!', Colors.red);
       }
     } else {
-      // Add the bookmark if it's not bookmarked
       addBookmark(bookmark);
+      // Show a green snackbar for addition
+      showSnackbar('Bookmark added!', Colors.green);
     }
 
     setState(() {
-      bookmarkStatus[verseIndex] = !isBookmarked; // Update the bookmark status
+      bookmarkStatus[verseIndex] = !isBookmarked;
     });
   }
+
+  void showSnackbar(String message, Color backgroundColor) {
+    final snackBar = SnackBar(
+      content: Text(message),
+      duration: Duration(seconds: 2),
+      backgroundColor: backgroundColor,
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+void scrollToVerse(int verseIndex) {
+  if (verseIndex >= 0 && verseIndex < verses.length) {
+    final scrollOffset = verseIndex * 200.0; // Adjust the scrolling offset as needed
+    _scrollController.animateTo(
+      scrollOffset,
+      duration: Duration(seconds: 1), // Adjust the duration
+      curve: Curves.easeInOut,
+    );
+  }
+}
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -85,9 +103,17 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   context, MaterialPageRoute(builder: (_) => groupBookmark()));
             },
           ),
+          IconButton(
+            icon: Icon(Icons.list),
+            onPressed: () {
+              Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => SurahListScreen()));
+            },
+          ),
         ],
       ),
       body: ListView.builder(
+        controller: _scrollController, // Use the scroll controller
         itemCount: verses.length,
         itemBuilder: (BuildContext context, int index) {
           final verse = verses[index];
