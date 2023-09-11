@@ -28,7 +28,7 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
         List.generate(verses.length, (index) => isVerseBookmarked(index));
 
     // Scroll to the specified verse when the screen loads
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       scrollToVerse(widget.verseIndex);
     });
   }
@@ -40,10 +40,11 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return box.values.any((bookmark) => bookmark.text == verseText);
   }
 
-  void toggleBookmark(int verseIndex, String surahName) async {
+  void toggleBookmark(int verseIndex, String surahName, int surahId) async {
     final verseText = verses[verseIndex]['text'];
     final verseVerse = verses[verseIndex]['verse'];
-    final bookmark = model.BookmarkedVerse(verseText, verseVerse, surahName);
+    final bookmark =
+        model.BookmarkedVerse(surahId, verseText, verseVerse, surahName);
 
     final isBookmarked = isVerseBookmarked(verseIndex);
 
@@ -156,7 +157,7 @@ void scrollToVerse(int verseIndex) {
                       ? Icon(Icons.bookmark)
                       : Icon(Icons.bookmark_border),
                   onPressed: () {
-                    toggleBookmark(index, widget.surah['name']);
+                    toggleBookmark(index, widget.surah['name'], widget.surah['id']);
                   },
                 ),
               ),

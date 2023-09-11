@@ -8,17 +8,21 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
   @override
   BookmarkedVerse read(BinaryReader reader) {
     // Deserialize the object
+    final id = reader.read();
     final text = reader.read();
     final verse = reader.read();
     final name = reader.read();
-    return BookmarkedVerse(text, verse, name);
+
+    return BookmarkedVerse(id, text, verse, name);
   }
 
   @override
   void write(BinaryWriter writer, BookmarkedVerse obj) {
     // Serialize the object
+    writer.write(obj.id);
     writer.write(obj.text);
     writer.write(obj.verse);
     writer.write(obj.name);
+
   }
 }

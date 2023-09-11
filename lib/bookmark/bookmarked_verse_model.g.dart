@@ -17,21 +17,24 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return BookmarkedVerse(
-      fields[0] as String,
-      fields[1] as int,
-      fields[2] as String,
+      fields[0] as int,
+      fields[1] as String,
+      fields[2] as int,
+      fields[3] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, BookmarkedVerse obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.text)
+      ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.verse)
+      ..write(obj.text)
       ..writeByte(2)
+      ..write(obj.verse)
+      ..writeByte(3)
       ..write(obj.name);
   }
 

@@ -8,10 +8,10 @@ import 'package:flutter/services.dart' show rootBundle;
 
 class groupBookmark extends StatefulWidget {
   @override
-  _groupBookmarkState createState() => _groupBookmarkState();
+  _GroupBookmarkState createState() => _GroupBookmarkState();
 }
 
-class _groupBookmarkState extends State<groupBookmark> {
+class _GroupBookmarkState extends State<groupBookmark> {
   List<Map<String, dynamic>> surahData = [];
 
   @override
@@ -34,7 +34,8 @@ class _groupBookmarkState extends State<groupBookmark> {
     // Find the matching surah data based on its name
     final matchingSurah = surahData.firstWhere(
       (surah) => surah['name'] == surahName,
-      orElse: () => {'name': '', 'verses': []}, // Return an empty map as a placeholder
+      orElse: () =>
+          {'name': '', 'verses': []}, // Return an empty map as a placeholder
     );
 
     if (matchingSurah['name'].isNotEmpty) {
@@ -69,8 +70,8 @@ class _groupBookmarkState extends State<groupBookmark> {
       }
     }
 
-    // Sort the bookmarked verses based on reference ID
-    allBookmarkedVerses.sort((a, b) => a.name.compareTo(b.name));
+    // Sort the list by bookmarkedVerse.id
+    allBookmarkedVerses.sort((a, b) => a.id.compareTo(b.id));
 
     return Scaffold(
       appBar: AppBar(
@@ -105,10 +106,13 @@ class _groupBookmarkState extends State<groupBookmark> {
                   child: ListTile(
                     title: Text(
                       bookmarkedVerse.name,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     subtitle: Text(
-                      'Ayat ${bookmarkedVerse.verse}',
+                      'Ayat ${bookmarkedVerse.verse}', // Added ${bookmarkedVerse.verse}
                       style: TextStyle(
                         fontSize: 16, // Adjust the font size as needed
                       ),
