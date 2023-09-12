@@ -171,16 +171,20 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          body: Column(
-            children: [
-              Text(
-                "Quran",
+          appBar: AppBar(
+            elevation: 0,
+            automaticallyImplyLeading: false,
+            backgroundColor: Colors.transparent,
+            title: Text(
+                textAlign: TextAlign.start,
                 style: TextStyle(
                   color: tertiaryColor,
                   fontSize: 30,
                 ),
-                textAlign: TextAlign.left,
-              ),
+                "Quran"),
+          ),
+          body: Column(
+            children: [
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
