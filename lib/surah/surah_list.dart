@@ -186,20 +186,22 @@ class _SurahListScreenState extends State<SurahListScreen> {
           body: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: const EdgeInsets.all(8.0),
                 child: TextField(
                   onChanged: _filterSurahs,
+                  style: TextStyle(color: quaternaryColor), // Text when search
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: const Color(0XFF191919),
+                    fillColor: quinaryColor,
                     contentPadding: const EdgeInsets.symmetric(vertical: 8),
                     border: OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.white),
+                      borderSide: BorderSide(
+                          color: Colors.black), // Set the border color to black
                       borderRadius: BorderRadius.circular(16),
                     ),
                     hintText: 'Search',
                     hintStyle:
-                        const TextStyle(fontSize: 20.0, color: Colors.white),
+                        const TextStyle(fontSize: 20.0, color: quaternaryColor),
                     prefixIcon: Container(
                       padding: const EdgeInsets.only(left: 20),
                       child: const Icon(
