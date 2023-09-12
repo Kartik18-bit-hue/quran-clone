@@ -29,6 +29,7 @@ class MyApp extends StatelessWidget {
             create: (context) => BookmarkProvider())
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         title: 'QURAN TAJWEED',
         theme: ThemeData(
           primarySwatch: Colors.blue,
