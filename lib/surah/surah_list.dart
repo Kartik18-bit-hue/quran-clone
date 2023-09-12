@@ -1,7 +1,6 @@
-import 'dart:convert' show json;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:quran_tajweed3/surah/surah_data.dart';
+import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
 import 'surah_details.dart';
@@ -14,128 +13,12 @@ class SurahListScreen extends StatefulWidget {
 class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
-  final List<String> arabic = [
-    'الفَاتِحَة',
-    'البَقَرَة',
-    'آل عِمرَان',
-    'النِّسَاء',
-    'المَائدة',
-    'الأنعَام',
-    'الأعرَاف',
-    'الأنفَال',
-    'التوبَة',
-    'يُونس',
-    'هُود',
-    'يُوسُف',
-    'الرَّعْد',
-    'إبراهِيم',
-    'الحِجْر',
-    'النَّحْل',
-    'الإسْرَاء',
-    'الكهْف',
-    'مَريَم',
-    'طه',
-    'الأنبيَاء',
-    'الحَج',
-    'المُؤمنون',
-    'النُّور',
-    'الفُرْقان',
-    'الشُّعَرَاء',
-    'النَّمْل',
-    'القَصَص',
-    'العَنكبوت',
-    'الرُّوم',
-    'لقمَان',
-    'السَّجدَة',
-    'الأحزَاب',
-    'سَبَأ',
-    'فَاطِر',
-    'يس',
-    'الصَّافات',
-    'ص',
-    'الزُّمَر',
-    'غَافِر',
-    'فُصِّلَتْ',
-    'الشُّورَى',
-    'الزُّخْرُف',
-    'الدُّخان',
-    'الجاثِية',
-    'الأحقاف',
-    'مُحَمّد',
-    'الفَتْح',
-    'الحُجُرات',
-    'ق',
-    'الذَّاريَات',
-    'الطُّور',
-    'النَّجْم',
-    'القَمَر',
-    'الرَّحمن',
-    'الواقِعَة',
-    'الحَديد',
-    'المُجادَلة',
-    'الحَشْر',
-    'المُمتَحَنة',
-    'الصَّف',
-    'الجُّمُعة',
-    'المُنافِقُون',
-    'التَّغابُن',
-    'الطَّلاق',
-    'التَّحْريم',
-    'المُلْك',
-    'القَلـََم',
-    'الحَاقّـَة',
-    'المَعارِج',
-    'نُوح',
-    'الجِنّ',
-    'المُزَّمّـِل',
-    'المُدَّثــِّر',
-    'القِيامَة',
-    'الإنسان',
-    'المُرسَلات',
-    'النـَّبأ',
-    'النـّازِعات',
-    'عَبَس',
-    'التـَّكْوير',
-    'الإنفِطار',
-    'المُطـَفِّفين',
-    'الإنشِقاق',
-    'البُروج',
-    'الطّارق',
-    'الأعلی',
-    'الغاشِيَة',
-    'الفَجْر',
-    'البَـلـَد',
-    'الشــَّمْس',
-    'اللـَّيل',
-    'الضُّحی',
-    'الشَّرْح',
-    'التـِّين',
-    'العَلـَق',
-    'القـَدر',
-    'البَيِّنَة',
-    'الزلزَلة',
-    'العَادِيات',
-    'القارِعَة',
-    'التَكاثـُر',
-    'العَصْر',
-    'الهُمَزَة',
-    'الفِيل',
-    'قـُرَيْش',
-    'المَاعُون',
-    'الكَوْثَر',
-    'الكَافِرُون',
-    'النـَّصر',
-    'المَسَد',
-    'الإخْلَاص',
-    'الفَلَق',
-    'النَّاس',
-  ];
 
   Future<void> _loadSurahData() async {
-    final jsonString = await rootBundle.loadString('assets/json/surahs.json');
-    final List<dynamic> jsonData = json.decode(jsonString);
+    // final jsonString = await rootBundle.loadString('assets/json/surahs.json');
+    // final List<dynamic> jsonData = json.decode(jsonString);
     setState(() {
-      surahData = jsonData.cast<Map<String, dynamic>>();
+      surahData = surahLocal;
       filteredSurahData = surahData; // Initialize filtered data
     });
   }
@@ -153,6 +36,34 @@ class _SurahListScreenState extends State<SurahListScreen> {
         return surahName.contains(query.toLowerCase());
       }).toList();
     });
+
+    if (filteredSurahData.isEmpty) {
+      ///do ai search here
+      List<Map<String, dynamic>> list = surahData.toList();
+      setState(() {
+        filteredSurahData = getSuggestions(query, list);
+      });
+    }
+    print(filteredSurahData);
+  }
+
+  List<Map<String, dynamic>> getSuggestions(
+      String query, List<Map<String, dynamic>> surahList) {
+    final List<Map<String, dynamic>> suggestions = [];
+
+    for (var data in surahList) {
+      final double similarity = data['name']
+          .toString()
+          .toLowerCase()
+          .similarityTo(query
+              .toLowerCase()); // Calculate similarity using Jaccard similarity.
+      if (similarity >= 0.3) {
+        // Adjust the threshold based on desired similarity score.
+        suggestions.add(data);
+      }
+    }
+
+    return suggestions;
   }
 
   @override
@@ -235,12 +146,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     surah: filteredSurahData[index],
                                     verseIndex: 0,
                                     surahIndex: index + 1,
+                                    verses: [],
                                   ),
                                 ),
                               );
                             },
                             trailing: Text(
-                              arabic[index],
+                              filteredSurahData[index]['arabic'],
                               style: TextStyle(
                                   fontSize: 30, color: quaternaryColor),
                             ),
