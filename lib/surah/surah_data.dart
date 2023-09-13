@@ -1,7 +1,7 @@
 const List<Map<String, dynamic>> surahLocal = [
   {
     "id": 1,
-    "name": "Al-Faatihah",
+    "name": "1 Al-Faatihah",
     "aya": 7,
     "malay": "Pembuka",
     "english": "The Opening",
@@ -10,7 +10,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 2,
-    "name": "Al-Baqarah",
+    "name": "2 Al-Baqarah",
     "aya": 286,
     "malay": "Lembu betina",
     "english": "The Cow",
@@ -19,7 +19,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 3,
-    "name": "A-li’ Imraan",
+    "name": "3 A-li’ Imraan",
     "aya": 200,
     "malay": "Keluarga Imran",
     "english": "The Family of Imran",
@@ -28,7 +28,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 4,
-    "name": "An-Nisaa’",
+    "name": "4 An-Nisaa’",
     "aya": 176,
     "malay": "Wanita",
     "english": "The Women",
@@ -37,7 +37,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 5,
-    "name": "Al-Maa’Idah",
+    "name": "5 Al-Maa’Idah",
     "aya": 120,
     "malay": "Hidangan",
     "english": "The Table",
@@ -46,7 +46,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 6,
-    "name": "Al-An’aam",
+    "name": "6 Al-An’aam",
     "aya": 165,
     "malay": "Binatang Ternakan",
     "english": "The Cattle",
@@ -55,7 +55,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 7,
-    "name": "Al-A’raaf",
+    "name": "7 Al-A’raaf",
     "aya": 206,
     "malay": "Tempat Tertinggi",
     "english": "The Heights",
@@ -64,7 +64,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 8,
-    "name": "Al-Anfaal",
+    "name": "8 Al-Anfaal",
     "aya": 75,
     "malay": "Harta Rampasan Perang",
     "english": "The Spoils of War",
@@ -73,7 +73,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 9,
-    "name": "At-Taubah",
+    "name": "9 At-Taubah",
     "aya": 129,
     "malay": "Taubat",
     "english": "The Repentance",
@@ -82,7 +82,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 10,
-    "name": "Yunus",
+    "name": "10 Yunus",
     "aya": 109,
     "malay": "Yunus",
     "english": "Jonas",
@@ -91,7 +91,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 11,
-    "name": "Hud",
+    "name": "11 Hud",
     "aya": 123,
     "malay": "Nabi Hud",
     "english": "Hud",
@@ -100,7 +100,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 12,
-    "name": "Yusuf",
+    "name": "12 Yusuf",
     "aya": 111,
     "malay": "Nabi Yusuf",
     "english": "Joseph",
@@ -109,7 +109,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 13,
-    "name": "Ar-Ra'd",
+    "name": "13 Ar-Ra'd",
     "aya": 43,
     "malay": "Guruh",
     "english": "The Thunder",
@@ -118,7 +118,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 14,
-    "name": "Ibrahim",
+    "name": "14 Ibrahim",
     "aya": 52,
     "malay": "Nabi Ibrahim",
     "english": "Abraham",
@@ -127,7 +127,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 15,
-    "name": "Al-Hijr",
+    "name": "15 Al-Hijr",
     "aya": 99,
     "malay": "Penduduk Kota Hijr",
     "english": "The Rock",
@@ -136,7 +136,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 16,
-    "name": "An-Nahl",
+    "name": "16 An-Nahl",
     "aya": 128,
     "malay": "Lebah",
     "english": "The Bee",
@@ -145,7 +145,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 17,
-    "name": "Al-Israa'",
+    "name": "17 Al-Israa'",
     "aya": 111,
     "malay": "Perjalanan Nabi daripada Masjidil Haram ke Masjidil Aqsa",
     "english": "The Night Journey",
@@ -154,7 +154,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 18,
-    "name": "Al-Kahfi",
+    "name": "18 Al-Kahfi",
     "aya": 110,
     "malay": "Gua",
     "english": "The Cave",
@@ -163,7 +163,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 19,
-    "name": "Maryam",
+    "name": "19 Maryam",
     "aya": 98,
     "malay": "Maryam",
     "english": "Mary",
@@ -172,7 +172,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 20,
-    "name": "Taha",
+    "name": "20 Taha",
     "aya": 135,
     "malay": "Taha",
     "english": "Taa Haa",
@@ -181,7 +181,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 21,
-    "name": "Al-Anbiyaa'",
+    "name": "21 Al-Anbiyaa'",
     "aya": 112,
     "malay": "Nabi-Nabi",
     "english": "The Prophets",
@@ -190,7 +190,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 22,
-    "name": "Al-Hajj",
+    "name": "22 Al-Hajj",
     "aya": 78,
     "malay": "Ibadah Haji",
     "english": "The Pilgrimage",
@@ -199,7 +199,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 23,
-    "name": "Al-Mukminun",
+    "name": "23 Al-Mukminun",
     "aya": 118,
     "malay": "Orang yang Beriman",
     "english": "The Believers",
@@ -208,7 +208,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 24,
-    "name": "An-Nur",
+    "name": "24 An-Nur",
     "aya": 64,
     "malay": "Cahaya",
     "english": "The Light",
@@ -217,7 +217,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 25,
-    "name": "Al-Furqaan",
+    "name": "25 Al-Furqaan",
     "aya": 77,
     "malay": "Pembeza",
     "english": "The Criterion",
@@ -226,7 +226,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 26,
-    "name": "Asy-Syu’araa’",
+    "name": "26 Asy-Syu’araa’",
     "aya": 227,
     "malay": "Para Penyair",
     "english": "The Poets",
@@ -235,7 +235,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 27,
-    "name": "An-Naml",
+    "name": "27 An-Naml",
     "aya": 93,
     "malay": "Semut",
     "english": "The Ant",
@@ -244,7 +244,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 28,
-    "name": "Al-Qasas",
+    "name": "28 Al-Qasas",
     "aya": 88,
     "malay": "Cerita-Cerita",
     "english": "The Stories",
@@ -253,7 +253,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 29,
-    "name": "Al-’Ankabut",
+    "name": "29 Al-’Ankabut",
     "aya": 69,
     "malay": "Labah-Labah",
     "english": "The Spider",
@@ -262,7 +262,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 30,
-    "name": "Ar-Ruum",
+    "name": "30 Ar-Ruum",
     "aya": 60,
     "malay": "Bangsa Rum",
     "english": "The Romans",
@@ -271,7 +271,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 31,
-    "name": "Luqman",
+    "name": "31 Luqman",
     "aya": 34,
     "malay": "Luqman",
     "english": "Luqman",
@@ -280,7 +280,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 32,
-    "name": "As-Sajdah",
+    "name": "32 As-Sajdah",
     "aya": 30,
     "malay": "Sujud",
     "english": "The Prostration",
@@ -289,7 +289,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 33,
-    "name": "Al-Ahzaab",
+    "name": "33 Al-Ahzaab",
     "aya": 73,
     "malay": "Golongan yang Bersekutu",
     "english": "The Clans",
@@ -298,7 +298,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 34,
-    "name": "Saba'",
+    "name": "34 Saba'",
     "aya": 54,
     "malay": "Kaum Saba’",
     "english": "Sheba",
@@ -307,7 +307,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 35,
-    "name": "Faatir",
+    "name": "35 Faatir",
     "aya": 45,
     "malay": "Pencipta",
     "english": "The Originator",
@@ -316,7 +316,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 36,
-    "name": "Yaa siin",
+    "name": "36 Yaa siin",
     "aya": 83,
     "malay": "Yaasin",
     "english": "Yaseen",
@@ -325,7 +325,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 37,
-    "name": "As-Saaffaat",
+    "name": "37 As-Saaffaat",
     "aya": 182,
     "malay": "Yang Bersaf-Saf",
     "english": "Those Wdrawn up in Ranks",
@@ -334,7 +334,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 38,
-    "name": "Shod",
+    "name": "38 Shod",
     "aya": 88,
     "malay": "Sad",
     "english": "The letter Saad",
@@ -343,7 +343,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 39,
-    "name": "Az-Zumar",
+    "name": "39 Az-Zumar",
     "aya": 75,
     "malay": "Rombongan-Rombongan",
     "english": "The Groups",
@@ -352,7 +352,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 40,
-    "name": "Ghafir",
+    "name": "40 Ghafir",
     "aya": 85,
     "malay": "Yang Maha Pengampun",
     "english": "The Forgiver",
@@ -361,7 +361,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 41,
-    "name": "Fussilat",
+    "name": "41 Fussilat",
     "aya": 54,
     "malay": "Yang dijelaskan",
     "english": "Explain in detail",
@@ -370,7 +370,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 42,
-    "name": "Asy-Syura",
+    "name": "42 Asy-Syura",
     "aya": 53,
     "malay": "Musyawarah",
     "english": "Consultation",
@@ -379,7 +379,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 43,
-    "name": "Az-Zukhruf",
+    "name": "43 Az-Zukhruf",
     "aya": 89,
     "malay": "Perhiasan ",
     "english": "Ornaments of gold",
@@ -388,7 +388,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 44,
-    "name": "Ad-Dukhaan",
+    "name": "44 Ad-Dukhaan",
     "aya": 59,
     "malay": "Asap",
     "english": "The Smoke",
@@ -397,7 +397,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 45,
-    "name": "Al-Jaathiyah",
+    "name": "45 Al-Jaathiyah",
     "aya": 37,
     "malay": "Yang berlutut",
     "english": "Crouching",
@@ -406,7 +406,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 46,
-    "name": "Al-Ahqaaf",
+    "name": "46 Al-Ahqaaf",
     "aya": 35,
     "malay": "Bukit-Bukit Pasir",
     "english": "The Dunes",
@@ -415,7 +415,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 47,
-    "name": "Muhammad",
+    "name": "47 Muhammad",
     "aya": 38,
     "malay": "Nabi Muhammad",
     "english": "Muhammad",
@@ -424,7 +424,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 48,
-    "name": "Al-Fat-h",
+    "name": "49 Al-Fat-h",
     "aya": 29,
     "malay": "Kemenangan",
     "english": "The Victory",
@@ -433,7 +433,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 49,
-    "name": "Al-Hujuraat",
+    "name": "49 Al-Hujuraat",
     "aya": 18,
     "malay": "Kamar-Kamar",
     "english": "The Inner Apartments",
@@ -442,7 +442,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 50,
-    "name": "Qaaf",
+    "name": "50 Qaaf",
     "aya": 45,
     "malay": "Qaf",
     "english": "The letter Qaaf",
@@ -451,7 +451,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 51,
-    "name": "Adz-Zaariyaat",
+    "name": "51 Adz-Zaariyaat",
     "aya": 60,
     "malay": "Angin Yang Menerbangkan",
     "english": "The Winnowing Wind",
@@ -460,7 +460,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 52,
-    "name": "At-Tuur",
+    "name": "52 At-Tuur",
     "aya": 49,
     "malay": "Gunung Tursina",
     "english": "The Mount",
@@ -469,7 +469,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 53,
-    "name": "An-Najm",
+    "name": "53 An-Najm",
     "aya": 62,
     "malay": "Bintang",
     "english": "The Star",
@@ -478,7 +478,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 54,
-    "name": "Al-Qamar",
+    "name": "54 Al-Qamar",
     "aya": 55,
     "malay": "Bulan",
     "english": "The Moon",
@@ -487,7 +487,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 55,
-    "name": "Ar-Rahmaan",
+    "name": "55 Ar-Rahmaan",
     "aya": 78,
     "malay": "Maha Pemurah",
     "english": "The Beneficentl",
@@ -496,7 +496,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 56,
-    "name": "Al-Waaqi'ah",
+    "name": "56 Al-Waaqi'ah",
     "aya": 96,
     "malay": "Hari Kiamat",
     "english": "The Inevitable",
@@ -505,7 +505,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 57,
-    "name": "Al-Hadiid",
+    "name": "57 Al-Hadiid",
     "aya": 29,
     "malay": "Besi",
     "english": "The Iron",
@@ -514,7 +514,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 58,
-    "name": "Al-Mujaadalah",
+    "name": "58 Al-Mujaadalah",
     "aya": 22,
     "malay": "Wanita yang Bersoal Jawab",
     "english": "The Pleading Woman",
@@ -523,7 +523,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 59,
-    "name": "Al-Hasy-r",
+    "name": "59 Al-Hasy-r",
     "aya": 24,
     "malay": "Pengusiran",
     "english": "The Exile",
@@ -532,7 +532,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 60,
-    "name": "Al-Mumtahanah",
+    "name": "60 Al-Mumtahanah",
     "aya": 13,
     "malay": "Perempuan yang Diuji",
     "english": "She that is to be examined",
@@ -541,7 +541,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 61,
-    "name": "As-Saff",
+    "name": "61 As-Saff",
     "aya": 14,
     "malay": "Dalam Barisan",
     "english": "The Ranks",
@@ -550,7 +550,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 62,
-    "name": "Al-Jumu'ah",
+    "name": "63 Al-Jumu'ah",
     "aya": 11,
     "malay": "Hari Jumaat",
     "english": "Friday",
@@ -559,7 +559,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 63,
-    "name": "Al-Munaafiquun",
+    "name": "63 Al-Munaafiquun",
     "aya": 11,
     "malay": "Orang-Orang Munafik",
     "english": "The Hypocrites",
@@ -568,7 +568,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 64,
-    "name": "At-Taghaabun",
+    "name": "64 At-Taghaabun",
     "aya": 18,
     "malay": "Hari Diperlihatkan Segala Kesalahan",
     "english": "Mutual Disillusion",
@@ -577,7 +577,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 65,
-    "name": "At-Talaaq",
+    "name": "65 At-Talaaq",
     "aya": 12,
     "malay": "Talak",
     "english": "Divorce",
@@ -586,7 +586,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 66,
-    "name": "At-Tahriim",
+    "name": "66 At-Tahriim",
     "aya": 12,
     "malay": "Mengharamkan",
     "english": "The Prohibition",
@@ -595,7 +595,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 67,
-    "name": "Al-Mulk",
+    "name": "67 Al-Mulk",
     "aya": 30,
     "malay": "Kerajaan",
     "english": "The Sovereignty",
@@ -604,7 +604,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 68,
-    "name": "Al-Qalam",
+    "name": "68 Al-Qalam",
     "aya": 52,
     "malay": "Pena",
     "english": "The Pen",
@@ -613,7 +613,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 69,
-    "name": "Al-Haaqqah",
+    "name": "69 Al-Haaqqah",
     "aya": 52,
     "malay": "Hari Kiamat",
     "english": "The Reality",
@@ -622,7 +622,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 70,
-    "name": "Al-Ma'aarij",
+    "name": "70 Al-Ma'aarij",
     "aya": 44,
     "malay": "Tempat-Tempat Naik",
     "english": "The Ascending Stairways",
@@ -631,7 +631,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 71,
-    "name": "Nuh",
+    "name": "71 Nuh",
     "aya": 28,
     "malay": "Nuh",
     "english": "Noah",
@@ -640,7 +640,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 72,
-    "name": "Al-Jinn",
+    "name": "72 Al-Jinn",
     "aya": 28,
     "malay": "Jin",
     "english": "The Jinn",
@@ -649,7 +649,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 73,
-    "name": "Al-Muzzammil",
+    "name": "73 Al-Muzzammil",
     "aya": 20,
     "malay": "Orang yang Berselimut",
     "english": "The Enshrouded One",
@@ -658,7 +658,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 74,
-    "name": "Al-Muddaththir",
+    "name": "74 Al-Muddaththir",
     "aya": 56,
     "malay": "Orang yang Berselimut",
     "english": "The Cloaked One",
@@ -667,7 +667,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 75,
-    "name": "Al-Qiyaamah",
+    "name": "75 Al-Qiyaamah",
     "aya": 40,
     "malay": "Hari Qiamat",
     "english": "The Resurrection",
@@ -676,7 +676,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 76,
-    "name": "Al-Insaan",
+    "name": "76 Al-Insaan",
     "aya": 31,
     "malay": "Manusia",
     "english": "Man",
@@ -685,7 +685,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 77,
-    "name": "Al-Mursalaat",
+    "name": "77 Al-Mursalaat",
     "aya": 50,
     "malay": "Para Malaikat yang Diutus",
     "english": "The Emissaries",
@@ -694,7 +694,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 78,
-    "name": "An-Naba",
+    "name": "78 An-Naba",
     "aya": 40,
     "malay": "Berita Besar",
     "english": "The Annoucement",
@@ -703,7 +703,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 79,
-    "name": "An-Naazi'aat",
+    "name": "79 An-Naazi'aat",
     "aya": 46,
     "malay": "Para Malaikat yang Mencabut",
     "english": "Those Who Drag Forth",
@@ -712,7 +712,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 80,
-    "name": "'Abasa",
+    "name": "'80 Abasa",
     "aya": 42,
     "malay": "Dia Bermasam Muka",
     "english": "He Frowned",
@@ -721,7 +721,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 81,
-    "name": "At-Takwiir",
+    "name": "81 At-Takwiir",
     "aya": 29,
     "malay": "Menggulung",
     "english": "The Overthrowing",
@@ -730,7 +730,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 82,
-    "name": "Al-Infitaar",
+    "name": "82 Al-Infitaar",
     "aya": 19,
     "malay": "Terbelah",
     "english": "The Cleaving",
@@ -739,7 +739,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 83,
-    "name": "Al-Mutaffifiin",
+    "name": "83 Al-Mutaffifiin",
     "aya": 36,
     "malay": "Orang yang Curang",
     "english": "Defrauding",
@@ -748,7 +748,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 84,
-    "name": "Al-Insyiqaaq",
+    "name": "84 Al-Insyiqaaq",
     "aya": 25,
     "malay": "Terbelah",
     "english": "The Splitting Open",
@@ -757,7 +757,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 85,
-    "name": "Al-Buruuj",
+    "name": "85 Al-Buruuj",
     "aya": 22,
     "malay": "Gugusan Bintang",
     "english": "The Constellations",
@@ -766,7 +766,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 86,
-    "name": "At-Taariq",
+    "name": "86 At-Taariq",
     "aya": 17,
     "malay": "Yang Datang Di Malam Hari",
     "english": "The Morning Star",
@@ -775,7 +775,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 87,
-    "name": "Al-A'laa",
+    "name": "87 Al-A'laa",
     "aya": 19,
     "malay": "Yang Paling Tinggi",
     "english": "The Most High",
@@ -784,7 +784,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 88,
-    "name": "Al-Ghaasyiyah",
+    "name": "88 Al-Ghaasyiyah",
     "aya": 26,
     "malay": "Hari Pembalasan",
     "english": "The Overwhelming",
@@ -793,7 +793,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 89,
-    "name": "Al-Fajr",
+    "name": "89 Al-Fajr",
     "aya": 30,
     "malay": "Fajar",
     "english": "The Dawn",
@@ -802,7 +802,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 90,
-    "name": "Al-Balad",
+    "name": "90 Al-Balad",
     "aya": 20,
     "malay": "Negeri",
     "english": "The City",
@@ -811,7 +811,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 91,
-    "name": "As-Syams",
+    "name": "91 As-Syams",
     "aya": 15,
     "malay": "Matahari",
     "english": "The Sun",
@@ -820,7 +820,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 92,
-    "name": "Al-Lail",
+    "name": "92 Al-Lail",
     "aya": 21,
     "malay": "Malam",
     "english": "The Night",
@@ -829,7 +829,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 93,
-    "name": "adh-Dhuha",
+    "name": "93 adh-Dhuha",
     "aya": 11,
     "malay": "Waktu Dhuha",
     "english": "The Morning Hours",
@@ -838,7 +838,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 94,
-    "name": "Al-Insyiraah",
+    "name": "94 Al-Insyiraah",
     "aya": 8,
     "malay": "Kelapangan",
     "english": "The Consolation",
@@ -847,7 +847,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 95,
-    "name": "At-Tiin",
+    "name": "95 At-Tiin",
     "aya": 8,
     "malay": "Buah Tin",
     "english": "The Fig",
@@ -856,7 +856,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 96,
-    "name": "Al-'Alaq",
+    "name": "96 Al-'Alaq",
     "aya": 19,
     "malay": "Segumpal Darah",
     "english": "The Clot",
@@ -865,7 +865,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 97,
-    "name": "Al-Qadr",
+    "name": "97 Al-Qadr",
     "aya": 5,
     "malay": "Kemuliaan",
     "english": "The Power, Fate",
@@ -874,7 +874,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 98,
-    "name": "Al-Bayyinah",
+    "name": "98 Al-Bayyinah",
     "aya": 8,
     "malay": "Bukti Yang Nyata",
     "english": "The Evidence",
@@ -883,7 +883,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 99,
-    "name": "Az-Zalzalah",
+    "name": "99 Az-Zalzalah",
     "aya": 8,
     "malay": "Kegoncangan",
     "english": "The Earthquake",
@@ -892,7 +892,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 100,
-    "name": "Al-'Aadiyat",
+    "name": "100 Al-'Aadiyat",
     "aya": 11,
     "malay": "Kuda Perang",
     "english": "The Chargers",
@@ -901,7 +901,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 101,
-    "name": "Al-Qaari'ah",
+    "name": "101 Al-Qaari'ah",
     "aya": 11,
     "malay": "Hari Kiamat",
     "english": "The Calamity",
@@ -910,7 +910,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 102,
-    "name": "At-Takaathur",
+    "name": "102 At-Takaathur",
     "aya": 8,
     "malay": "Bermegah-Megah",
     "english": "Competition",
@@ -919,7 +919,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 103,
-    "name": "Al-'Asr",
+    "name": "103 Al-'Asr",
     "aya": 3,
     "malay": "Masa",
     "english": "The Declining Day, Epoch",
@@ -928,7 +928,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 104,
-    "name": "Al-Humazah",
+    "name": "104 Al-Humazah",
     "aya": 9,
     "malay": "Pengumpat",
     "english": "The Traducer",
@@ -937,7 +937,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 105,
-    "name": "Al-Fiil",
+    "name": "105 Al-Fiil",
     "aya": 5,
     "malay": "Gajah",
     "english": "The Elephant",
@@ -946,7 +946,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 106,
-    "name": "Quraisy",
+    "name": "106 Quraisy",
     "aya": 4,
     "malay": "Suku Quraisy",
     "english": "The Quraysh",
@@ -955,7 +955,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 107,
-    "name": "Al-Maa'uun",
+    "name": "107 Al-Maa'uun",
     "aya": 7,
     "malay": "Bantuan",
     "english": "Aimsgiving",
@@ -964,7 +964,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 108,
-    "name": "Al-Kauthar",
+    "name": "108 Al-Kauthar",
     "aya": 3,
     "malay": "Nikmat Yang Banyak",
     "english": "Abundance",
@@ -973,7 +973,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 109,
-    "name": "Al-Kaafiruun",
+    "name": "109 Al-Kaafiruun",
     "aya": 6,
     "malay": "Orang Kafir",
     "english": "The Disbelievers",
@@ -982,7 +982,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 110,
-    "name": "An-Nasr",
+    "name": "110 An-Nasr",
     "aya": 3,
     "malay": "Pertolongan",
     "english": "The Divine Support",
@@ -991,7 +991,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 111,
-    "name": "Al-Masad",
+    "name": "111 Al-Masad",
     "aya": 5,
     "malay": "Sabut",
     "english": "The Palm Fibre",
@@ -1000,7 +1000,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 112,
-    "name": "Al-Ikhlaas",
+    "name": "112 Al-Ikhlaas",
     "aya": 4,
     "malay": "Tauhid",
     "english": "Sincerity",
@@ -1009,7 +1009,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 113,
-    "name": "Al-Falaq",
+    "name": "113 Al-Falaq",
     "aya": 5,
     "malay": "Waktu Subuh",
     "english": "The Dawn",
@@ -1018,7 +1018,7 @@ const List<Map<String, dynamic>> surahLocal = [
   },
   {
     "id": 114,
-    "name": "An-Naas",
+    "name": "114 An-Naas",
     "aya": 6,
     "malay": "Manusia",
     "english": "Mankind",
