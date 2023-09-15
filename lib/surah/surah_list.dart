@@ -1,5 +1,7 @@
+import 'dart:convert' show json;
+
 import 'package:flutter/material.dart';
-import 'package:quran_tajweed3/surah/surah_data.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -14,19 +16,19 @@ class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
 
-  Future<void> _loadSurahData() async {
-    // final jsonString = await rootBundle.loadString('assets/json/surahs.json');
-    // final List<dynamic> jsonData = json.decode(jsonString);
-    setState(() {
-      surahData = surahLocal;
-      filteredSurahData = surahData; // Initialize filtered data
-    });
-  }
-
   @override
   void initState() {
     super.initState();
-    _loadSurahData();
+    loadSurahData();
+  }
+
+  Future<void> loadSurahData() async {
+    final jsonString = await rootBundle.loadString('assets/json/surahs.json');
+    final List<dynamic> jsonData = json.decode(jsonString);
+    setState(() {
+      surahData = jsonData.cast<Map<String, dynamic>>();
+      filteredSurahData = surahData; // Initialize filtered data
+    });
   }
 
   void _filterSurahs(String query) {
@@ -130,34 +132,53 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   child: ListView.builder(
                     itemCount: filteredSurahData.length,
                     itemBuilder: (BuildContext context, int index) {
-                      return Column(
-                        children: [
-                          ListTile(
-                            title: Text(
-                              filteredSurahData[index]['name'],
-                              style:
-                                  TextStyle(fontSize: 20, color: Colors.white),
-                            ),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => SurahDetailsScreen(
-                                    surah: filteredSurahData[index],
-                                    verseIndex: 0,
-                                    surahIndex: index + 1,
-                                    verses: [],
+                      return Card(
+                        color: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: ListTile(
+                          title: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                filteredSurahData[index]['id'].toString() +
+                                    filteredSurahData[index]['name'],
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 20),
+                                child: Text(
+                                  filteredSurahData[index]['arabic'],
+                                  style: TextStyle(
+                                    fontSize: 30,
+                                    color: Colors.black,
                                   ),
                                 ),
-                              );
-                            },
-                            trailing: Text(
-                              filteredSurahData[index]['arabic'],
-                              style: TextStyle(
-                                  fontSize: 30, color: quaternaryColor),
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => SurahDetailsScreen(
+                                  surah: filteredSurahData[index],
+                                  verseIndex: 0,
+                                  surahIndex: index + 1,
+                                ),
+                              ),
+                            );
+                          },
+                          trailing: Text(
+                            filteredSurahData[index]['english'],
+                            style: TextStyle(fontSize: 15, color: Colors.black),
+                          ),
+                        ),
                       );
                     },
                   ),

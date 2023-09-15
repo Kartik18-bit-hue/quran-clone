@@ -12,13 +12,11 @@ class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
   final int verseIndex; // Add this field to specify the verse to scroll to
   final int surahIndex;
-  final List<Map<String, dynamic>> verses;
   const SurahDetailsScreen({
     super.key,
     required this.surah,
     required this.verseIndex,
     required this.surahIndex,
-    required this.verses,
   });
 
   @override
@@ -33,7 +31,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    verses = widget.verses;
+    verses = List.from(widget.surah['verses']);
     bookmarkStatus =
         List.generate(verses.length, (index) => isVerseBookmarked(index));
 
