@@ -121,7 +121,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             icon: const Icon(Icons.list),
             onPressed: () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => SurahListScreen()));
+                  MaterialPageRoute(builder: (_) => const SurahListScreen()));
             },
           ),
         ],

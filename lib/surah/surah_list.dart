@@ -7,6 +7,8 @@ import 'package:string_similarity/string_similarity.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
+  const SurahListScreen({super.key});
+
   @override
   _SurahListScreenState createState() => _SurahListScreenState();
 }

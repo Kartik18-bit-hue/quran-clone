@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
+import 'package:quran_tajweed3/surah/al-fatihah.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 import 'bookmark/group.dart';
@@ -17,7 +18,10 @@ Future<void> main() async {
   await openHiveBox(); // Call the openHiveBox function
   await Hive.openBox<Map>(
       'surahBox'); // Open the Hive box for storing Surah data
-  runApp(MyApp());
+  runApp(
+      const MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: alfatihah()));
 }
 
 class MyApp extends StatelessWidget {
@@ -57,7 +61,7 @@ class MyHomePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => SurahListScreen(),
+                    builder: (context) => const SurahListScreen(),
                   ),
                 );
               },
@@ -69,7 +73,7 @@ class MyHomePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => GroupBookmark(),
+                    builder: (context) => const GroupBookmark(),
                   ),
                 );
               },
