@@ -1,21 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/hive_manager.dart';
+
 import '../bookmark/group.dart';
 import 'surah_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
   final int verseIndex; // Add this field to specify the verse to scroll to
-
-  SurahDetailsScreen({required this.surah, required this.verseIndex});
+  final int surahIndex;
+  const SurahDetailsScreen({
+    super.key,
+    required this.surah,
+    required this.verseIndex,
+    required this.surahIndex,
+  });
 
   @override
-  _SurahDetailsScreenState createState() => _SurahDetailsScreenState();
+  SurahDetailsScreenState createState() => SurahDetailsScreenState();
 }
 
-class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
+class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
@@ -45,11 +53,12 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return box.values.any((bookmark) => bookmark.text == verseText);
   }
 
-  void toggleBookmark(int verseIndex, String surahName, int surahId) async {
+  void toggleBookmark(int verseIndex, String surahName,
+      BookmarkProvider bookmarkProvider) async {
     final verseText = verses[verseIndex]['text'];
     final verseVerse = verses[verseIndex]['verse'];
-    final bookmark =
-        model.BookmarkedVerse(surahId, verseText, verseVerse, surahName);
+    final bookmark = model.BookmarkedVerse(
+        verseText, verseVerse, surahName, widget.surahIndex);
 
     final isBookmarked = isVerseBookmarked(verseIndex);
 
@@ -60,11 +69,15 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
       if (indexToRemove >= 0) {
         removeBookmark(indexToRemove);
+        // remove from provider
+        bookmarkProvider.update(box.values.toList()[indexToRemove], false);
         // Show a red snackbar for deletion
         showSnackbar('Bookmark removed!', Colors.red);
       }
     } else {
       addBookmark(bookmark);
+      // add to provider
+      bookmarkProvider.update(bookmark, true);
       // Show a green snackbar for addition
       showSnackbar('Bookmark added!', Colors.green);
     }
@@ -77,7 +90,7 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
   void showSnackbar(String message, Color backgroundColor) {
     final snackBar = SnackBar(
       content: Text(message),
-      duration: Duration(seconds: 2),
+      duration: const Duration(seconds: 2),
       backgroundColor: backgroundColor,
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -89,37 +102,15 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
           verseIndex * 200.0; // Adjust the scrolling offset as needed
       _scrollController.animateTo(
         scrollOffset,
-        duration: Duration(seconds: 1), // You can adjust the duration
+        duration: const Duration(seconds: 1), // Adjust the duration
         curve: Curves.easeInOut,
       );
     }
   }
 
-  bool isIqlabCharacter(String character) {
-    // Implement your specific Iqlab detection logic here
-    // Example: Check if the character is the Arabic letter "ب"
-    return character == "ب";
-  }
-
-  // Modify the detectHukumIqlab function to accept a list of verse texts
-  void detectHukumIqlab(List<String> verses) {
-    for (var verse in verses) {
-      bool isIqlabDetectedInVerse = isIqlabDetected(verse);
-      // Handle the result for each verse (you can print or update the UI here)
-      print('Hukum Iqlab Detected: $isIqlabDetectedInVerse');
-    }
-  }
-
-  bool isIqlabDetected(String verse) {
-    // Implement your specific Iqlab detection logic for a single verse
-    // Example: Check if the verse text contains "ب"
-    return verse.contains("ب");
-  }
-
-  bool isIqlabDetectedInVerse = false; // Initialize to false
-
   @override
   Widget build(BuildContext context) {
+    var bookmark = Provider.of<BookmarkProvider>(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.surah['name']),
@@ -144,14 +135,14 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
             child: Text(isIqlabDetectedInVerse ? 'Iqlab' : 'Iqlab'), // Change button text
           ),
           IconButton(
-            icon: Icon(Icons.bookmarks),
+            icon: const Icon(Icons.bookmarks),
             onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => groupBookmark()));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const GroupBookmark()));
             },
           ),
           IconButton(
-            icon: Icon(Icons.list),
+            icon: const Icon(Icons.list),
             onPressed: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (_) => SurahListScreen()));
@@ -159,80 +150,54 @@ class _SurahDetailsScreenState extends State<SurahDetailsScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              itemCount: verses.length,
-              itemBuilder: (BuildContext context, int index) {
-                final verse = verses[index];
-                final verseText = verse['text'];
-
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Card(
-                    elevation: 4,
-                    color: Colors.blue[100],
-                    child: ListTile(
-                      title: Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                fontSize: 25,
-                                fontFamily: 'MeQuran2',
-                                color: Colors.black, // Default color
-                              ),
-                              children: [
-                                for (int i = 0; i < verseText.length; i++)
-                                  TextSpan(
-                                    text: verseText[i],
-                                    style: TextStyle(
-                                      color: isIqlabDetectedInVerse &&
-                                              isIqlabCharacter(verseText[i])
-                                          ? Colors.blue
-                                          : Colors.black,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      subtitle: Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            'Verse ${verse['verse']}',
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                      trailing: Column(
-                        children: [
-                          IconButton(
-                            icon: bookmarkStatus[index]
-                                ? Icon(Icons.bookmark)
-                                : Icon(Icons.bookmark_border),
-                            onPressed: () {
-                              toggleBookmark(index, widget.surah['name'],
-                                  widget.surah['id']);
-                            },
-                          ),
-                        ],
+      body: ListView.builder(
+        controller: _scrollController, // Use the scroll controller
+        itemCount: verses.length,
+        itemBuilder: (BuildContext context, int index) {
+          final verse = verses[index];
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Card(
+              elevation: 4,
+              color: Colors.blue[100],
+              child: ListTile(
+                title: Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      verse['text'],
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(
+                        fontSize: 25,
+                        fontFamily: 'MeQuran2',
                       ),
                     ),
                   ),
-                );
-              },
+                ),
+                subtitle: Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      'Verse ${verse['verse']}',
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                trailing: IconButton(
+                  icon: bookmarkStatus[index]
+                      ? const Icon(Icons.bookmark)
+                      : const Icon(Icons.bookmark_border),
+                  onPressed: () {
+                    toggleBookmark(index, widget.surah['name'], bookmark);
+                  },
+                ),
+              ),
             ),
           ),
         ],

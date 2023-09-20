@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+
 import 'bookmarked_verse_model.dart'; // Import your model class
 
 class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
@@ -12,8 +13,8 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
     final text = reader.read();
     final verse = reader.read();
     final name = reader.read();
-
-    return BookmarkedVerse(id, text, verse, name);
+    final suraId = reader.read();
+    return BookmarkedVerse(text, verse, name, suraId);
   }
 
   @override
@@ -23,6 +24,6 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
     writer.write(obj.text);
     writer.write(obj.verse);
     writer.write(obj.name);
-
+    writer.write(obj.suraId);
   }
 }

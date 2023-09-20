@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
+
+import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 import 'bookmark/group.dart';
 import 'hive_manager.dart'; // Import Hive manager file
 import 'surah/surah_list.dart';
-import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 
 Future<void> main() async {
   Hive.initFlutter();
@@ -12,25 +15,33 @@ Future<void> main() async {
   Hive.registerAdapter(BookmarkedVerseAdapter());
 
   await openHiveBox(); // Call the openHiveBox function
-  await Hive.openBox<Map>('surahBox'); // Open the Hive box for storing Surah data
+  await Hive.openBox<Map>(
+      'surahBox'); // Open the Hive box for storing Surah data
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'QURAN TAJWEED',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<BookmarkProvider>(
+            create: (context) => BookmarkProvider())
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'QURAN TAJWEED',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const MyHomePage(),
       ),
-      home: MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatelessWidget {
-  const MyHomePage({Key? key}); // Use 'Key?' instead of 'super.key'
+  const MyHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +64,13 @@ class MyHomePage extends StatelessWidget {
               },
               child: const Text('View all Surah'),
             ),
-            SizedBox(height: 20), // Adding some spacing between buttons
+            const SizedBox(height: 20), // Adding some spacing between buttons
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => groupBookmark(),
+                    builder: (context) => GroupBookmark(),
                   ),
                 );
               },

@@ -14,21 +14,23 @@ class BookmarkedVerse {
   @HiveField(2)
   final int verse;
 
-   @HiveField(3)
+  @HiveField(2)
   final String name;
 
-  BookmarkedVerse(this.id, this.text, this.verse, this.name);
+  @HiveField(3)
+  final int suraId;
 
+  BookmarkedVerse(this.text, this.verse, this.name, this.suraId);
   static BookmarkedVerse migrateData(Map<String, dynamic> oldData) {
     final int id = oldData['id'];
     final String text = oldData['text'];
     final int verse = oldData['verse'];
+    final String name = oldData['name'] ?? '';
     // Existing field initializers...
 
     // Add the new field with a default value or calculate it based on existing data.
-    final String name = oldData['name'] ?? ''; // Use a default value or calculation here.
-
-    return BookmarkedVerse(id, text, verse, name /*, other fields... */);
+    final int suraId = oldData['suraId'] ?? '';
+    // Use a default value or calculation here.
+    return BookmarkedVerse(text, verse, name, suraId /*, other fields... */);
   }
-  
 }
