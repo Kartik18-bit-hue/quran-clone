@@ -27,14 +27,12 @@ class BookmarkedVerseAdapter extends TypeAdapter<BookmarkedVerse> {
   @override
   void write(BinaryWriter writer, BookmarkedVerse obj) {
     writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.id)
-      ..writeByte(1)
-      ..write(obj.text)
-      ..writeByte(2)
-      ..write(obj.name)
       ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.text)
+      ..writeByte(1)
+      ..write(obj.name)
+      ..writeByte(2)
       ..write(obj.suraId);
   }
 
