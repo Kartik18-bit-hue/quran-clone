@@ -7,6 +7,7 @@
     "english": "The Opening",
     "place": "Makkah",
     "arabic": "الفَاتِحَة",
+    "arab no": "١",
     "verses": [
       {
         "id": 1,
@@ -53,6 +54,7 @@
     "english": "The Cow",
     "place": "Madinah",
     "arabic": "البَقَرَة",
+    "arab no": "٢",
     "verses": [
       {
         "id": 2,
@@ -1494,6 +1496,7 @@
     "english": "The Family of Imran",
     "place": "Madinah",
     "arabic": "آل عِمْرَان",
+    "arab no": "٣",
     "verses": [
       {
         "id": 3,
@@ -2505,6 +2508,7 @@
     "english": "The Women",
     "place": "Madinah",
     "arabic": "النِّسَاء",
+    "arab no": "٤",
     "verses": [
       {
         "id": 4,
@@ -3396,6 +3400,7 @@
     "english": "The Table",
     "place": "Madinah",
     "arabic": "المَائدة",
+    "arab no": "٥",
     "verses": [
       {
         "id": 5,
@@ -4007,6 +4012,7 @@
     "english": "The Cattle",
     "place": "Makkah",
     "arabic": "الأنعَام",
+    "arab no": "٦",
     "verses": [
       {
         "id": 6,
@@ -4843,6 +4849,7 @@
     "english": "The Heights",
     "place": "Makkah",
     "arabic": "الأعْرَاف",
+    "arab no": "٧",
     "verses": [
       {
         "id": 7,
@@ -5884,6 +5891,7 @@
     "english": "The Spoils of War",
     "place": "Madinah",
     "arabic": "الأنْفَال",
+    "arab no": "٨",
     "verses": [
       {
         "id": 8,
@@ -6270,6 +6278,7 @@
     "english": "The Repentance",
     "place": "Madinah",
     "arabic": "التّوبَة",
+    "arab no": "٩",
     "verses": [
       {
         "id": 9,
@@ -6926,6 +6935,7 @@
     "english": "Jonas",
     "place": "Makkah",
     "arabic": "يُونسْ",
+    "arab no": "١٠",
     "verses": [
       {
         "id": 10,
@@ -7482,6 +7492,7 @@
     "english": "Hud",
     "place": "Makkah",
     "arabic": "هُود",
+    "arab no": "١١",
     "verses": [
       {
         "id": 11,
@@ -8108,6 +8119,7 @@
     "english": "Joseph",
     "place": "Makkah",
     "arabic": "يُوسُف",
+    "arab no": "١٢",
     "verses": [
       {
         "id": 12,
@@ -8674,6 +8686,7 @@
     "english": "The Thunder",
     "place": "Madinah",
     "arabic": "الرّعْد",
+    "arab no": "١٣",
     "verses": [
       {
         "id": 13,
@@ -8900,6 +8913,7 @@
     "english": "Abraham",
     "place": "Makkah",
     "arabic": "إبراهيْم",
+    "arab no": "١٤",
     "verses": [
       {
         "id": 14,
@@ -9171,6 +9185,7 @@
     "english": "The Rock",
     "place": "Makkah",
     "arabic": "الحِجْر",
+    "arab no": "١٥",
     "verses": [
       {
         "id": 15,
@@ -9677,6 +9692,7 @@
     "english": "The Bee",
     "place": "Makkah",
     "arabic": "النّحْل",
+    "arab no": "١٦",
     "verses": [
       {
         "id": 16,
@@ -10328,6 +10344,7 @@
     "english": "The Night Journey",
     "place": "Makkah",
     "arabic": "الإسْرَاء",
+    "arab no": "١٧",
     "verses": [
       {
         "id": 17,
@@ -10894,6 +10911,7 @@
     "english": "The Cave",
     "place": "Makkah",
     "arabic": "الكهْف",
+    "arab no": "١٨",
     "verses": [
       {
         "id": 18,
@@ -11455,6 +11473,7 @@
     "english": "Mary",
     "place": "Makkah",
     "arabic": "مَريَمْ",
+    "arab no": "١٩",
     "verses": [
       {
         "id": 19,
@@ -11956,6 +11975,7 @@
     "english": "Taa Haa",
     "place": "Makkah",
     "arabic": "طه",
+    "arab no": "٢٠",
     "verses": [
       {
         "id": 20,
@@ -12642,6 +12662,7 @@
     "english": "The Prophets",
     "place": "Makkah",
     "arabic": "الأنبيَاء",
+    "arab no": "٢١",
     "verses": [
       {
         "id": 21,
@@ -13213,6 +13234,7 @@
     "english": "The Pilgrimage",
     "place": "Madinah",
     "arabic": "الحَجّ",
+    "arab no": "٢٢",
     "verses": [
       {
         "id": 22,
@@ -13614,6 +13636,7 @@
     "english": "The Believers",
     "place": "Makkah",
     "arabic": "المؤمنون",
+    "arab no": "٢٣",
     "verses": [
       {
         "id": 23,
@@ -14215,6 +14238,7 @@
     "english": "The Light",
     "place": "Madinah",
     "arabic": "النُّور",
+    "arab no": "٢٤",
     "verses": [
       {
         "id": 24,
@@ -14546,6 +14570,7 @@
     "english": "The Criterion",
     "place": "Makkah",
     "arabic": "الفُرْقان",
+    "arab no": "٢٥",
     "verses": [
       {
         "id": 25,
@@ -14942,6 +14967,7 @@
     "english": "The Poets",
     "place": "Makkah",
     "arabic": "الشُّعَرَاء",
+    "arab no": "٢٦",
     "verses": [
       {
         "id": 26,
@@ -16088,6 +16114,7 @@
     "english": "The Ant",
     "place": "Makkah",
     "arabic": "النَّمْل",
+    "arab no": "٢٧",
     "verses": [
       {
         "id": 27,
@@ -16564,6 +16591,7 @@
     "english": "The Stories",
     "place": "Makkah",
     "arabic": "القصص",
+    "arab no": "٢٨",
     "verses": [
       {
         "id": 28,
@@ -17015,6 +17043,7 @@
     "english": "The Spider",
     "place": "Makkah",
     "arabic": "العَنكبوت",
+    "arab no": "٢٩",
     "verses": [
       {
         "id": 29,
@@ -17371,6 +17400,7 @@
     "english": "The Romans",
     "place": "Makkah",
     "arabic": "الرُّوم",
+    "arab no": "٣٠",
     "verses": [
       {
         "id": 30,
@@ -17682,6 +17712,7 @@
     "english": "Luqman",
     "place": "Makkah",
     "arabic": "لقمَان",
+    "arab no": "٣١",
     "verses": [
       {
         "id": 31,
@@ -17863,6 +17894,7 @@
     "english": "The Prostration",
     "place": "Makkah",
     "arabic": "السَّجْدَة",
+    "arab no": "٣٢",
     "verses": [
       {
         "id": 32,
@@ -18024,6 +18056,7 @@
     "english": "The Clans",
     "place": "Madinah",
     "arabic": "الأحزَاب",
+    "arab no": "٣٣",
     "verses": [
       {
         "id": 33,
@@ -18393,13 +18426,14 @@
     ]
   },
   {
-    "id": 8,
+    "id": 34,
     "name": "Saba'",
     "aya": 54,
     "malay": "Kaum Saba’",
     "english": "Sheba",
     "place": "Makkah",
     "arabic": "سَبَاء",
+    "arab no": "٣٤",
     "verses": [
       {
         "id": 34,
@@ -18681,6 +18715,7 @@
     "english": "The Originator",
     "place": "Makkah",
     "arabic": "فاَطِر",
+    "arab no": "٣٥",
     "verses": [
       {
         "id": 35,
@@ -18917,6 +18952,7 @@
     "english": "Yaseen",
     "place": "Makkah",
     "arabic": "يسْ",
+    "arab no": "٣٦",
     "verses": [
       {
         "id": 36,
@@ -19343,6 +19379,7 @@
     "english": "Those Wdrawn up in Ranks",
     "place": "Makkah",
     "arabic": "الصَّافَات",
+    "arab no": "٣٧",
     "verses": [
       {
         "id": 37,
@@ -20264,6 +20301,7 @@
     "english": "The letter Saad",
     "place": "Makkah",
     "arabic": "ص",
+    "arab no": "٣٨",
     "verses": [
       {
         "id": 38,
@@ -20715,6 +20753,7 @@
     "english": "The Groups",
     "place": "Makkah",
     "arabic": "الزمر",
+    "arab no": "٣٩",
     "verses": [
       {
         "id": 39,
@@ -21101,6 +21140,7 @@
     "english": "The Forgiver",
     "place": "Makkah",
     "arabic": "غافر",
+    "arab no": "٤٠",
     "verses": [
       {
         "id": 40,
@@ -21537,6 +21577,7 @@
     "english": "Explain in detail",
     "place": "Makkah",
     "arabic": "فُصِّلَت",
+    "arab no": "٤١",
     "verses": [
       {
         "id": 41,
@@ -21818,6 +21859,7 @@
     "english": "Consultation",
     "place": "Makkah",
     "arabic": "ٱلشُّورىٰ",
+    "arab no": "٤٢",
     "verses": [
       {
         "id": 42,
@@ -22094,6 +22136,7 @@
     "english": "Ornaments of gold",
     "place": "Makkah",
     "arabic": "ٱلْزُّخْرُف",
+    "arab no": "٤٣",
     "verses": [
       {
         "id": 43,
@@ -22550,6 +22593,7 @@
     "english": "The Smoke",
     "place": "Makkah",
     "arabic": "ٱلدُّخَان",
+    "arab no": "٤٤",
     "verses": [
       {
         "id": 44,
@@ -22856,6 +22900,7 @@
     "english": "Crouching",
     "place": "Makkah",
     "arabic": "ٱلْجَاثِيَة",
+    "arab no": "٤٥",
     "verses": [
       {
         "id": 45,
@@ -23052,6 +23097,7 @@
     "english": "The Dunes",
     "place": "Makkah",
     "arabic": "ٱلْأَحْقَاف",
+    "arab no": "٤٦",
     "verses": [
       {
         "id": 46,
@@ -23238,6 +23284,7 @@
     "english": "Muhammad",
     "place": "Madinah",
     "arabic": "مُحَمَّد",
+    "arab no": "٤٧",
     "verses": [
       {
         "id": 47,
@@ -23439,6 +23486,7 @@
     "english": "The Victory",
     "place": "Madinah",
     "arabic": "الفتح",
+    "arab no": "٤٨",
     "verses": [
       {
         "id": 48,
@@ -23595,6 +23643,7 @@
     "english": "The Inner Apartments",
     "place": "Madinah",
     "arabic": "ٱلْحُجُرَات",
+    "arab no": "٤٩",
     "verses": [
       {
         "id": 49,
@@ -23696,6 +23745,7 @@
     "english": "The letter Qaaf",
     "place": "Makkah",
     "arabic": "ق",
+    "arab no": "٥٠",
     "verses": [
       {
         "id": 50,
@@ -23932,6 +23982,7 @@
     "english": "The Winnowing Wind",
     "place": "Makkah",
     "arabic": "ٱلذَّارِيَات",
+    "arab no": "٥١",
     "verses": [
       {
         "id": 51,
@@ -24243,6 +24294,7 @@
     "english": "The Mount",
     "place": "Makkah",
     "arabic": "ٱلطُّور",
+    "arab no": "٥٢",
     "verses": [
       {
         "id": 52,
@@ -24499,6 +24551,7 @@
     "english": "The Star",
     "place": "Makkah",
     "arabic": "ٱلنَّجْم",
+    "arab no": "٥٣",
     "verses": [
       {
         "id": 53,
@@ -24820,6 +24873,7 @@
     "english": "The Moon",
     "place": "Makkah",
     "arabic": "ٱلْقَمَر",
+    "arab no": "٥٤",
     "verses": [
       {
         "id": 54,
@@ -25106,6 +25160,7 @@
     "english": "The Beneficentl",
     "place": "Madinah",
     "arabic": "ٱلرَّحْمَٰن",
+    "arab no": "٥٥",
     "verses": [
       {
         "id": 55,
@@ -25507,6 +25562,7 @@
     "english": "The Inevitable",
     "place": "Makkah",
     "arabic": "ٱلْوَاقِعَة",
+    "arab no": "٥٦",
     "verses": [
       {
         "id": 56,
@@ -25998,6 +26054,7 @@
     "english": "The Iron",
     "place": "Madinah",
     "arabic": "ٱلْحَدِيد",
+    "arab no": "٥٧",
     "verses": [
       {
         "id": 57,
@@ -26154,6 +26211,7 @@
     "english": "The Pleading Woman",
     "place": "Madinah",
     "arabic": "ٱلْمُجَادلَة",
+    "arab no": "٥٨",
     "verses": [
       {
         "id": 58,
@@ -26275,6 +26333,7 @@
     "english": "The Exile",
     "place": "Madinah",
     "arabic": "ٱلْحَشْر",
+    "arab no": "٥٩",
     "verses": [
       {
         "id": 59,
@@ -26406,6 +26465,7 @@
     "english": "She that is to be examined",
     "place": "Madinah",
     "arabic": "ٱلْمُمْتَحَنَة",
+    "arab no": "٦٠",
     "verses": [
       {
         "id": 60,
@@ -26482,6 +26542,7 @@
     "english": "The Ranks",
     "place": "Madinah",
     "arabic": "ٱلصَّفّ",
+    "arab no": "٦١",
     "verses": [
       {
         "id": 61,
@@ -26563,6 +26624,7 @@
     "english": "Friday",
     "place": "Madinah",
     "arabic": "ٱلْجُمُعَة",
+    "arab no": "٦٢",
     "verses": [
       {
         "id": 62,
@@ -26629,6 +26691,7 @@
     "english": "The Hypocrites",
     "place": "Madinah",
     "arabic": "المنَافِقون",
+    "arab no": "٦٣",
     "verses": [
       {
         "id": 63,
@@ -26695,6 +26758,7 @@
     "english": "Mutual Disillusion",
     "place": "Madinah",
     "arabic": "التغَابُن",
+    "arab no": "٦٤",
     "verses": [
       {
         "id": 64,
@@ -26796,6 +26860,7 @@
     "english": "Divorce",
     "place": "Madinah",
     "arabic": "الطلَاق",
+    "arab no": "٦٥",
     "verses": [
       {
         "id": 65,
@@ -26867,6 +26932,7 @@
     "english": "The Prohibition",
     "place": "Madinah",
     "arabic": "التحْريم",
+    "arab no": "٦٦",
     "verses": [
       {
         "id": 66,
@@ -26938,6 +27004,7 @@
     "english": "The Sovereignty",
     "place": "Makkah",
     "arabic": "المُلْك",
+    "arab no": "٦٧",
     "verses": [
       {
         "id": 67,
@@ -27099,6 +27166,7 @@
     "english": "The Pen",
     "place": "Makkah",
     "arabic": "القَلَم",
+    "arab no": "٦٨",
     "verses": [
       {
         "id": 68,
@@ -27370,6 +27438,7 @@
     "english": "The Reality",
     "place": "Makkah",
     "arabic": "الحَاقَّة",
+    "arab no": "٦٩",
     "verses": [
       {
         "id": 69,
@@ -27641,6 +27710,7 @@
     "english": "The Ascending Stairways",
     "place": "Makkah",
     "arabic": "المعَارج",
+    "arab no": "٧٠",
     "verses": [
       {
         "id": 70,
@@ -27872,6 +27942,7 @@
     "english": "Noah",
     "place": "Makkah",
     "arabic": "نُوح",
+    "arab no": "٧١",
     "verses": [
       {
         "id": 71,
@@ -28023,6 +28094,7 @@
     "english": "The Jinn",
     "place": "makkah",
     "arabic": "الجِن",
+    "arab no": "٧٢",
     "verses": [
       {
         "id": 72,
@@ -28174,6 +28246,7 @@
     "english": "The Enshrouded One",
     "place": "Makkah",
     "arabic": "المُزَّمِّل",
+    "arab no": "٧٣",
     "verses": [
       {
         "id": 73,
@@ -28285,6 +28358,7 @@
     "english": "The Cloaked One",
     "place": "Makkah",
     "arabic": "المُدَّثِّر",
+    "arab no": "٧٤",
     "verses": [
       {
         "id": 74,
@@ -28576,6 +28650,7 @@
     "english": "The Resurrection",
     "place": "Makkah",
     "arabic": "القِيَامَة",
+    "arab no": "٧٥",
     "verses": [
       {
         "id": 75,
@@ -28787,6 +28862,7 @@
     "english": "Man",
     "place": "Madinah",
     "arabic": "الإنسَان",
+    "arab no": "٧٦",
     "verses": [
       {
         "id": 76,
@@ -28953,6 +29029,7 @@
     "english": "The Emissaries",
     "place": "Makkah",
     "arabic": "المُرسَلات",
+    "arab no": "٧٧",
     "verses": [
       {
         "id": 77,
@@ -29214,6 +29291,7 @@
     "english": "The Annoucement",
     "place": "Makkah",
     "arabic": "النَّبَأ",
+    "arab no": "٧٨",
     "verses": [
       {
         "id": 78,
@@ -29425,6 +29503,7 @@
     "english": "Those Who Drag Forth",
     "place": "Makkah",
     "arabic": "النّازعَات",
+    "arab no": "٧٩",
     "verses": [
       {
         "id": 79,
@@ -29666,6 +29745,7 @@
     "english": "He Frowned",
     "place": "Makkah",
     "arabic": "عَبَس",
+    "arab no": "٨٠",
     "verses": [
       {
         "id": 80,
@@ -29887,6 +29967,7 @@
     "english": "The Overthrowing",
     "place": "Makkah",
     "arabic": "التَّكوير",
+    "arab no": "٨١",
     "verses": [
       {
         "id": 81,
@@ -30043,6 +30124,7 @@
     "english": "The Cleaving",
     "place": "Makkah",
     "arabic": "الانفِطار",
+    "arab no": "٨٢",
     "verses": [
       {
         "id": 82,
@@ -30149,6 +30231,7 @@
     "english": "Defrauding",
     "place": "Makkah",
     "arabic": "المطفِّفِين",
+    "arab no": "٨٣",
     "verses": [
       {
         "id": 83,
@@ -30340,6 +30423,7 @@
     "english": "The Splitting Open",
     "place": "Makkah",
     "arabic": "الانْشِقَاق",
+    "arab no": "٨٤",
     "verses": [
       {
         "id": 84,
@@ -30476,6 +30560,7 @@
     "english": "The Constellations",
     "place": "Makkah",
     "arabic": "البرُوج",
+    "arab no": "٨٥",
     "verses": [
       {
         "id": 85,
@@ -30597,6 +30682,7 @@
     "english": "The Morning Star",
     "place": "Makkah",
     "arabic": "الطَّارِق",
+    "arab no": "٨٦",
     "verses": [
       {
         "id": 86,
@@ -30693,6 +30779,7 @@
     "english": "The Most High",
     "place": "Makkah",
     "arabic": "الأَعْلى",
+    "arab no": "٨٧",
     "verses": [
       {
         "id": 87,
@@ -30799,6 +30886,7 @@
     "english": "The Overwhelming",
     "place": "Makkah",
     "arabic": "الغَاشِية",
+    "arab no": "٨٨",
     "verses": [
       {
         "id": 88,
@@ -30940,6 +31028,7 @@
     "english": "The Dawn",
     "place": "Makkah",
     "arabic": "الفَجْر",
+    "arab no": "٨٩",
     "verses": [
       {
         "id": 89,
@@ -31101,6 +31190,7 @@
     "english": "The City",
     "place": "Makkah",
     "arabic": "البَلَد",
+    "arab no": "٩٠",
     "verses": [
       {
         "id": 90,
@@ -31212,6 +31302,7 @@
     "english": "The Sun",
     "place": "Makkah",
     "arabic": "الشَّمْس",
+    "arab no": "٩١",
     "verses": [
       {
         "id": 91,
@@ -31298,6 +31389,7 @@
     "english": "The Night",
     "place": "Makkah",
     "arabic": "الليْل",
+    "arab no": "٩٢",
     "verses": [
       {
         "id": 92,
@@ -31414,6 +31506,7 @@
     "english": "The Morning Hours",
     "place": "Makkah",
     "arabic": "الضُّحَى",
+    "arab no": "٩٣",
     "verses": [
       {
         "id": 93,
@@ -31480,6 +31573,7 @@
     "english": "The Consolation",
     "place": "Makkah",
     "arabic": "الشَّرْح",
+    "arab no": "٩٤",
     "verses": [
       {
         "id": 94,
@@ -31531,6 +31625,7 @@
     "english": "The Fig",
     "place": "Makkah",
     "arabic": "التِّين",
+    "arab no": "٩٥",
     "verses": [
       {
         "id": 95,
@@ -31582,6 +31677,7 @@
     "english": "The Clot",
     "place": "Makkah",
     "arabic": "العَلَق",
+    "arab no": "٩٦",
     "verses": [
       {
         "id": 96,
@@ -31688,6 +31784,7 @@
     "english": "The Power, Fate",
     "place": "Makkah",
     "arabic": "القَدْر",
+    "arab no": "٩٧",
     "verses": [
       {
         "id": 97,
@@ -31724,6 +31821,7 @@
     "english": "The Evidence",
     "place": "Madinah",
     "arabic": "البَينَة",
+    "arab no": "٩٨",
     "verses": [
       {
         "id": 98,
@@ -31775,6 +31873,7 @@
     "english": "The Earthquake",
     "place": "Madinah",
     "arabic": "الزلزَلة",
+    "arab no": "٩٩",
     "verses": [
       {
         "id": 99,
@@ -31826,6 +31925,7 @@
     "english": "The Chargers",
     "place": "Makkah",
     "arabic": "العَادِيات",
+    "arab no": "١٠٠",
     "verses": [
       {
         "id": 100,
@@ -31892,6 +31992,7 @@
     "english": "The Calamity",
     "place": "Makkah",
     "arabic": "القَارِعة",
+    "arab no": "١٠١",
     "verses": [
       {
         "id": 101,
@@ -31958,6 +32059,7 @@
     "english": "Competition",
     "place": "Makkah",
     "arabic": "التَّكَاثر",
+    "arab no": "١٠٢",
     "verses": [
       {
         "id": 102,
@@ -32009,6 +32111,7 @@
     "english": "The Declining Day, Epoch",
     "place": "Makkah",
     "arabic": "العصر",
+    "arab no": "١٠٣",
     "verses": [
       {
         "id": 103,
@@ -32035,6 +32138,7 @@
     "english": "The Traducer",
     "place": "Makkah",
     "arabic": "الهُمَزَة",
+    "arab no": "١٠٤",
     "verses": [
       {
         "id": 104,
@@ -32091,6 +32195,7 @@
     "english": "The Elephant",
     "place": "Makkah",
     "arabic": "الفِيل",
+    "arab no": "١٠٥",
     "verses": [
       {
         "id": 105,
@@ -32127,6 +32232,7 @@
     "english": "The Quraysh",
     "place": "Makkah",
     "arabic": "قُرَيْش",
+    "arab no": "١٠٦",
     "verses": [
       {
         "id": 106,
@@ -32158,6 +32264,7 @@
     "english": "Aimsgiving",
     "place": "Makkah",
     "arabic": "المَاعُون",
+    "arab no": "١٠٧",
     "verses": [
       {
         "id": 107,
@@ -32204,6 +32311,7 @@
     "english": "Abundance",
     "place": "Makkah",
     "arabic": "الكَوْثَر",
+    "arab no": "١٠٨",
     "verses": [
       {
         "id": 108,
@@ -32230,6 +32338,7 @@
     "english": "The Disbelievers",
     "place": "Makkah",
     "arabic": "الكَافِرُون",
+    "arab no": "١٠٩",
     "verses": [
       {
         "id": 109,
@@ -32271,6 +32380,7 @@
     "english": "The Divine Support",
     "place": "Madinah",
     "arabic": "النَّصر",
+    "arab no": "١١٠",
     "verses": [
       {
         "id": 110,
@@ -32297,6 +32407,7 @@
     "english": "The Palm Fibre",
     "place": "Makkah",
     "arabic": "المَسَد",
+    "arab no": "١١١",
     "verses": [
       {
         "id": 111,
@@ -32333,6 +32444,7 @@
     "english": "Sincerity",
     "place": "Makkah",
     "arabic": "الإخْلَاص",
+    "arab no": "١١٢",
     "verses": [
       {
         "id": 112,
@@ -32364,6 +32476,7 @@
     "english": "The Dawn",
     "place": "Makkah",
     "arabic": "الفَلَق",
+    "arab no": "١١٣",
     "verses": [
       {
         "id": 113,
@@ -32400,6 +32513,7 @@
     "english": "Mankind",
     "place": "Makkah",
     "arabic": "النَّاس",
+    "arab no": "١١٤",
     "verses": [
       {
         "id": 114,

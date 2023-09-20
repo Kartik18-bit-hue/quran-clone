@@ -71,121 +71,129 @@ class _SurahListScreenState extends State<SurahListScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              primaryColor,
-              secondaryColor,
-            ],
+      child: Scaffold(
+        backgroundColor: Color(0XFF495057),
+        appBar: AppBar(
+          elevation: 0,
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.transparent,
+          title: Text(
+            "Quran",
+            textAlign: TextAlign.start,
+            style: TextStyle(
+              color: quaternaryColor,
+              fontSize: 30,
+            ),
           ),
         ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            elevation: 0,
-            automaticallyImplyLeading: false,
-            backgroundColor: Colors.transparent,
-            title: Text(
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                  color: tertiaryColor,
-                  fontSize: 30,
-                ),
-                "Quran"),
-          ),
-          body: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextField(
-                  onChanged: _filterSurahs,
-                  style: TextStyle(color: quaternaryColor), // Text when search
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: quinaryColor,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.black), // Set the border color to black
-                      borderRadius: BorderRadius.circular(16),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: TextField(
+                onChanged: _filterSurahs,
+                style: TextStyle(color: Colors.black), // Text when search
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: quaternaryColor,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Colors.black), // Set the border color to black
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  hintText: 'Search',
+                  hintStyle:
+                      const TextStyle(fontSize: 20.0, color: Colors.black),
+                  prefixIcon: Container(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: const Icon(
+                      color: Colors.black,
+                      size: 40,
+                      Icons.search,
                     ),
-                    hintText: 'Search',
-                    hintStyle:
-                        const TextStyle(fontSize: 20.0, color: quaternaryColor),
-                    prefixIcon: Container(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: const Icon(
-                        color: quaternaryColor,
-                        size: 40,
-                        Icons.search,
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: ListView.builder(
+                  itemCount: filteredSurahData.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Card(
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: ListView.builder(
-                    itemCount: filteredSurahData.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Card(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: ListTile(
-                          title: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                filteredSurahData[index]['id'].toString() +
+                      child: ListTile(
+                        title: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
                                     filteredSurahData[index]['name'],
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 20,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 20),
-                                child: Text(
-                                  filteredSurahData[index]['arabic'],
-                                  style: TextStyle(
-                                    fontSize: 30,
-                                    color: Colors.black,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black,
+                                    ),
                                   ),
-                                ),
+                                  Text(
+                                    filteredSurahData[index]['english'],
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => SurahDetailsScreen(
-                                  surah: filteredSurahData[index],
-                                  verseIndex: 0,
-                                  surahIndex: index + 1,
-                                ),
+                            ),
+                            SizedBox(width: 10),
+                            Text(
+                              filteredSurahData[index]['arabic'],
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 30,
+                                color: Colors.black,
                               ),
-                            );
-                          },
-                          trailing: Text(
-                            filteredSurahData[index]['english'],
-                            style: TextStyle(fontSize: 15, color: Colors.black),
-                          ),
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Text(
+                              filteredSurahData[index]['arab no'].toString(),
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 30,
+                                color: Colors.black,
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                          ],
                         ),
-                      );
-                    },
-                  ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SurahDetailsScreen(
+                                surah: filteredSurahData[index],
+                                verseIndex: 0,
+                                surahIndex: index + 1,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
