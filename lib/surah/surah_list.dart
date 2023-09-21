@@ -187,7 +187,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                               alignment: Alignment.center,
                               children: [
                                 const Image(
-                                  width: 50, // Adjust as needed.
+                                  width: 55, // Adjust as needed.
                                   height: 70, // Adjust as needed.
                                   image: AssetImage(
                                       'assets/images/star_symbol.png'), // Provide the image path.
@@ -197,7 +197,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                       .toString(),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 22,
+                                    fontSize: 16,
                                     color: Colors.black,
                                   ),
                                 ),
