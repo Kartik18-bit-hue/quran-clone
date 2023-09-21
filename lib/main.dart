@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
-import 'bookmark/group.dart';
-import 'hive_manager.dart'; // Import Hive manager file
-import 'surah/surah_list.dart';
+import 'hive_manager.dart';
+import 'navigation_screen.dart';
+// Import Hive manager file
 
 Future<void> main() async {
   Hive.initFlutter();
@@ -34,50 +34,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           primarySwatch: Colors.blue,
         ),
-        home: const MyHomePage(),
-      ),
-    );
-  }
-}
-
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('QURAN TAJWEED'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => SurahListScreen(),
-                  ),
-                );
-              },
-              child: const Text('View all Surah'),
-            ),
-            const SizedBox(height: 20), // Adding some spacing between buttons
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => GroupBookmark(),
-                  ),
-                );
-              },
-              child: const Text('Bookmark'),
-            ),
-          ],
-        ),
+        home: const NavigationScreen(index: 0),
       ),
     );
   }

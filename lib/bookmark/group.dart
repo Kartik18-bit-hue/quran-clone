@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import '../surah/surah_details.dart';
-import '../surah/surah_list.dart';
 import 'bookmarked_verse_model.dart';
 
 class GroupBookmark extends StatefulWidget {
@@ -51,7 +50,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
           builder: (context) => SurahDetailsScreen(
             surah: matchingSurah, // Pass the entire Surah data
             verseIndex: bookmarkedVerse.verse, // Corrected
-            surahIndex: bookmarkedVerse.suraId, verses: [],
+            surahIndex: bookmarkedVerse.suraId,
           ),
         ),
       );
@@ -68,61 +67,36 @@ class GroupBookmarkState extends State<GroupBookmark> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: null,
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFa3a3a3), Colors.black],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: [0, 1.0],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back),
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                    ),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: IconButton(
-                          icon: const Icon(Icons.list),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => SurahListScreen()),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                  ],
+        backgroundColor: Color(0XFF495057),
+        body: Column(
+          children: [
+            Container(
+              width: double.infinity, // Take up the available width
+              padding: const EdgeInsets.all(24.0),
+              child: Card(
+                color: Color(0XFFD9D9D9),
+                elevation: 4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
                 ),
-              ),
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    "BookMark", // Your text here
-                    style: TextStyle(
-                      color: Color(0xff004F54),
-                      fontSize: 40,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Center(
+                    child: Text(
+                      'BOOKMARK',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 40,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
                 ),
               ),
-              Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
+            ),
+            Expanded(
+              child:
+                  Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
                 return snapshot.allBookmarkedVerses.isEmpty
                     ? const Center(
                         child: Text(
@@ -130,45 +104,41 @@ class GroupBookmarkState extends State<GroupBookmark> {
                           style: TextStyle(fontSize: 18),
                         ),
                       )
-                    : Expanded(
-                        child: ListView.builder(
-                          itemCount: snapshot.allBookmarkedVerses.length,
-                          itemBuilder: (context, index) {
-                            final bookmarkedVerse =
-                                snapshot.allBookmarkedVerses[index];
-
-                            return Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
-                              child: ListTile(
-                                title: Text(
-                                  bookmarkedVerse.name,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  'Ayat ${bookmarkedVerse.verse}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize:
-                                        16, // Adjust the font size as needed
-                                  ),
-                                ),
-                                onTap: () {
-                                  handleItemTap(bookmarkedVerse);
-                                },
+                    : ListView.builder(
+                        itemCount: snapshot.allBookmarkedVerses.length,
+                        itemBuilder: (context, index) {
+                          final bookmarkedVerse =
+                              snapshot.allBookmarkedVerses[index];
+                          return Card(
+                            color: Color(0XFFD9D9D9),
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 8),
+                            elevation: 4,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: ListTile(
+                              title: Text(
+                                bookmarkedVerse.name,
+                                style: const TextStyle(
+                                    fontSize: 16, fontWeight: FontWeight.bold),
                               ),
-                            );
-                          },
-                        ),
+                              subtitle: Text(
+                                'Ayat ${bookmarkedVerse.verse}',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                ),
+                              ),
+                              onTap: () {
+                                handleItemTap(bookmarkedVerse);
+                              },
+                            ),
+                          );
+                        },
                       );
               }),
-            ],
-          ),
-        ),
-      ),
-    );
+            ),
+          ],
+        ));
   }
 }
