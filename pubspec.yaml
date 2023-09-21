@@ -62,6 +62,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/json/surahs.json
+    - assets/images/star_symbol.png
   fonts:
     - family: Amiri
       fonts:
