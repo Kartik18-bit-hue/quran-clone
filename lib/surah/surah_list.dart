@@ -72,12 +72,12 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color(0XFF495057),
+        backgroundColor: const Color(0XFF495057),
         appBar: AppBar(
           elevation: 0,
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
-          title: Text(
+          title: const Text(
             "Quran",
             textAlign: TextAlign.start,
             style: TextStyle(
@@ -92,15 +92,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
               padding: const EdgeInsets.all(8.0),
               child: TextField(
                 onChanged: _filterSurahs,
-                style: TextStyle(color: Colors.black), // Text when search
+                style: const TextStyle(color: Colors.black), // Text when search
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: quaternaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
-                    borderSide: BorderSide(
+                    borderSide: const BorderSide(
                         color: Colors.black), // Set the border color to black
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(27),
                   ),
                   hintText: 'Search',
                   hintStyle:
@@ -125,7 +125,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     return Card(
                       color: Colors.white,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(27),
                       ),
                       child: ListTile(
                         title: Row(
@@ -135,44 +135,74 @@ class _SurahListScreenState extends State<SurahListScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    filteredSurahData[index]['name'],
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black,
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 15, 0, 6),
+                                    child: Text(
+                                      filteredSurahData[index]['name'],
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        color: Colors.black,
+                                      ),
                                     ),
                                   ),
-                                  Text(
-                                    filteredSurahData[index]['english'],
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black,
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 12),
+                                    child: Text(
+                                      filteredSurahData[index]['english'],
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        color: Colors.black,
+                                      ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            SizedBox(width: 10),
-                            Text(
-                              filteredSurahData[index]['arabic'],
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 30,
-                                color: Colors.black,
-                              ),
+                            const SizedBox(width: 10),
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Positioned(
+                                  child: Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 12, 0, 0),
+                                    child: Text(
+                                      filteredSurahData[index]['arabic'],
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 30,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(
-                              width: 20,
+                            const SizedBox(
+                              width: 2,
                             ),
-                            Text(
-                              filteredSurahData[index]['arab no'].toString(),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 30,
-                                color: Colors.black,
-                              ),
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                const Image(
+                                  width: 50, // Adjust as needed.
+                                  height: 70, // Adjust as needed.
+                                  image: AssetImage(
+                                      'assets/images/star_symbol.png'), // Provide the image path.
+                                ),
+                                Text(
+                                  filteredSurahData[index]['arab no']
+                                      .toString(),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 22,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(width: 10),
                           ],
                         ),
                         onTap: () {
