@@ -3,7 +3,9 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
+import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/surah_list.dart';
+import 'package:share/share.dart';
 
 import '../bookmark/group.dart';
 import '../hive_manager.dart';
@@ -135,121 +137,34 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           child: Text(
             widget.surah['name'],
             style: TextStyle(
-              color: Colors.black, // Set the font color to black
+              color: septenaryColor, // Set the font color to black
               fontWeight: FontWeight.bold, // Set the font weight to bold
             ),
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 218, 218, 218),
+        backgroundColor: primaryColor,
         iconTheme: IconThemeData(
-          color: Colors.black, // Set the color for the icons (back icon and list icon)
+          color:
+              septenaryColor, // Set the color for the icons (back icon and list icon)
         ),
-      ),
-      body: ListView.builder(
-        controller: _scrollController,
-        itemCount: verses.length,
-        itemBuilder: (BuildContext context, int index) {
-          final verse = verses[index];
-          final verseNumber = getArabicVerseNumber(verse['verse']); // Arabic verse number retrieval
-          final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
-          // final verseText = '${verse['text']} ${('\uFD3F$verseNumber\uFD3E',)}'; 
-  
-
-          return Container(
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.5), // Customize the shadow color and opacity
-                  spreadRadius:5, // Adjust the spread radius to control the shadow size
-                  blurRadius:7, // Adjust the blur radius to control the blurriness
-                  offset: Offset(0,3), // Adjust the offset to control the shadow's position
-                ),
-              ],
-              borderRadius: BorderRadius.circular(10), // Adjust the border radius as needed
-            ),
-            child: Card(
-              elevation:0, // Set elevation to 0 to remove Card's default shadow
-              color: Colors.white,
-              margin: const EdgeInsets.all(6.0), // Set margin to control spacing (0 for no padding)
-              child: ListTile(
-                  title: Align(
-                    alignment: Alignment.centerRight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: RichText(
-                        textAlign: TextAlign.right, // Add this line to align the entire RichText to the right
-                        text: TextSpan(
-                          style: const TextStyle(
-                            fontSize: 25,
-                            fontFamily: 'MeQuran2',
-                            color: Colors.black,
-                          ),
-                          children: [
-                            for (int i = 0; i < verseText.length; i++)
-                              TextSpan(
-                                text: verseText[i],
-                                style: TextStyle(
-                                  color: getCharacterColor(
-                                    verseText[i],
-                                    verse['text'] as String,
-                                    'Iqlab',
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  subtitle: Align(
-                    alignment: Alignment.center,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        '${verse['verse']}:${widget.surah['aya']}',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  trailing: IconButton(
-                    icon: bookmarkStatus[index]
-                        ? const Icon(
-                            Icons.bookmark,
-                            color: Colors.red, // Set to red when bookmarked
-                          )
-                        : const Icon(
-                            Icons.bookmark,
-                            color: Colors.black, // Set to black to fill the bookmark when bookmarked
-                          ),
-                    color: Colors.transparent, // Set the IconButton's color to transparent
-                    onPressed: () {
-                      toggleBookmark(index, widget.surah['name'], bookmark);
-                    },
-                  )),
-            ),
-          );
-        },
       ),
       endDrawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-                decoration: BoxDecoration(color: Colors.grey),
-                child: Center(
-                  child: Text(
-                    'TAJWEED',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
+              decoration: BoxDecoration(color: primaryColor),
+              child: Center(
+                child: Text(
+                  'TAJWEED',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: septenaryColor,
                   ),
                 ),
               ),
+            ),
             ListTile(
               leading: const Icon(Icons.bookmarks),
               title: GestureDetector(
@@ -337,6 +252,129 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             ),
           ],
         ),
+      ),
+      body: ListView.builder(
+        controller: _scrollController,
+        itemCount: verses.length,
+        itemBuilder: (BuildContext context, int index) {
+          final verse = verses[index];
+          final verseNumber = getArabicVerseNumber(
+              verse['verse']); // Arabic verse number retrieval
+          final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
+
+          final subtitle = Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${verse['verse']}:${widget.surah['aya']}',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Row(
+                children: [
+                  IconButton(
+                    icon: bookmarkStatus[index]
+                        ? const Icon(
+                            Icons.bookmark,
+                            color: Colors.red,
+                          )
+                        : const Icon(
+                            Icons.bookmark,
+                            color: Colors.black,
+                          ),
+                    onPressed: () {
+                      toggleBookmark(index, widget.surah['name'], bookmark);
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(
+                      Icons.share,
+                      color: Colors.black,
+                    ),
+                    onPressed: () {
+                      final shareText =
+                          '${widget.surah['name']} Ayat ${verse['verse']}:\n${verse['text']}';
+                      Share.share(shareText);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          );
+
+          return Container(
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: primaryColor.withOpacity(
+                      0.5), // Customize the shadow color and opacity
+                  spreadRadius:
+                      5, // Adjust the spread radius to control the shadow size
+                  blurRadius:
+                      7, // Adjust the blur radius to control the blurriness
+                  offset: Offset(0,
+                      3), // Adjust the offset to control the shadow's position
+                ),
+              ],
+              borderRadius: BorderRadius.circular(
+                  10), // Adjust the border radius as needed
+            ),
+            child: Card(
+              elevation:
+                  0, // Set elevation to 0 to remove Card's default shadow
+              color: septenaryColor,
+              margin: const EdgeInsets.all(
+                  6.0), // Set margin to control spacing (0 for no padding)
+              child: ListTile(
+                title: Row(
+                  children: [
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: RichText(
+                            textAlign: TextAlign.right,
+                            // Add this line to align the entire RichText to the right
+                            text: TextSpan(
+                              style: const TextStyle(
+                                fontSize: 25,
+                                fontFamily: 'MeQuran2',
+                                color: Colors.black,
+                              ),
+                              children: [
+                                for (int i = 0; i < verseText.length; i++)
+                                  TextSpan(
+                                    text: verseText[i],
+                                    style: TextStyle(
+                                      color: getCharacterColor(
+                                        verseText[i],
+                                        verse['text'] as String,
+                                        'Iqlab',
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                subtitle: Align(
+                  alignment: Alignment.center,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: subtitle,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -81,7 +81,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
             "Quran",
             textAlign: TextAlign.start,
             style: TextStyle(
-              color: quaternaryColor,
+              color: septenaryColor,
               fontSize: 30,
             ),
           ),
@@ -95,7 +95,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black), // Text when search
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: quaternaryColor,
+                  fillColor: septenaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(
@@ -123,7 +123,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   itemCount: filteredSurahData.length,
                   itemBuilder: (BuildContext context, int index) {
                     return Card(
-                      color: Colors.white,
+                      color: secondaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(27),
                       ),
