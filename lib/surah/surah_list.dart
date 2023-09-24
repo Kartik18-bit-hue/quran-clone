@@ -81,12 +81,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
             "Quran",
             textAlign: TextAlign.start,
             style: TextStyle(
-              color: quaternaryColor,
+              color: septenaryColor,
               fontSize: 30,
             ),
           ),
         ),
-
         body: Column(
           children: [
             Padding(
@@ -96,7 +95,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black), // Text when search
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: quaternaryColor,
+                  fillColor: septenaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(
@@ -124,7 +123,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   itemCount: filteredSurahData.length,
                   itemBuilder: (BuildContext context, int index) {
                     return Card(
-                      color: Colors.white,
+                      color: secondaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(27),
                       ),
@@ -137,7 +136,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.fromLTRB(0, 15, 0, 6),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 15, 0, 6),
                                     child: Text(
                                       filteredSurahData[index]['name'],
                                       style: const TextStyle(
@@ -147,7 +147,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     ),
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 12),
                                     child: Text(
                                       filteredSurahData[index]['english'],
                                       style: const TextStyle(
@@ -164,9 +165,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                               alignment: Alignment.center,
                               children: [
                                 Positioned(
-
                                   child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(0, 12, 0, 0),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 12, 0, 0),
                                     child: Text(
                                       filteredSurahData[index]['arabic'],
                                       style: const TextStyle(
@@ -186,7 +187,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                               alignment: Alignment.center,
                               children: [
                                 const Image(
-                                  width: 50, // Adjust as needed.
+                                  width: 55, // Adjust as needed.
                                   height: 70, // Adjust as needed.
                                   image: AssetImage(
                                       'assets/images/star_symbol.png'), // Provide the image path.
@@ -196,13 +197,12 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                       .toString(),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 22,
+                                    fontSize: 16,
                                     color: Colors.black,
                                   ),
                                 ),
                               ],
                             ),
-
                           ],
                         ),
                         onTap: () {

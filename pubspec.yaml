@@ -35,7 +35,7 @@ dependencies:
   path_provider: ^2.0.5
   string_similarity:
   provider:
-  google_nav_bar: ^5.0.6
+  share: ^2.0.4
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -71,6 +71,7 @@ flutter:
     - family: MeQuran2
       fonts:
         - asset: assets/fonts/me_quran2.ttf
+
 
 
   # The following line ensures that the Material Icons font is
