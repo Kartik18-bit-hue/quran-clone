@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
+import 'package:share/share.dart';
 
+import '../const.dart';
 import '../surah/surah_details.dart';
 import 'bookmarked_verse_model.dart';
 
@@ -67,28 +69,21 @@ class GroupBookmarkState extends State<GroupBookmark> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color(0XFF495057),
+        backgroundColor: primaryColor,
         body: Column(
           children: [
             Container(
               width: double.infinity, // Take up the available width
               padding: const EdgeInsets.all(24.0),
-              child: Card(
-                color: Color(0XFFD9D9D9),
-                elevation: 4,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Center(
-                    child: Text(
-                      'BOOKMARK',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 40,
-                        color: Colors.black,
-                      ),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Center(
+                  child: Text(
+                    'BOOKMARK',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 40,
+                      color: septenaryColor,
                     ),
                   ),
                 ),
@@ -101,7 +96,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                     ? const Center(
                         child: Text(
                           'No Bookmarked Verses',
-                          style: TextStyle(fontSize: 18),
+                          style: TextStyle(color: Colors.white, fontSize: 18),
                         ),
                       )
                     : ListView.builder(
@@ -110,7 +105,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                           final bookmarkedVerse =
                               snapshot.allBookmarkedVerses[index];
                           return Card(
-                            color: Color(0XFFD9D9D9),
+                            color: secondaryColor,
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             elevation: 4,
@@ -121,7 +116,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
                               title: Text(
                                 bookmarkedVerse.name,
                                 style: const TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.bold),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               subtitle: Text(
                                 'Ayat ${bookmarkedVerse.verse}',
@@ -132,6 +129,26 @@ class GroupBookmarkState extends State<GroupBookmark> {
                               onTap: () {
                                 handleItemTap(bookmarkedVerse);
                               },
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    icon: Icon(Icons.bookmark),
+                                    onPressed: () {
+                                      // Handle bookmark button tap
+                                    },
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.share),
+                                    onPressed: () {
+                                      Share.share(
+                                        'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}',
+                                        subject: 'Surah Details',
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
                             ),
                           );
                         },

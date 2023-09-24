@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/surah/surah_list.dart';
 import 'package:quran_tajweed3/tajwid_list/tajwid_list.dart';
 
-import 'bookmark/group.dart';
 import 'const.dart';
 
 class NavigationScreen extends StatefulWidget {
   final int index;
+
   const NavigationScreen({required this.index, Key? key}) : super(key: key);
 
   @override
@@ -21,9 +21,10 @@ class NavigationScreenState extends State<NavigationScreen>
   late int _index;
   var list = [
     SurahListScreen(),
-    GroupBookmark(),
-    TajwidList(),
+    const GroupBookmark(),
+    const TajwidList(),
   ];
+
   @override
   void initState() {
     _index = widget.index;
@@ -41,52 +42,50 @@ class NavigationScreenState extends State<NavigationScreen>
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Color(0XFF495057),
         body: list.elementAt(_index),
-        bottomNavigationBar: Container(
-          height: 80,
-          child: Container(
-            margin: EdgeInsets.only(right: 10, left: 10),
-            child: GNav(
-              rippleColor: quaternaryColor,
-              hoverColor: quaternaryColor,
-              haptic: true,
-              tabBorderRadius: 15,
-              tabActiveBorder: Border.all(color: Colors.black, width: 1),
-              tabBorder: Border.all(color: Colors.grey, width: 1),
-              tabShadow: [
-                BoxShadow(color: Colors.grey.withOpacity(0.5), blurRadius: 8)
-              ],
-              curve: Curves.easeOutExpo,
-              duration: Duration(milliseconds: 900),
-              color: Colors.grey[800],
-              activeColor: Colors.white,
-              iconSize: 40,
-              tabBackgroundColor: Colors.purple.withOpacity(0.1),
-              gap: 2,
-              padding: EdgeInsets.symmetric(horizontal: 30, vertical: 5),
-              tabs: [
-                GButton(
-                  icon: Icons.home,
-                  iconSize: 40,
-                  text: 'SURAH LIST',
-                ),
-                GButton(
-                  icon: Icons.bookmark,
-                  iconSize: 40,
-                  text: 'BOOKMARK',
-                ),
-                GButton(
-                  icon: Icons.book,
-                  iconSize: 40,
-                  text: 'TAJWEED',
-                ),
-              ],
-              selectedIndex: _index,
-              onTabChange: (index) {
+        bottomNavigationBar: ClipRRect(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30),
+            topRight: Radius.circular(30),
+          ),
+          child: SizedBox(
+            height: 70,
+            child: BottomNavigationBar(
+              currentIndex: _index,
+              onTap: (v) {
                 setState(() {
-                  _index = index;
+                  _index = v;
                 });
               },
+              items: [
+                BottomNavigationBarItem(
+                  backgroundColor: tertiaryColor,
+                  icon: Icon(
+                    Icons.list,
+                    color: _index == 0 ? primaryColor : Colors.black,
+                  ),
+                  label: "Surah List",
+                ),
+                BottomNavigationBarItem(
+                  backgroundColor: tertiaryColor,
+                  icon: Icon(
+                    Icons.bookmark,
+                    color: _index == 1 ? primaryColor : Colors.black,
+                  ),
+                  label: "Bookmark",
+                ),
+                BottomNavigationBarItem(
+                  backgroundColor: tertiaryColor,
+                  icon: Icon(
+                    Icons.book,
+                    color: _index == 2 ? primaryColor : Colors.black,
+                  ),
+                  label: "Tajwid List",
+                ),
+              ],
+              selectedItemColor: primaryColor, // Selected label color
+              unselectedItemColor: Colors.black, // Unselected label color
             ),
           ),
         ),
