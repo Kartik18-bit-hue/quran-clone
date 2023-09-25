@@ -22,7 +22,7 @@ class NavigationScreenState extends State<NavigationScreen>
   var list = [
     SurahListScreen(),
     const GroupBookmark(),
-    const TajwidList(),
+    TajwidList(),
   ];
 
   @override
