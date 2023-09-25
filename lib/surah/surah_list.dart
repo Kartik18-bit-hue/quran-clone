@@ -117,15 +117,17 @@ class _SurahListScreenState extends State<SurahListScreen> {
               ),
             ),
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: ListView.builder(
-                  itemCount: filteredSurahData.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return Card(
+              child: ListView.builder(
+                itemCount: filteredSurahData.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 4.0, horizontal: 8),
+                    child: Card(
+                      elevation: 10,
                       color: secondaryColor,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(27),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                       child: ListTile(
                         title: Row(
@@ -218,9 +220,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                           );
                         },
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ),
           ],

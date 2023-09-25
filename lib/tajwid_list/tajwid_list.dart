@@ -1,5 +1,6 @@
 import 'dart:convert' show json;
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -17,7 +18,6 @@ class _TajwidListState extends State<TajwidList> {
 
   // Define text styles for consistency
   final TextStyle textStyle = const TextStyle(
-    fontSize: 15,
     color: Colors.black,
   );
 
@@ -81,30 +81,16 @@ class _TajwidListState extends State<TajwidList> {
                   return InkWell(
                     onTap: () => showOverlay(surahData[index]),
                     child: Card(
+                      elevation: 10,
                       color: secondaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(27),
                       ),
-                      child: ListTile(
-                        title: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.fromLTRB(0, 15, 0, 6),
-                                    child: Text(
-                                      surahData[index]['name'],
-                                      style: textStyle,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                      child: Center(
+                        child: AutoSizeText(
+                          surahData[index]['name'],
+                          style: textStyle,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
@@ -132,13 +118,24 @@ class _TajwidListState extends State<TajwidList> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(height: 10),
-                      Text(
-                        'Explanation: ${selectedSurahData?['explanation']}',
-                        style: textStyle,
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            const TextSpan(
+                                text: 'Explanation',
+                                style: TextStyle(fontWeight: FontWeight.bold)),
+                            TextSpan(
+                              text: ': ${selectedSurahData?['explanation']}',
+                            )
+                          ],
+                          style: textStyle,
+                        ),
+                        textAlign: TextAlign.justify,
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'harakat: ${selectedSurahData?['harakat']}',
+                        'Harakat: ${selectedSurahData?['harakat']}',
+                        textAlign: TextAlign.justify,
                         style: textStyle,
                       ),
                       const SizedBox(height: 10),
