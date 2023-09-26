@@ -125,7 +125,7 @@ class _TajwidListState extends State<TajwidList> {
                                 text: 'Explanation',
                                 style: TextStyle(fontWeight: FontWeight.bold)),
                             TextSpan(
-                              text: ': ${selectedSurahData?['explanation']}',
+                              text: ':\n\n${selectedSurahData?['explanation']}',
                             )
                           ],
                           style: textStyle,
@@ -133,6 +133,8 @@ class _TajwidListState extends State<TajwidList> {
                         textAlign: TextAlign.justify,
                       ),
                       const SizedBox(height: 10),
+
+                      ///todo harakat same like explanation UI
                       Text(
                         'Harakat: ${selectedSurahData?['harakat']}',
                         textAlign: TextAlign.justify,

@@ -4,10 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
-import 'package:quran_tajweed3/surah/surah_list.dart';
+import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:share/share.dart';
 
-import '../bookmark/group.dart';
 import '../hive_manager.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 
@@ -136,14 +135,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           alignment: Alignment.center,
           child: Text(
             widget.surah['name'],
-            style: TextStyle(
+            style: const TextStyle(
               color: septenaryColor, // Set the font color to black
               fontWeight: FontWeight.bold, // Set the font weight to bold
             ),
           ),
         ),
         backgroundColor: primaryColor,
-        iconTheme: IconThemeData(
+        iconTheme: const IconThemeData(
           color:
               septenaryColor, // Set the color for the icons (back icon and list icon)
         ),
@@ -152,7 +151,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            DrawerHeader(
+            const DrawerHeader(
               decoration: BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
@@ -172,7 +171,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => SurahListScreen(),
+                      builder: (_) => NavigationScreen(index: 0),
                     ),
                   );
                 },
@@ -186,7 +185,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => GroupBookmark(),
+                      builder: (_) => const NavigationScreen(index: 1),
                     ),
                   );
                 },
@@ -305,6 +304,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           );
 
           return Container(
+            margin: EdgeInsets.all(8),
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
@@ -314,7 +314,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       5, // Adjust the spread radius to control the shadow size
                   blurRadius:
                       7, // Adjust the blur radius to control the blurriness
-                  offset: Offset(0,
+                  offset: const Offset(0,
                       3), // Adjust the offset to control the shadow's position
                 ),
               ],
@@ -325,8 +325,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               elevation:
                   0, // Set elevation to 0 to remove Card's default shadow
               color: septenaryColor,
-              margin: const EdgeInsets.all(
-                  6.0), // Set margin to control spacing (0 for no padding)
               child: ListTile(
                 title: Row(
                   children: [
