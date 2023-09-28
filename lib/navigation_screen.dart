@@ -22,7 +22,7 @@ class NavigationScreenState extends State<NavigationScreen>
   var list = [
     SurahListScreen(),
     const GroupBookmark(),
-    const TajwidList(),
+    TajwidList(),
   ];
 
   @override
@@ -45,7 +45,7 @@ class NavigationScreenState extends State<NavigationScreen>
         backgroundColor: Color(0XFF495057),
         body: list.elementAt(_index),
         bottomNavigationBar: ClipRRect(
-          borderRadius: BorderRadius.only(
+          borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(30),
             topRight: Radius.circular(30),
           ),

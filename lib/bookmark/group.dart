@@ -75,17 +75,12 @@ class GroupBookmarkState extends State<GroupBookmark> {
             Container(
               width: double.infinity, // Take up the available width
               padding: const EdgeInsets.all(24.0),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Center(
-                  child: Text(
-                    'BOOKMARK',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 40,
-                      color: septenaryColor,
-                    ),
-                  ),
+              child: Text(
+                'BOOKMARK',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 30,
+                  color: septenaryColor,
                 ),
               ),
             ),
