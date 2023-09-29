@@ -99,8 +99,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-  Color getCharacterColor(
-      String currentCharacter, String verse, int currentIndex) {
+Color getCharacterColor(String currentCharacter, String verse, int currentIndex) {
     // Ensure that currentIndex is within valid bounds.
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
       // Get the current character, the character before, and the next character.
@@ -109,34 +108,20 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       String nextChar = verse[currentIndex + 1];
 
       // Check for ThickRa and Qalqalah in the verse.
-      if (isThickRaDetectedInVerse &&
-          isThickRaCharacter(currentChar, nextChar, beforeChar)) {
+      if (isThickRaDetectedInVerse && isThickRaCharacter(currentChar, nextChar, beforeChar)) {
         // Highlight both current and next characters.
         return Colors.blue;
-      } else if (isQalqalahInVerse &&
-          isQalqalah(currentChar, beforeChar, nextChar, currentIndex, verse)) {
+      } else if (isQalqalahInVerse && isQalqalah1(currentChar, beforeChar, nextChar, currentIndex, verse)) {
+        // Highlight both current and next characters.
+        return Colors.pink;
+      }else if (isQalqalahInVerse && isQalqalahSughra(currentChar, beforeChar, nextChar, currentIndex, verse)) {
         // Highlight both current and next characters.
         return Colors.pink;
       }
     }
-    
-    //~ Still fixing ~
-    //TANDA QALQALAH KUBRA 
     else if (currentIndex == verse.length - 1) {
-      // Handle Qalqalah for the last character.
-      if (isQalqalahInVerse) {
-        String secondLastChar = verse[verse.length - 2];
-        if (secondLastChar == "ق" ||
-            secondLastChar == "ط" ||
-            secondLastChar == "ب" ||
-            secondLastChar == "ج" ||
-            secondLastChar == "د" ||
-            //Shaddah
-            secondLastChar == "\u0651" ||
-            //Kasrah
-            secondLastChar =="\u0650"){
-          return Colors.pink;
-        }
+      if (isQalqalahInVerse && isQalqalah2 (currentIndex, verse)) {
+        return Colors.pink;
       }
     }
     return Colors.black;
