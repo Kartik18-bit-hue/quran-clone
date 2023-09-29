@@ -39,7 +39,15 @@ bool isQalqalah(String currentCharacter, String beforeCharacter,
           secondLastChar == "ط" ||
           secondLastChar == "ب" ||
           secondLastChar == "ج" ||
-          secondLastChar == "د") {
+          secondLastChar == "د"  ||
+          //Shaddah
+          secondLastChar == "\u0651" ||
+          //Kasrah
+          secondLastChar =="\u0650" ||
+          //Fathah
+          secondLastChar =="\u064E" 
+             
+        ) {
         return true;
       }
     }
