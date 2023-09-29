@@ -64,7 +64,7 @@ bool isQalqalah(String currentCharacter, String beforeCharacter,
             currentCharacter == "ب" ||
             currentCharacter == "ج" ||
             currentCharacter == "د") &&
-        nextCharacter == "ۡ") {
+        nextCharacter == "\u06E1") {
       return true;
     }
 
@@ -73,7 +73,7 @@ bool isQalqalah(String currentCharacter, String beforeCharacter,
             beforeCharacter == "ب" ||
             beforeCharacter == "ج" ||
             beforeCharacter == "د") &&
-        currentCharacter == "ۡ") {
+        currentCharacter =="\u06E1") {
       return true;
     }
 
