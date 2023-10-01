@@ -6,9 +6,10 @@ import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:share/share.dart';
-
+import 'dart:core';
 import '../hive_manager.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
+import 'package:quran_tajweed3/surah/tajwid_function.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -30,9 +31,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
-  bool isIqlabDetectedInVerse = false;
-  bool isFathahDetectedInVerse = false;
-  bool isDhommahDetectedInVerse = false;
+  bool isQalqalahInVerse = false;
+  bool isThickRaDetectedInVerse = false;
 
   @override
   void initState() {
@@ -99,31 +99,32 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-  Color getCharacterColor(String character, String verse, String s) {
-    if (isIqlabDetectedInVerse && isIqlabCharacter(character)) {
-      return Colors.blue;
-    } else if (isFathahDetectedInVerse && isFathahCharacter(character)) {
-      return Colors.red;
-    } else if (isDhommahDetectedInVerse && DhommahCharacter(character)) {
-      return Colors.yellowAccent;
-    } else {
-      return Colors.black;
+Color getCharacterColor(String currentCharacter, String verse, int currentIndex) {
+    // Ensure that currentIndex is within valid bounds.
+    if (currentIndex >= 1 && currentIndex < verse.length - 1) {
+      // Get the current character, the character before, and the next character.
+      String currentChar = verse[currentIndex];
+      String beforeChar = verse[currentIndex - 1];
+      String nextChar = verse[currentIndex + 1];
+
+      // Check for ThickRa and Qalqalah in the verse.
+      if (isThickRaDetectedInVerse && isThickRaCharacter(currentChar, nextChar, beforeChar)) {
+        // Highlight both current and next characters.
+        return Colors.blue;
+      } else if (isQalqalahInVerse && isQalqalah1(currentChar, beforeChar, nextChar, currentIndex, verse)) {
+        // Highlight both current and next characters.
+        return Colors.pink;
+      }else if (isQalqalahInVerse && isQalqalahSughra(currentChar, beforeChar, nextChar, currentIndex, verse)) {
+        // Highlight both current and next characters.
+        return Colors.pink;
+      }
     }
-  }
-
-  bool isIqlabCharacter(String character) {
-    return character == "ب";
-  }
-
-  bool isFathahCharacter(String character) {
-    return character == "ﱔ" ||
-        character == "ﱁ" ||
-        character == "ﱺ" ||
-        character == "ﱧ";
-  }
-
-  bool DhommahCharacter(String character) {
-    return character == "ﱨ" || character == "ﱂ" || character == "ﱻ";
+    else if (currentIndex == verse.length - 1) {
+      if (isQalqalahInVerse && isQalqalah2 (currentIndex, verse)) {
+        return Colors.pink;
+      }
+    }
+    return Colors.black;
   }
 
   @override
@@ -197,14 +198,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: GestureDetector(
                 onTap: () {
                   setState(() {
-                    isIqlabDetectedInVerse = !isIqlabDetectedInVerse;
+                    isThickRaDetectedInVerse = !isThickRaDetectedInVerse;
                   });
                 },
                 child: Text(
-                  isIqlabDetectedInVerse ? 'IQLAB ON' : 'IQLAB OFF',
+                  isThickRaDetectedInVerse ? 'ThickRa ON' : 'ThickRa OFF',
                   style: TextStyle(
-                    color: isIqlabDetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isIqlabDetectedInVerse
+                    color: isThickRaDetectedInVerse ? Colors.green : Colors.red,
+                    decoration: isThickRaDetectedInVerse
                         ? TextDecoration.underline
                         : TextDecoration.none,
                   ),
@@ -216,33 +217,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: GestureDetector(
                 onTap: () {
                   setState(() {
-                    isFathahDetectedInVerse = !isFathahDetectedInVerse;
+                    isQalqalahInVerse = !isQalqalahInVerse;
                   });
                 },
                 child: Text(
-                  isFathahDetectedInVerse ? 'FATHAH ON' : 'FATHAH OFF',
+                  isQalqalahInVerse ? 'Qalqalah ON' : 'Qalqalah OFF',
                   style: TextStyle(
-                    color: isFathahDetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isFathahDetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isDhommahDetectedInVerse = !isDhommahDetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isDhommahDetectedInVerse ? 'Dhommah ON' : 'Dhommah OFF',
-                  style: TextStyle(
-                    color: isDhommahDetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isDhommahDetectedInVerse
+                    color: isQalqalahInVerse ? Colors.green : Colors.red,
+                    decoration: isQalqalahInVerse
                         ? TextDecoration.underline
                         : TextDecoration.none,
                   ),
@@ -308,22 +290,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: primaryColor.withOpacity(
-                      0.5), // Customize the shadow color and opacity
-                  spreadRadius:
-                      5, // Adjust the spread radius to control the shadow size
-                  blurRadius:
-                      7, // Adjust the blur radius to control the blurriness
-                  offset: const Offset(0,
-                      3), // Adjust the offset to control the shadow's position
+                  color: primaryColor.withOpacity(0.5), // Customize the shadow color and opacity
+                  spreadRadius:5, // Adjust the spread radius to control the shadow size
+                  blurRadius:7, // Adjust the blur radius to control the blurriness
+                  offset: const Offset(0,3), // Adjust the offset to control the shadow's position
                 ),
               ],
-              borderRadius: BorderRadius.circular(
-                  10), // Adjust the border radius as needed
+              borderRadius: BorderRadius.circular(10), // Adjust the border radius as needed
             ),
             child: Card(
-              elevation:
-                  0, // Set elevation to 0 to remove Card's default shadow
+              elevation:0, // Set elevation to 0 to remove Card's default shadow
               color: septenaryColor,
               child: ListTile(
                 title: Row(
@@ -350,7 +326,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                       color: getCharacterColor(
                                         verseText[i],
                                         verse['text'] as String,
-                                        'Iqlab',
+                                        i,
                                       ),
                                     ),
                                   ),
