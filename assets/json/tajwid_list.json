@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "name": "Wajibul Ghunnah",
+    "explanation": "Mim and Nun mushaddadah (نّ م) must be recited with ghunnah.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 2,
+    "name": "Mad Asli",
+    "explanation": "Technically, it means the lengthening of sound in the letters of madd . The letters of mad are alif, waw and ya (ا ، و ،ي) Mad Asli occurs when:\na.  ا is sakin, preceeded by a fathah.\nb.   و is sakin, preceeded by a dhommah\nc.   ي is sakin, preceeded by a kasrah",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 3,
+    "name": "Izhar Halqi",
+    "explanation": "Izhar means to make clear or apparent. If a nun sakin or tanwin is followed by any of the letters of the throat ( ء، ه، ع،غ، ح، خ ) Izhar will take place i.e. it will be pronounced clearly without any extra ghunnah",
+    "harakat": "-"
+  },
+  {
+    "id": 4,
+    "name": "Idgham bi Ghunnah",
+    "explanation": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ي و م ن) then Idhgam bi Ghunnah will take place. Idgham bi Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter with a 2 harakat ghunnah\n\nNote: If a ya or waw appears after a nun sakin in the same word, then idgham will not take place. It will become Izhar Mutlaq and be read clearly without any merging or ghunnah",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 5,
+    "name": "Idgham bila Ghunnah",
+    "explanation": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ل ر) then Idgham bila Ghunnah will take place. Idgham bila Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter without any ghunnah",
+    "harakat": "-"
+  },
+  {
+    "id": 6,
+    "name": "Iqlab",
+    "explanation": "Iqlab literally means to change. If a nun sakin or tanwin is followed by a (ب) iqlab will take place, i.e. the nun sakin or tanwin will be changed into a (م) and read with 2 harakat ghunnah.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 7,
+    "name": "Ikhfa’ Haqiqi",
+    "explanation": "Ikhfa’ literally means to conceal or hide. If a nun sakin or tanwin is followed by letters other than the letters of Izhar, Idgham or Iqlab, then Ikhfa’ will take place and it will be read with 2 harakat ghunnah.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 8,
+    "name": "Idgham Mithlain",
+    "explanation": "Idgham means to assimilate or merge. If the mim sakin (مْ) is followed by another م Idgham will take place. The first mim will be assimilated into the second mim and it will be read with a 2 harakat ghunnah.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 9,
+    "name": "Ikhfa’ Shafawi",
+    "explanation": "Ikhfa’ literally means to conceal or hide.If the mim sakin (م) is followed by a ب, Ikhfa’ will take place. The mim will be concealed and it will be read with a ghunnah.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 10,
+    "name": "Izhar Shafawi",
+    "explanation": "Izhar means to make clear or apparent. If the mim sakin is followed by any letters besides (ب) and (م) then Izhar will take place. The mim will be read clearly without any extra ghunnah.",
+    "harakat": "-"
+  },
+  {
+    "id": 11,
+    "name": "Mad Wajib Muttasil",
+    "explanation": "When a Mad Asli meets a hamzah (ء) in the same word , it becomes Mad Wajib Muttasil. It will be read with either 4 or 5 harakat.",
+    "harakat": "4 & 5 harakat"
+  },
+  {
+    "id": 12,
+    "name": "Mad Jaiz Munfasil",
+    "explanation": "When a Mad Asli meets a hamzah (ء) in the separate word , it becomes Mad Wajib Muttasil.",
+    "harakat": "2,4,6 harakat"
+  },
+  {
+    "id": 13,
+    "name": "Mad Aridh lil Sukun",
+    "explanation": "Mad Aridh happens when a Mad Asli meets a temporary sukun due to waqf or stopping.",
+    "harakat": "2,4,6 harakat"
+  },
+  {
+    "id": 14,
+    "name": "Mad Iwad",
+    "explanation": "Mad Iwad occurs only at the end of a word that has tanween fathah or fatahatan and the reader intents to make waqf.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 15,
+    "name": "Mad Lin",
+    "explanation": "Mad Lin happens when the letters ya (يْ) or waw (وْ) sakin preceded by a fathah and followed by a temporary sukun because of waqf.",
+    "harakat": "2,4,6 harakat"
+  },
+  {
+    "id": 16,
+    "name": "Mad Lazim Kalimi Muthaqqal",
+    "explanation": "Mad Lazim Kalimi Muthaqqal happens when Mad Asli meets a shaddah (ّ ) in one word. It is to be recited with 6 harakat and some weight on the shaddah.",
+    "harakat": "6 harakat"
+  },
+  {
+    "id": 17,
+    "name": "Mad Lazim Kalimi Mukhaffaf",
+    "explanation": "Mad Lazim Kalimi Mukhaffaf happens when Mad Asli meets a sukun. It is to be recited with 6 harakat.",
+    "harakat": "6 harakat"
+  },
+  {
+    "id": 18,
+    "name": "Mad Lazim Harfi Muthaqqal",
+    "explanation": "Mad Lazim Harfi Muthaqqal are only found in al-huruf al-muqattaat (the disjointed letters). When there is a shaddah in the disjointed letters it will be read with 6 harakat and ghunnah.",
+    "harakat": "6 harakat"
+  },
+  {
+    "id": 19,
+    "name": "Mad Lazim Harfi Mukhaffaf",
+    "explanation": "Mad Lazim Harfi Mukhaffaf are only found in al-huruf al-muqattaat (the disjointed letters). When there is no shaddah the disjointed letters it will be read with 6 harakat",
+    "harakat": "6 harakat"
+  },
+  {
+    "id": 20,
+    "name": "Mad Silah Qasirah",
+    "explanation": "To be recited with 2 harakat.",
+    "harakat": "2 harakat"
+  },
+  {
+    "id": 21,
+    "name": "Mad Silah Tawilah",
+    "explanation": "To be recited with either 2, 4, or 6 harakat.",
+    "harakat": "2,4,6 harakat"
+  },
+  {
+    "id": 22,
+    "name": "Qalqalah",
+    "explanation": "Qalqalah literally means shaking. The letters of qalqalah are  (ق ط ب ج د).  Whenever these letters are sakin, it will be read with a shaking or a bounce.",
+    "harakat": "-"
+  },
+  {
+    "id": 23,
+    "name": "Thick Ra (ر)",
+    "explanation": "Whenever a (ر) has a fathah it will be read thick.",
+    "harakat": "-"
+  }
+]
