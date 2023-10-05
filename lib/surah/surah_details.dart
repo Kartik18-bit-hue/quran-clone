@@ -1,3 +1,5 @@
+import 'dart:core';
+
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
@@ -6,10 +8,11 @@ import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:share/share.dart';
-import 'dart:core';
+
 import '../hive_manager.dart';
+import 'Tajwid_Function/qalqalah.dart';
+import 'Tajwid_Function/thick_ra.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
-import 'package:quran_tajweed3/surah/tajwid_function.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -99,7 +102,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-  Color getCharacterColor(String currentCharacter, String verse, int currentIndex) {
+  Color getCharacterColor(
+      String currentCharacter, String verse, int currentIndex) {
     // Ensure that currentIndex is within valid bounds.
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
       // Get the current character, the character before, and the next character.
@@ -110,7 +114,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       if (isThickRaDetectedInVerse &&
           isThickRaCharacter(currentChar, nextChar, beforeChar)) {
         return Colors.blue;
-
       } else if (isQalqalahInVerse &&
           isQalqalahSughra(
               currentChar, beforeChar, nextChar, currentIndex, verse)) {
@@ -134,12 +137,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       }
     }
 
-    if(currentIndex >= 1 && currentIndex < verse.length - 3) {
-      if(isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
-      return Colors.pink;
+    if (currentIndex >= 1 && currentIndex < verse.length - 3) {
+      if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
+        return Colors.pink;
       }
     }
-    
 
     return Colors.black;
   }
