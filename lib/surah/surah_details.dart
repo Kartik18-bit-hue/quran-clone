@@ -99,8 +99,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-  Color getCharacterColor(
-      String currentCharacter, String verse, int currentIndex) {
+  Color getCharacterColor(String currentCharacter, String verse, int currentIndex) {
     // Ensure that currentIndex is within valid bounds.
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
       // Get the current character, the character before, and the next character.
@@ -108,37 +107,40 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       String beforeChar = verse[currentIndex - 1];
       String nextChar = verse[currentIndex + 1];
 
-      // Check for ThickRa and Qalqalah in the verse.
       if (isThickRaDetectedInVerse &&
           isThickRaCharacter(currentChar, nextChar, beforeChar)) {
-        // Highlight both current and next characters.
         return Colors.blue;
+
       } else if (isQalqalahInVerse &&
-          isQalqalah(currentChar, beforeChar, nextChar, currentIndex, verse)) {
-        // Highlight both current and next characters.
+          isQalqalahSughra(
+              currentChar, beforeChar, nextChar, currentIndex, verse)) {
         return Colors.pink;
       }
     }
-    
-    //~ Still fixing ~
-    //TANDA QALQALAH KUBRA 
-    else if (currentIndex == verse.length - 1) {
-      // Handle Qalqalah for the last character.
-      if (isQalqalahInVerse) {
-        String secondLastChar = verse[verse.length - 2];
-        if (secondLastChar == "ق" ||
-            secondLastChar == "ط" ||
-            secondLastChar == "ب" ||
-            secondLastChar == "ج" ||
-            secondLastChar == "د" ||
-            //Shaddah
-            secondLastChar == "\u0651" ||
-            //Kasrah
-            secondLastChar =="\u0650"){
-          return Colors.pink;
-        }
+
+    if ((currentIndex == verse.length - 1) ||
+        (currentIndex == verse.length - 2) ||
+        (currentIndex == verse.length - 3)) {
+      if (isQalqalahInVerse && isQalqalahKubra(currentIndex, verse)) {
+        return Colors.pink;
       }
     }
+
+    if ((currentIndex == verse.length - 1) ||
+        (currentIndex == verse.length - 2) ||
+        (currentIndex == verse.length - 3)) {
+      if (isQalqalahInVerse && isQalqalahAkbar(currentIndex, verse)) {
+        return Colors.pink;
+      }
+    }
+
+    if(currentIndex >= 1 && currentIndex < verse.length - 3) {
+      if(isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
+      return Colors.pink;
+      }
+    }
+    
+
     return Colors.black;
   }
 
@@ -305,16 +307,22 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: primaryColor.withOpacity(0.5), // Customize the shadow color and opacity
-                  spreadRadius:5, // Adjust the spread radius to control the shadow size
-                  blurRadius:7, // Adjust the blur radius to control the blurriness
-                  offset: const Offset(0,3), // Adjust the offset to control the shadow's position
+                  color: primaryColor.withOpacity(
+                      0.5), // Customize the shadow color and opacity
+                  spreadRadius:
+                      5, // Adjust the spread radius to control the shadow size
+                  blurRadius:
+                      7, // Adjust the blur radius to control the blurriness
+                  offset: const Offset(0,
+                      3), // Adjust the offset to control the shadow's position
                 ),
               ],
-              borderRadius: BorderRadius.circular(10), // Adjust the border radius as needed
+              borderRadius: BorderRadius.circular(
+                  10), // Adjust the border radius as needed
             ),
             child: Card(
-              elevation:0, // Set elevation to 0 to remove Card's default shadow
+              elevation:
+                  0, // Set elevation to 0 to remove Card's default shadow
               color: septenaryColor,
               child: ListTile(
                 title: Row(
