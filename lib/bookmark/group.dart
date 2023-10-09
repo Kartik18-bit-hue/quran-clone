@@ -51,8 +51,10 @@ class GroupBookmarkState extends State<GroupBookmark> {
         MaterialPageRoute(
           builder: (context) => SurahDetailsScreen(
             surah: matchingSurah, // Pass the entire Surah data
-            verseIndex: bookmarkedVerse.verse, // Corrected
+            verseIndex: bookmarkedVerse.verse, 
             surahIndex: bookmarkedVerse.suraId,
+            surahId: 1, // Corrected
+            
           ),
         ),
       );
