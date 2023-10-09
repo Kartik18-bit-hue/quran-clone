@@ -54,7 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 const SizedBox(
                   height: 48,
                 ),
-                Text("Quran Tajweed",
+                Text("Qur'an Tajweed",
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
                 const Text("Learn Tajweed to launch the recitation of the Qur'an"),
