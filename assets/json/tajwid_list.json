@@ -136,5 +136,14 @@
     "name": "Thick Ra (ر)",
     "explanation": "Whenever a (ر) has a fathah it will be read thick.",
     "harakat": "-"
+  },
+   {
+    "id": 24,
+    "name": "Mad Jaiz Munfasil",
+    "explanation": "Mad Jaiz Munfasil occurs when the letter mad meets hamzah(ء) in two words.",
+    "harakat": "4 & 5 harakat"
   }
+
+
+
 ]
