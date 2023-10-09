@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
+// import 'package:get_storage/get_storage.dart';
+import 'package:lottie/lottie.dart';
+import 'navigation_screen.dart';
+
+import '../main.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  // var box = GetStorage();
+
+  @override
+  Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size;
+
+    return MaterialApp(
+      home: OnBoardingSlider(
+        headerBackgroundColor: const Color.fromARGB(255, 36, 130, 119),
+        finishButtonText: 'Get Started',
+        finishButtonStyle: const FinishButtonStyle(
+          backgroundColor: Colors.green,
+        ),
+        onFinish: () => {
+          // box.write('newUser', false),
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const NavigationScreen(index: 0)))
+        },
+        skipTextButton: const Text('Skip'),
+        background: [
+          Lottie.asset("assets/json/Animation-1691603856346.json",
+              width: size.width, height: size.height * 0.8),
+          Lottie.asset("assets/json/Animation-1691606910670.json",
+              width: size.width, height: size.height * 0.6),
+          Lottie.asset("assets/json/Animation-1691607186535.json",
+              width: size.width, height: size.height * 0.6),
+        ],
+        totalPage: 3,
+        speed: 1.8,
+        pageBodies: [
+          ///1st page
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(
+              children: <Widget>[
+                const SizedBox(
+                  height: 48,
+                ),
+                Text("Quran Tajweed",
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center),
+                const Text("Learn Tajweed to launch the recitation of the Qur'an"),
+              ],
+            ),
+          ),
+
+          ///2nd page
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(
+              children: <Widget>[
+                const SizedBox(
+                  height: 500,
+                ),
+                Text("Significance",
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center),
+                const Text(
+                    "Avoid mistakes in reciting verses of the Qur'an."),
+              ],
+            ),
+          ),
+
+          ///3rd page
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(
+              children: <Widget>[
+                const SizedBox(
+                  height: 500,
+                ),
+                Text("Benefit",
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.center),
+                const Text("Achieve confidence in the correct recitation of the Qur'an"),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

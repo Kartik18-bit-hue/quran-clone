@@ -9,6 +9,8 @@ class alfatihah extends StatefulWidget {
 }
 
 class _alfatihahState extends State<alfatihah> {
+  get quran => null;
+
   @override
   void initState() {
     // TODO: implement initState

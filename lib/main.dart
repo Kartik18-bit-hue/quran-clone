@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/Onboarding.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
@@ -35,8 +36,17 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
           primarySwatch: Colors.blue,
         ),
-        home: const NavigationScreen(index: 0),
+        home:const OnboardingScreen()
+
+        // home: const NavigationScreen(index: 0),
       ),
     );
   }
 }
+
+
+
+
+
+
+

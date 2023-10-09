@@ -171,7 +171,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => NavigationScreen(index: 0),
+                      builder: (_) => const NavigationScreen(index: 0),
                     ),
                   );
                 },
@@ -304,7 +304,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           );
 
           return Container(
-            margin: EdgeInsets.all(8),
+            margin: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(

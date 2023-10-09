@@ -37,6 +37,9 @@ dependencies:
   provider:
   share: ^2.0.4
   auto_size_text:
+  lottie: ^2.6.0
+  flutter_onboarding_slider: ^1.0.10
+  quran: ^1.2.2
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -64,6 +67,9 @@ flutter:
   assets:
     - assets/json/surahs.json
     - assets/json/tajwid_list.json
+    - assets/json/Animation-1691603856346.json
+    - assets/json/Animation-1691606910670.json
+    - assets/json/Animation-1691607186535.json
     - assets/images/star_symbol.png
   fonts:
     - family: Amiri
