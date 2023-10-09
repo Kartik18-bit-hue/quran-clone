@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 // import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
-import 'navigation_screen.dart';
 
-import '../main.dart';
+import 'navigation_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -34,7 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               MaterialPageRoute(
                   builder: (context) => const NavigationScreen(index: 0)))
         },
-        skipTextButton: const Text('Skip'),
+        skipTextButton: Text(AppLocalizations.of(context)!.skip),
         background: [
           Lottie.asset("assets/json/Animation-1691603856346.json",
               width: size.width, height: size.height * 0.8),
@@ -57,7 +57,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text("Qur'an Tajweed",
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text("Learn Tajweed to launch the recitation of the Qur'an"),
+                const Text(
+                    "Learn Tajweed to launch the recitation of the Qur'an"),
               ],
             ),
           ),
@@ -73,8 +74,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text("Significance",
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text(
-                    "Avoid mistakes in reciting verses of the Qur'an."),
+                const Text("Avoid mistakes in reciting verses of the Qur'an."),
               ],
             ),
           ),
@@ -90,7 +90,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text("Benefit",
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text("Achieve confidence in the correct recitation of the Qur'an"),
+                const Text(
+                    "Achieve confidence in the correct recitation of the Qur'an"),
               ],
             ),
           ),

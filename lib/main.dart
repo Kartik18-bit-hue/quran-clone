@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'package:provider/provider.dart';
-import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:quran_tajweed3/l10n/ms.language.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/Onboarding.dart';
+import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
+
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 import 'hive_manager.dart';
-import 'navigation_screen.dart';
+import 'l10n/ms.language.dart';
 // Import Hive manager file
 
 Future<void> main() async {
   Hive.initFlutter();
   WidgetsFlutterBinding.ensureInitialized();
-  
 
   // Register the adapter
   Hive.registerAdapter(BookmarkedVerseAdapter());
@@ -22,8 +22,8 @@ Future<void> main() async {
   await Hive.openBox<Map>(
       'surahBox'); // Open the Hive box for storing Surah data
   runApp(MyApp());
-  
 }
+
 Locale? _locale;
 
 class MyApp extends StatelessWidget {
@@ -46,17 +46,14 @@ class MyApp extends StatelessWidget {
         locale: _locale,
         supportedLocales: const [
           Locale('ms', 'MY'),
-          Locale('en', ''),
         ],
         title: 'QURAN TAJWEED',
         theme: ThemeData(
           useMaterial3: true,
           primarySwatch: Colors.blue,
         ),
-        home: const NavigationScreen(index: 0),
+        home: OnboardingScreen(),
       ),
     );
   }
 }
-
-
