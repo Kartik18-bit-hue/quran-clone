@@ -52,14 +52,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ///1st page
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 40),
-              child: const Column(
+              child: Column(
                 children: <Widget>[
                   SizedBox(
                     height: 48,
                   ),
-                  Text(
-                    style: TextStyle(fontSize: 32),
-                    "Qur'an Tajweed",
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Qur'an Tajweed",
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
                   ),
                   Text(
                     "Learn Tajweed to launch the recitation of the Qur'an",
@@ -76,11 +79,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(
                     height: 500,
                   ),
-                  Text("Significance",
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Significance",
                       style: Theme.of(context).textTheme.headlineLarge,
-                      textAlign: TextAlign.center),
+                    ),
+                  ),
                   const Text(
-                      "Avoid mistakes in reciting verses of the Qur'an."),
+                      "Avoid mistakes in reciting verses of the Qur'an and tajwid."),
                 ],
               ),
             ),
@@ -93,9 +100,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(
                     height: 500,
                   ),
-                  Text("Benefit",
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Benefit",
                       style: Theme.of(context).textTheme.headlineLarge,
-                      textAlign: TextAlign.center),
+                    ),
+                  ),
                   const Text(
                       "Achieve confidence in the correct recitation of the Qur'an"),
                 ],
