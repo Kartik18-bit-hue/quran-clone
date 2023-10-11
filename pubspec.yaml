@@ -71,9 +71,12 @@ flutter:
   
     - assets/json/surahs.json
     - assets/json/tajwid_list.json
-    - assets/json/Animation-1691603856346.json
-    - assets/json/Animation-1691606910670.json
-    - assets/json/Animation-1691607186535.json
+    - assets/json/Animation-hello.json
+    - assets/json/Animation-comedynews.json
+    - assets/json/Animation-glassguyreadquran.json
+    - assets/json/animation_guyreadquran.json
+    - assets/json/animation_exclamationmark.json
+    - assets/json/animation_wrong.json
     - assets/images/star_symbol.png
     - assets/images/us.png
     - assets/images/malaysia.png
