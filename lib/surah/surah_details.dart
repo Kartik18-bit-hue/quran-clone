@@ -11,6 +11,7 @@ import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
@@ -42,6 +43,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
+  bool isHarakat2DetectedInVerse = false;
+
 
   // Add a variable to track the current translation language
   String currentTranslationLanguage = 'English';
@@ -174,32 +177,60 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       }
     }
 
-    if ((currentIndex == verse.length - 1) ||
-        (currentIndex == verse.length - 2) ||
-        (currentIndex == verse.length - 3)) {
-      if (isQalqalahInVerse && isQalqalahKubra(currentIndex, verse)) {
-        return Colors.pink;
-      }
+     if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2)) {
+        if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
+        return Colors.orange;
+      } 
     }
 
     if ((currentIndex == verse.length - 1) ||
         (currentIndex == verse.length - 2) ||
-        (currentIndex == verse.length - 3)) {
-      if (isQalqalahInVerse && isQalqalahAkbar(currentIndex, verse)) {
+        (currentIndex == verse.length - 3) ||
+        (currentIndex == verse.length - 4) ||
+        (currentIndex == verse.length - 5)) {
+      if (isQalqalahInVerse && isQalqalahKubra(currentIndex, verse)) {
         return Colors.pink;
+      } else if (isQalqalahInVerse && isQalqalahAkbar(currentIndex, verse)) {
+        return Colors.pink;
+      } else if (isHarakat2DetectedInVerse &&
+          isMadAridhLissukun(currentIndex, verse)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && isMadIwad(currentIndex, verse)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && isMadLin(currentIndex, verse)) {
+        return Colors.orange;
+      }else if (isHarakat2DetectedInVerse &&
+          isMadAsli3(currentIndex, verse)) {
+        return Colors.orange;
       }
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
+      } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isHarakat2DetectedInVerse &&
+          isMadSilahQasirah(verse, currentIndex)) {
+        return Colors.orange;
+      }else if (isHarakat2DetectedInVerse &&
+          isMadBadal(verse, currentIndex)) {
+        return Colors.orange;
       }
     }
 
+ if (currentIndex >= 1 && currentIndex < verse.length - 4) {
+      if (isHarakat2DetectedInVerse && isMadLin2(verse, currentIndex)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse &&
+          isMadAsliCharacter(verse, currentIndex)) {
+        return Colors.orange;
+      }
+    }
     return Colors.black;
   }
 
@@ -299,7 +330,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.bookmarks),
+              leading: const Icon(
+                Icons.bookmarks,
+                color: Colors.blue,
+                ),  
               title: GestureDetector(
                 onTap: () {
                   setState(() {
@@ -318,7 +352,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.bookmarks),
+              leading: const Icon(
+                Icons.bookmarks,
+                color: Colors.pink,
+                ),  
               title: GestureDetector(
                 onTap: () {
                   setState(() {
@@ -337,18 +374,43 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
+              leading: const Icon(
+                Icons.bookmarks,
+                color: Colors.green,
+                ),              
+                title: GestureDetector(
                 onTap: () {
                   setState(() {
                     isMadInVerse = !isMadInVerse;
                   });
                 },
                 child: Text(
-                  isMadInVerse ? 'Mad ON' : 'Mad OFF',
+                  isMadInVerse ? 'Mad 4/5 Harakat ON' : 'Mad 4/5 Harakat OFF',
                   style: TextStyle(
                     color: isMadInVerse ? Colors.green : Colors.red,
                     decoration: isMadInVerse
+                        ? TextDecoration.underline
+                        : TextDecoration.none,
+                  ),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.bookmarks,
+                color: Colors.orange, // Set the color to orange
+              ),
+              title: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isHarakat2DetectedInVerse = !isHarakat2DetectedInVerse;
+                  });
+                },
+                child: Text(
+                  isHarakat2DetectedInVerse ? 'Mad 2 Harakat ON' : 'Mad 2 Harakat OFF',
+                  style: TextStyle(
+                    color: isHarakat2DetectedInVerse ? Colors.green : Colors.red,
+                    decoration: isHarakat2DetectedInVerse
                         ? TextDecoration.underline
                         : TextDecoration.none,
                   ),

@@ -7,7 +7,7 @@ const String dhammah = "\u064F"; //baris depan
 const String fathah = "\u064E"; //baris atas
 const String tanwinDepan = "\u064C";
 
-bool MadJaizMunfasil(String verse, int currentIndex) {
+bool madJaizMunfasil(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -48,7 +48,26 @@ bool MadJaizMunfasil(String verse, int currentIndex) {
   return false;
 }
 
-bool MadWajibMuttasil(String verse, int currentIndex) {
+bool madJaizMunfasil2(String verse, int currentIndex) {
+  if (currentIndex >= 3 && currentIndex < verse.length) {
+    String currentCharacter = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
+
+    String beforeChar = verse[currentIndex - 1];
+
+// harakat = "ٓ"
+    if ((currentCharacter == "ٓ") && beforeChar == "ا") {
+      return true;
+    }
+
+    if ((currentCharacter == "ا") && nextCharacter == "ٓ") {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool madWajibMuttasil(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
