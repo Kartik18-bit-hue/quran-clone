@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/surah/surah_list.dart';
 import 'package:quran_tajweed3/tajwid_list/tajwid_list.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'const.dart';
 
 class NavigationScreen extends StatefulWidget {
@@ -65,7 +65,7 @@ class NavigationScreenState extends State<NavigationScreen>
                     Icons.list,
                     color: _index == 0 ? primaryColor : Colors.black,
                   ),
-                  label: "Surah List",
+                  label: AppLocalizations.of(context)!.surah_list,
                 ),
                 BottomNavigationBarItem(
                   backgroundColor: tertiaryColor,
@@ -73,7 +73,7 @@ class NavigationScreenState extends State<NavigationScreen>
                     Icons.bookmark,
                     color: _index == 1 ? primaryColor : Colors.black,
                   ),
-                  label: "Bookmark",
+                  label: AppLocalizations.of(context)!.bookmark,
                 ),
                 BottomNavigationBarItem(
                   backgroundColor: tertiaryColor,
@@ -81,7 +81,7 @@ class NavigationScreenState extends State<NavigationScreen>
                     Icons.book,
                     color: _index == 2 ? primaryColor : Colors.black,
                   ),
-                  label: "Tajwid List",
+                  label: AppLocalizations.of(context)!.tajweed_list,
                 ),
               ],
               selectedItemColor: primaryColor, // Selected label color

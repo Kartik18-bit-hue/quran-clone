@@ -23,7 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return MaterialApp(
       home: OnBoardingSlider(
         headerBackgroundColor: const Color.fromARGB(255, 36, 130, 119),
-        finishButtonText: 'Get Started',
+        finishButtonText: AppLocalizations.of(context)!.get_started,
         finishButtonStyle: const FinishButtonStyle(
           backgroundColor: Colors.green,
         ),
@@ -57,8 +57,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Text("Qur'an Tajweed",
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text(
-                    "Learn Tajweed to launch the recitation of the Qur'an"),
+                 Text(AppLocalizations.of(context)!.first_message),
               ],
             ),
           ),
@@ -71,10 +70,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 const SizedBox(
                   height: 500,
                 ),
-                Text("Significance",
+                Text(AppLocalizations.of(context)!.significance,
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text("Avoid mistakes in reciting verses of the Qur'an."),
+                Text(AppLocalizations.of(context)!.significance_message),
               ],
             ),
           ),
@@ -87,11 +86,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 const SizedBox(
                   height: 500,
                 ),
-                Text("Benefit",
+                Text(AppLocalizations.of(context)!.benefit,
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center),
-                const Text(
-                    "Achieve confidence in the correct recitation of the Qur'an"),
+                 Text(
+                    AppLocalizations.of(context)!.benefit_message),
               ],
             ),
           ),

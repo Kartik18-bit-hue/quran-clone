@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quran/quran.dart' as quran;
+
 
 class alfatihah extends StatefulWidget {
   const alfatihah({Key? key}) : super(key: key);

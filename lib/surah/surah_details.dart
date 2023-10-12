@@ -12,7 +12,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../hive_manager.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
@@ -42,6 +42,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
+  
 
   // Add a variable to track the current translation language
   String currentTranslationLanguage = 'English';
@@ -197,7 +198,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
+      }else if (isMadInVerse && MadWajibMuttasil2(verse, currentIndex)) {
+        return Colors.green;
+      }else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+        return Colors.green;
+      }else if (isMadInVerse && MadJaizMunfasil3(verse, currentIndex)) {
+        return Colors.green;
+      }else if (isMadInVerse && MadWajibMuttasil3(verse, currentIndex)) {
+        return Colors.green;
       }
+
     }
 
     return Colors.black;
@@ -233,7 +243,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       // Toggle between Malaysian and US flags
                       currentFlagAsset =
                           currentFlagAsset == 'assets/images/malaysia.png'
-                              ? 'assets/images/us.png'
+                              ? 'assets/images/british.png'
                               : 'assets/images/malaysia.png';
                     });
                   },
@@ -257,12 +267,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(
+             DrawerHeader(
               decoration: BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
-                  'TAJWEED',
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.tajweed_title,
+                  style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: septenaryColor,
@@ -281,7 +291,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     ),
                   );
                 },
-                child: const Text('SURAH LIST'),
+                child:  Text(AppLocalizations.of(context)!.surah_list_hb),
               ),
             ),
             ListTile(
@@ -295,7 +305,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     ),
                   );
                 },
-                child: const Text('BOOKMARK PAGE'),
+                child:  Text(AppLocalizations.of(context)!.bookmark_page_hb,),
               ),
             ),
             ListTile(
@@ -355,6 +365,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
               ),
             ),
+            
           ],
         ),
       ),

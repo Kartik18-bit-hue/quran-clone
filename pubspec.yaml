@@ -41,6 +41,7 @@ dependencies:
   flutter_onboarding_slider: ^1.0.10
   quran: ^1.2.2
   shared_preferences :
+  intl: ^0.18.1
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -71,12 +72,14 @@ flutter:
   
     - assets/json/surahs.json
     - assets/json/tajwid_list.json
+    - assets/json/list_translation.json
     - assets/json/Animation-1691603856346.json
     - assets/json/Animation-1691606910670.json
     - assets/json/Animation-1691607186535.json
     - assets/images/star_symbol.png
     - assets/images/us.png
     - assets/images/malaysia.png
+    - assets/images/british.png
     - assets/json/quran_translations-1680683324.json
   fonts:
     - family: Amiri
