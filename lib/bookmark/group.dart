@@ -51,8 +51,10 @@ class GroupBookmarkState extends State<GroupBookmark> {
         MaterialPageRoute(
           builder: (context) => SurahDetailsScreen(
             surah: matchingSurah, // Pass the entire Surah data
-            verseIndex: bookmarkedVerse.verse, // Corrected
+            verseIndex: bookmarkedVerse.verse, 
             surahIndex: bookmarkedVerse.suraId,
+            surahId: 1, // Corrected
+            
           ),
         ),
       );
@@ -76,9 +78,8 @@ class GroupBookmarkState extends State<GroupBookmark> {
               width: double.infinity, // Take up the available width
               padding: const EdgeInsets.all(24.0),
               child: Text(
-                'BOOKMARK',
+                'Bookmark',
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
                   fontSize: 30,
                   color: septenaryColor,
                 ),

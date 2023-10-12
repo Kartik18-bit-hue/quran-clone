@@ -8,6 +8,8 @@ import '../const.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
+  const SurahListScreen({super.key});
+
   @override
   _SurahListScreenState createState() => _SurahListScreenState();
 }
@@ -15,6 +17,7 @@ class SurahListScreen extends StatefulWidget {
 class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
+  List<Map<String, dynamic>> surahId = [];
 
   @override
   void initState() {
@@ -30,10 +33,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
       filteredSurahData = surahData; // Initialize filtered data
     });
   }
+  String currentTranslationLanguage = "malay"; // Default language
+
 
   void _filterSurahs(String query) {
     setState(() {
       filteredSurahData = surahData.where((surah) {
+        
         final surahName = surah['name'].toString().toLowerCase();
         return surahName.contains(query.toLowerCase());
       }).toList();
@@ -152,7 +158,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     padding:
                                         const EdgeInsets.fromLTRB(0, 0, 0, 12),
                                     child: Text(
-                                      filteredSurahData[index]['english'],
+                                      filteredSurahData[index][currentTranslationLanguage],
                                       style: const TextStyle(
                                         fontSize: 15,
                                         color: Colors.black,
@@ -214,7 +220,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                               builder: (context) => SurahDetailsScreen(
                                 surah: filteredSurahData[index],
                                 verseIndex: 0,
-                                surahIndex: index + 1,
+                                surahIndex: index + 1, 
+                                surahId: index +1,
                               ),
                             ),
                           );
