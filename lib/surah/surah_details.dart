@@ -93,9 +93,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      updateTranslation();
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   updateTranslation();
+    // });
     verses = List.from(widget.surah['verses']);
     bookmarkStatus =
         List.generate(verses.length, (index) => isVerseBookmarked(index));
@@ -258,28 +258,28 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                 ),
                 Spacer(),
-                GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      // Toggle between Malay and English translations
-                      currentTranslationLanguage =
-                          currentTranslationLanguage == 'Malay'
-                              ? 'English'
-                              : 'Malay';
-
-                      // Toggle between Malaysian and US flags
-                      currentFlagAsset =
-                          currentFlagAsset == 'assets/images/malaysia.png'
-                              ? 'assets/images/british.png'
-                              : 'assets/images/malaysia.png';
-                    });
-                  },
-                  child: Image.asset(
-                    currentFlagAsset,
-                    width: 25, // Adjust the width as needed
-                    height: 25, // Adjust the height as needed
-                  ),
-                ),
+                // GestureDetector(
+                //   onTap: () {
+                //     setState(() {
+                //       // Toggle between Malay and English translations
+                //       currentTranslationLanguage =
+                //           currentTranslationLanguage == 'Malay'
+                //               ? 'English'
+                //               : 'Malay';
+                //
+                //       // Toggle between Malaysian and US flags
+                //       currentFlagAsset =
+                //           currentFlagAsset == 'assets/images/malaysia.png'
+                //               ? 'assets/images/british.png'
+                //               : 'assets/images/malaysia.png';
+                //     });
+                //   },
+                //   child: Image.asset(
+                //     currentFlagAsset,
+                //     width: 25, // Adjust the width as needed
+                //     height: 25, // Adjust the height as needed
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -584,19 +584,19 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       ),
     );
   }
-
-  Future<void> updateTranslation() async {
-    List<QuranTranslation> newData = await translationData();
-    List<QuranTranslation> newData1 = await translationData1();
-    setState(() {
-      translation1 = newData
-          .where((element) => element.sura_id == widget.surahId.toString())
-          .toList();
-    });
-    setState(() {
-      translation2 = newData1
-          .where((element) => element.sura_id == widget.surahId.toString())
-          .toList();
-    });
-  }
+//
+//   Future<void> updateTranslation() async {
+//     List<QuranTranslation> newData = await translationData();
+//     List<QuranTranslation> newData1 = await translationData1();
+//     setState(() {
+//       translation1 = newData
+//           .where((element) => element.sura_id == widget.surahId.toString())
+//           .toList();
+//     });
+//     setState(() {
+//       translation2 = newData1
+//           .where((element) => element.sura_id == widget.surahId.toString())
+//           .toList();
+//     });
+//   }
 }
