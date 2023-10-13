@@ -26,7 +26,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       home: SafeArea(
         child: OnBoardingSlider(
           headerBackgroundColor: primaryColor,
-          finishButtonText: 'Get Started',
+          finishButtonText: AppLocalizations.of(context)!.get_started,
           finishButtonStyle: const FinishButtonStyle(
             backgroundColor: primaryColor,
           ),
@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   Text(
-                    "Learn Tajweed to launch the recitation of the Qur'an",
+                    AppLocalizations.of(context)!.first_message,
                   ),
                 ],
               ),
@@ -82,12 +82,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      "Significance",
+                      AppLocalizations.of(context)!.significance,
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-                  const Text(
-                      "Avoid mistakes in reciting verses of the Qur'an and tajwid."),
+                  Text(AppLocalizations.of(context)!.significance_message),
                 ],
               ),
             ),
@@ -103,12 +102,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      "Benefit",
+                      AppLocalizations.of(context)!.benefit,
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-                  const Text(
-                      "Achieve confidence in the correct recitation of the Qur'an"),
+                  Text(AppLocalizations.of(context)!.benefit_message),
                 ],
               ),
             ),

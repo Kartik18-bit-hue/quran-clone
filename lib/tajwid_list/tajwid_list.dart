@@ -1,8 +1,9 @@
 import 'dart:convert' show json;
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+
 
 import '../const.dart';
 
@@ -15,6 +16,7 @@ class _TajwidListState extends State<TajwidList> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
+  
 
   // Define text styles for consistency
   final TextStyle textStyle = const TextStyle(
@@ -35,6 +37,12 @@ class _TajwidListState extends State<TajwidList> {
       surahData = jsonData.cast<Map<String, dynamic>>();
     });
   }
+
+  
+
+
+
+
 
   void showOverlay(Map<String, dynamic> data) {
     setState(() {
@@ -58,10 +66,10 @@ class _TajwidListState extends State<TajwidList> {
           elevation: 0,
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
-          title: const Text(
-            "TAJWID LIST",
+          title: Text(
+            AppLocalizations.of(context)!.tajwid_list_title,
             textAlign: TextAlign.start,
-            style: TextStyle(
+            style: const TextStyle(
               color: septenaryColor,
               fontSize: 30,
             ),
@@ -121,8 +129,8 @@ class _TajwidListState extends State<TajwidList> {
                       RichText(
                         text: TextSpan(
                           children: [
-                            const TextSpan(
-                                text: 'Explanation',
+                             TextSpan(
+                                text: AppLocalizations.of(context)!.explaination,
                                 style: TextStyle(fontWeight: FontWeight.bold)),
                             TextSpan(
                               text: ':\n\n${selectedSurahData?['explanation']}',
@@ -143,7 +151,7 @@ class _TajwidListState extends State<TajwidList> {
                       const SizedBox(height: 10),
                       ElevatedButton(
                         onPressed: hideOverlay,
-                        child: const Text('Close'),
+                        child:  Text(AppLocalizations.of(context)!.close),
                       ),
                     ],
                   ),
@@ -155,3 +163,4 @@ class _TajwidListState extends State<TajwidList> {
     );
   }
 }
+enum Language { Malay, English }
