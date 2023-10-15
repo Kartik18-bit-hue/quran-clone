@@ -257,7 +257,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     fontWeight: FontWeight.bold, // Set the font weight to bold
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 // GestureDetector(
                 //   onTap: () {
                 //     setState(() {
@@ -295,7 +295,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: primaryColor),
+              decoration: const BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.tajweed_title,
