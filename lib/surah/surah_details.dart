@@ -200,6 +200,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadLin(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isHarakat2DetectedInVerse &&
+          isMadAsli2(currentIndex, verse)) {
+        return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadAsli3(currentIndex, verse)) {
         return Colors.orange;
       }
@@ -208,12 +211,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
-        return Colors.green;}
-        else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+      } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
-      }
-         else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
+      } else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
@@ -237,8 +237,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       if (isHarakat2DetectedInVerse && isMadLin2(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse &&
-          isMadAsliCharacter(verse, currentIndex)) {
+          isMadAsli(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
       }
     }
     return Colors.black;
@@ -471,17 +473,29 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       toggleBookmark(index, widget.surah['name'], bookmark);
                     },
                   ),
+
                   IconButton(
                     icon: const Icon(
                       Icons.share,
                       color: Colors.black,
                     ),
-                    onPressed: () {
-                      final shareText =
-                          '${widget.surah['name']} Ayat ${verse['verse']}:\n${verse['text']}';
+                      onPressed: () {
+                      // Determine which translation to include based on the selected language
+                      String translationText =
+                          currentTranslationLanguage == 'Malay'
+                              ? translation1![index].text // Use translation1
+                              : translation2![index].text; // Use translation2
+
+                      // Customize the shared text here by formatting it as you desire
+                      final shareText = 
+                        'Surah: ${widget.surah['name']}'
+                        ', Ayat: ${verse['verse']}'
+                        '\n${verse['text']}'
+                        '\n$translationText';
+
                       Share.share(shareText);
                     },
-                  ),
+                  )
                 ],
               ),
             ],

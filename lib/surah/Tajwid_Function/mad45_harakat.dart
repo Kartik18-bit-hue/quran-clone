@@ -7,18 +7,31 @@ const String dhammah = "\u064F"; //baris depan
 const String fathah = "\u064E"; //baris atas
 const String tanwinDepan = "\u064C";
 //u/0653 tanda dengung
+const String harakat ="ٓ";
 
 bool MadJaizMunfasil(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
+  if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];
     String nextCharacter3 = verse[currentIndex + 3];
+    String nextCharacter4 = verse[currentIndex + 4];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
     String beforeChar3 = verse[currentIndex - 3];
+    String beforeChar4 = verse[currentIndex - 4];
 
-    if ((currentCharacter == "ٓ") &&
+
+    if ((currentCharacter == "ا") &&
+        nextCharacter == harakat &&
+        nextCharacter2 == " " &&
+        (nextCharacter3 == "أ" || nextCharacter3 == "ﺇ") &&
+        nextCharacter4 == dhammah) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) &&
+        (beforeChar == "ا") &&
         nextCharacter == " " &&
         (nextCharacter2 == "أ" || nextCharacter2 == "ﺇ") &&
         nextCharacter3 == dhammah) {
@@ -27,20 +40,26 @@ bool MadJaizMunfasil(String verse, int currentIndex) {
 
     if ((currentCharacter == "أ" || currentCharacter == "ﺇ") &&
         nextCharacter == dhammah &&
-        beforeChar == " " &&
-        (beforeChar2 == "ٓ")) {
+        (beforeChar == " ") &&
+        beforeChar2 == harakat &&
+        (beforeChar3 == "ا")) {
       return true;
     }
 
-    if ((currentCharacter == " ") && nextCharacter == "أ" ||
-        nextCharacter == "ﺇ" &&
-            nextCharacter2 == dhammah &&
-            (beforeChar == "ٓ")) {
+    if ((currentCharacter == " ") && 
+        (nextCharacter == "أ" || nextCharacter == "ﺇ") &&
+        nextCharacter2 == dhammah &&
+        (beforeChar == harakat) &&
+        (beforeChar2 == "ا")) {
       return true;
     }
 
-    if ((currentCharacter == dhammah) && beforeChar == "أ" ||
-        beforeChar == "ﺇ" && beforeChar2 == " " && (beforeChar3 == "ٓ")) {
+    if ((currentCharacter == dhammah) && 
+        (beforeChar == "أ" || beforeChar == "ﺇ") && 
+        beforeChar2 == " " && 
+        (beforeChar3 == harakat) &&
+        (beforeChar4 == "ا") 
+        ) {
       return true;
     }
   }
@@ -103,19 +122,19 @@ bool MadWajibMuttasil(String verse, int currentIndex) {
     String beforeChar2 = verse[currentIndex - 2];
 
     if ((currentCharacter == "ا") &&
-        nextCharacter == "ٓ" &&
+        nextCharacter == harakat &&
         (nextCharacter2 == "ء")) {
       return true;
     }
 
-    if ((currentCharacter == "ٓ") &&
+    if ((currentCharacter == harakat) &&
         beforeChar == "ا" &&
         (nextCharacter == "ﺀ")) {
       return true;
     }
 
     if ((currentCharacter == "ء") &&
-        beforeChar == "ٓ" &&
+        beforeChar == harakat &&
         (beforeChar2 == "ا")) {
       return true;
     }
@@ -147,14 +166,24 @@ bool MadWajibMuttasil2(String verse, int currentIndex) {
 bool MadWajibMuttasil3(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
 
     if ((currentCharacter == "ا") &&
+      (nextCharacter == harakat) &&
         beforeChar == fathah &&
         beforeChar2 == "ء") {
       return true;
     }
+
+if ((currentCharacter == harakat) &&
+      (nextCharacter == "ء") &&
+        beforeChar == "ا" &&
+        beforeChar2 == fathah) {
+      return true;
+    }
+
   }
   return false;
 }
