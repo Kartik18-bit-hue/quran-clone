@@ -24,14 +24,15 @@ class SurahDetailsScreen extends StatefulWidget {
   final int verseIndex; // Add this field to specify the verse to scroll to
   final int surahIndex;
   final int surahId;
+  
 
-  const SurahDetailsScreen(
-      {Key? key,
-      required this.surah,
-      required this.verseIndex,
-      required this.surahIndex,
-      required this.surahId})
-      : super(key: key);
+  const SurahDetailsScreen({
+    Key? key,
+    required this.surah,
+    required this.verseIndex,
+    required this.surahIndex,
+    required this.surahId,
+  }) : super(key: key);
 
   @override
   SurahDetailsScreenState createState() => SurahDetailsScreenState();
@@ -53,7 +54,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
     return await rootBundle
-        .loadString('assets/json/quran_translations-1680683324.json');
+        .loadString('assets/json/translation.json');
   }
 
   List<QuranTranslation>? translation1;
@@ -208,8 +209,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
       } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;}
+        else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+      }
+         else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
@@ -226,7 +230,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadBadal(verse, currentIndex)) {
         return Colors.orange;
-      }
+      } 
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
@@ -262,6 +266,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   onTap: () {
                     setState(() {
                       // Toggle between Malay and English translations
+
                       currentTranslationLanguage =
                           currentTranslationLanguage == 'Malay'
                               ? 'English'

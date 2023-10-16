@@ -53,7 +53,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
             surah: matchingSurah, // Pass the entire Surah data
             verseIndex: bookmarkedVerse.verse, 
             surahIndex: bookmarkedVerse.suraId,
-            surahId: 1, // Corrected
+            surahId: 1,  // Corrected
             
           ),
         ),

@@ -72,6 +72,8 @@ flutter:
   
     - assets/json/surahs.json
     - assets/json/tajwid_list.json
+    - assets/json/tajwid_list2.json
+    - assets/json/translation.json
     - assets/json/Animation-hello.json
     - assets/json/Animation-comedynews.json
     - assets/json/Animation-glassguyreadquran.json
