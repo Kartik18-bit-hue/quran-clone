@@ -1,9 +1,10 @@
 import 'dart:convert' show json;
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 import '../const.dart';
 
@@ -14,14 +15,15 @@ class TajwidList extends StatefulWidget {
 
 class _TajwidListState extends State<TajwidList> {
   List<Map<String, dynamic>> surahData = [];
+
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
-  
 
   // Define text styles for consistency
   final TextStyle textStyle = const TextStyle(
     color: Colors.black,
   );
+  String currentTranslationLanguage = "malay"; // Default language
 
   @override
   void initState() {
@@ -29,18 +31,26 @@ class _TajwidListState extends State<TajwidList> {
     loadSurahData();
   }
 
+   
+
   Future<void> loadSurahData() async {
-    final jsonString =
-        await rootBundle.loadString('assets/json/tajwid_list.json');
-    final List<dynamic> jsonData = json.decode(jsonString);
-    setState(() {
-      surahData = jsonData.cast<Map<String, dynamic>>();
-    });
-  }
+  final jsonString = await rootBundle.loadString('assets/json/tajwid_list2.json');
+  final List<dynamic> jsonData = json.decode(jsonString);
+  setState(() {
+    surahData = jsonData.cast<Map<String, dynamic>>();
+  });
+}
 
-  
-
-
+  String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
+  final lang = AppLocalizations.of(context)!.explanationLang;
+  return Intl.message(
+    ':\n\n${surahData?[lang]}',
+    args: [ lang],
+    name: 'getExplanation',
+    desc: 'Get explanation text based on the selected language.',
+    locale: Localizations.localeOf(context).toString(),
+  );
+}
 
 
 
@@ -129,11 +139,13 @@ class _TajwidListState extends State<TajwidList> {
                       RichText(
                         text: TextSpan(
                           children: [
-                             TextSpan(
-                                text: AppLocalizations.of(context)!.explaination,
+                            TextSpan(
+                                text:
+                                    AppLocalizations.of(context)!.explaination,
                                 style: TextStyle(fontWeight: FontWeight.bold)),
                             TextSpan(
-                              text: ':\n\n${selectedSurahData?['explanation']}',
+                              text:
+                                  getExplanation(context, selectedSurahData),
                             )
                           ],
                           style: textStyle,
@@ -151,7 +163,7 @@ class _TajwidListState extends State<TajwidList> {
                       const SizedBox(height: 10),
                       ElevatedButton(
                         onPressed: hideOverlay,
-                        child:  Text(AppLocalizations.of(context)!.close),
+                        child: Text(AppLocalizations.of(context)!.close),
                       ),
                     ],
                   ),
@@ -163,4 +175,5 @@ class _TajwidListState extends State<TajwidList> {
     );
   }
 }
-enum Language { Malay, English }
+
+

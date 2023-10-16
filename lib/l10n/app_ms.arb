@@ -19,6 +19,9 @@
 
 "tajweed_title":"TAJWID",
 "surah_list_hb":"SENARAI SURAH",
-"bookmark_page_hb":"PENANDA"
+"bookmark_page_hb":"PENANDA",
+"verse":"Ayat",
+
+"explanationLang": "malay"
 
 }

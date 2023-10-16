@@ -92,6 +92,7 @@ bool MadJaizMunfasil3(String verse, int currentIndex) {
 
 ///////////////////////////////////////////////////////////////////////////////
 const String kasrah = "\u0650"; //baris bawah
+const String smallya ="\u06E6";
 
 bool MadWajibMuttasil(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
@@ -159,3 +160,36 @@ bool MadWajibMuttasil3(String verse, int currentIndex) {
 }
 
 /////////////////////////////////////////////////////////////////
+
+
+bool MadSilahTawilah(String verse, int currentIndex) {
+  if (currentIndex >= 3 && currentIndex < verse.length) {
+    String currentCharacter = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
+
+    String beforeChar = verse[currentIndex - 1];
+
+// harakat = "ٓ"
+// ya kecil = "ۦ"
+    if ((currentCharacter == "ۦ") // ya kecil
+    && nextCharacter == "ٓ") //harakat
+    {
+      return true;
+    }
+
+    if ((currentCharacter == "ٓ") //harakat
+    && beforeChar == "ۦ") // ya kecil
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+
+
+
+
+
+                                
