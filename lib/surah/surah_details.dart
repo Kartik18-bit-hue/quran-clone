@@ -247,7 +247,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isIdghamDetectedInVerse && idghamBilaghunnah(verse, currentIndex)) {
         return Colors.green;
-      }  else if (isIkhfaDetectedInVerse && ikhfaHakiki(verse, currentIndex)) {
+      } else if (isIkhfaDetectedInVerse && ikhfaHakiki(verse, currentIndex)) {
         return Colors.green;
       }
       }
@@ -395,6 +395,28 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       color: isIdghamDetectedInVerse ? Colors.green : Colors
                           .red,
                       decoration: isIdghamDetectedInVerse
+                          ? TextDecoration.underline
+                          : TextDecoration.none,
+                    ),
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.green,
+                ),
+                title: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      isIkhfaDetectedInVerse = !isIkhfaDetectedInVerse;
+                    });
+                  },
+                  child: Text(
+                    isIkhfaDetectedInVerse ? 'IkhfaHakiki ON' : ' IkhfaHakiki OFF',
+                    style: TextStyle(
+                      color: isIkhfaDetectedInVerse ? Colors.green : Colors.red,
+                      decoration: isIkhfaDetectedInVerse
                           ? TextDecoration.underline
                           : TextDecoration.none,
                     ),
