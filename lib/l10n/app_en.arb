@@ -1,0 +1,26 @@
+{"@@locale": "en",
+"skip":"Skip",
+"bookmark":"Bookmark",
+"no_bookmarked_verse":"No Bookmarked Verse",
+"surah_data_not_found":"Surah data not found for",
+"surah_list":"Surah List",
+"tajweed_list":"Tajweed List",
+
+"first_message":"Learn Tajweed to launch the recitation of the Quran",
+"significance_message":"Avoid mistakes in reciting verses of the Quran and fix our tajweed",
+"benefit":"Benefit",
+"benefit_message":"Achieve confidence in the correct recitation of the Quran",
+"significance":"Significance",
+"get_started":"Get Started",
+
+"tajwid_list_title":"TAJWEED LIST",
+"explaination":"Explanation",
+"close":"Close",
+
+"tajweed_title":"TAJWEED",
+"surah_list_hb":"SURAH LIST",
+"bookmark_page_hb":"BOOKMARK PAGE",
+"verse":"Verse",
+
+"explanationLang": "english"
+}

@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:quran_tajweed3/Onboarding.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
 import 'hive_manager.dart';
-import 'navigation_screen.dart';
+import 'l10n/ms.language.dart';
 // Import Hive manager file
 
 Future<void> main() async {
   Hive.initFlutter();
+  WidgetsFlutterBinding.ensureInitialized();
 
   // Register the adapter
   Hive.registerAdapter(BookmarkedVerseAdapter());
@@ -20,7 +24,14 @@ Future<void> main() async {
   runApp(MyApp());
 }
 
-class MyApp extends StatelessWidget {
+Locale? _locale;
+
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -30,12 +41,24 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          AppLocalizations.delegate,
+          MsMaterialLocalizations.delegate,
+        ],
+        locale: _locale,
+        supportedLocales: const [
+          Locale('ms', 'MY'),
+          Locale('en', 'US'),
+        ],
         title: 'QURAN TAJWEED',
         theme: ThemeData(
           useMaterial3: true,
           primarySwatch: Colors.blue,
         ),
-        home: const NavigationScreen(index: 0),
+        home: OnboardingScreen(),
       ),
     );
   }

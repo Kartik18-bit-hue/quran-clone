@@ -62,13 +62,13 @@
   {
     "id": 11,
     "name": "Mad Wajib Muttasil",
-    "explanation": "When a Mad Asli meets a hamzah (ء) in the same word , it becomes Mad Wajib Muttasil. It will be read with either 4 or 5 harakat.",
+    "explanation": "When the letter madd(ﺍ,ﻭ,ﻯ) meets a hamzah (ء) in the same word , it becomes Mad Wajib Muttasil.",
     "harakat": "4 & 5 harakat"
   },
   {
     "id": 12,
     "name": "Mad Jaiz Munfasil",
-    "explanation": "When a Mad Asli meets a hamzah (ء) in the separate word , it becomes Mad Wajib Muttasil.",
+    "explanation": "When the letter madd meets a hamzah (ء) in the separate word , it becomes Mad Wajib Muttasil.",
     "harakat": "2,4,6 harakat"
   },
   {
@@ -122,8 +122,8 @@
   {
     "id": 21,
     "name": "Mad Silah Tawilah",
-    "explanation": "To be recited with either 2, 4, or 6 harakat.",
-    "harakat": "2,4,6 harakat"
+    "explanation": "Its occurs on the letter of Ha Dhomir(pronoun) where it is located between 2 letters where it is either fathah,kasrah or dhommah and there is a hamzah after it. It also part of madd jaiz munfasil originally because knotted ha meets hamzah in two words.",
+    "harakat": "4,5 harakat"
   },
   {
     "id": 22,
@@ -137,4 +137,7 @@
     "explanation": "Whenever a (ر) has a fathah it will be read thick.",
     "harakat": "-"
   }
+
+
+
 ]

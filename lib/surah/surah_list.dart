@@ -2,12 +2,16 @@ import 'dart:convert' show json;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
+  const SurahListScreen({super.key});
+
   @override
   _SurahListScreenState createState() => _SurahListScreenState();
 }
@@ -15,12 +19,15 @@ class SurahListScreen extends StatefulWidget {
 class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
+  List<Map<String, dynamic>> surahId = [];
 
   @override
   void initState() {
     super.initState();
     loadSurahData();
   }
+
+  String currentLanguage = "malay";
 
   Future<void> loadSurahData() async {
     final jsonString = await rootBundle.loadString('assets/json/surahs.json');
@@ -29,6 +36,16 @@ class _SurahListScreenState extends State<SurahListScreen> {
       surahData = jsonData.cast<Map<String, dynamic>>();
       filteredSurahData = surahData; // Initialize filtered data
     });
+  }
+
+  String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
+    final lang = AppLocalizations.of(context)!.explanationLang;
+    return Intl.message(
+      '${surahData?[lang]}',
+      args: [lang],
+      name: 'getExplanation',
+      locale: Localizations.localeOf(context).toString(),
+    );
   }
 
   void _filterSurahs(String query) {
@@ -72,7 +89,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: const Color(0XFF495057),
+        backgroundColor: primaryColor,
         appBar: AppBar(
           elevation: 0,
           automaticallyImplyLeading: false,
@@ -153,7 +170,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     padding:
                                         const EdgeInsets.fromLTRB(0, 0, 0, 12),
                                     child: Text(
-                                      filteredSurahData[index]['english'],
+                                      filteredSurahData[index]['malay'],
                                       style: const TextStyle(
                                         fontSize: 15,
                                         color: Colors.black,
@@ -213,10 +230,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => SurahDetailsScreen(
-                                surah: filteredSurahData[index],
-                                verseIndex: 0,
-                                surahIndex: index + 1,
-                              ),
+                                  surah: filteredSurahData[index],
+                                  verseIndex: 0,
+                                  surahIndex: index + 1,
+                                  surahId: index + 1),
                             ),
                           );
                         },
