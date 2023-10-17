@@ -2,6 +2,8 @@ import 'dart:convert' show json;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -25,6 +27,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
     loadSurahData();
   }
 
+  String currentLanguage = "malay";
+
   Future<void> loadSurahData() async {
     final jsonString = await rootBundle.loadString('assets/json/surahs.json');
     final List<dynamic> jsonData = json.decode(jsonString);
@@ -33,13 +37,20 @@ class _SurahListScreenState extends State<SurahListScreen> {
       filteredSurahData = surahData; // Initialize filtered data
     });
   }
-  String currentTranslationLanguage = "malay"; // Default language
 
+  String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
+    final lang = AppLocalizations.of(context)!.explanationLang;
+    return Intl.message(
+      '${surahData?[lang]}',
+      args: [lang],
+      name: 'getExplanation',
+      locale: Localizations.localeOf(context).toString(),
+    );
+  }
 
   void _filterSurahs(String query) {
     setState(() {
       filteredSurahData = surahData.where((surah) {
-        
         final surahName = surah['name'].toString().toLowerCase();
         return surahName.contains(query.toLowerCase());
       }).toList();
@@ -78,7 +89,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: const Color(0XFF495057),
+        backgroundColor: primaryColor,
         appBar: AppBar(
           elevation: 0,
           automaticallyImplyLeading: false,
@@ -158,7 +169,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     padding:
                                         const EdgeInsets.fromLTRB(0, 0, 0, 12),
                                     child: Text(
-                                      filteredSurahData[index][currentTranslationLanguage],
+                                      filteredSurahData[index]['malay'],
                                       style: const TextStyle(
                                         fontSize: 15,
                                         color: Colors.black,
@@ -218,11 +229,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => SurahDetailsScreen(
-                                surah: filteredSurahData[index],
-                                verseIndex: 0,
-                                surahIndex: index + 1, 
-                                surahId: index +1,
-                              ),
+                                  surah: filteredSurahData[index],
+                                  verseIndex: 0,
+                                  surahIndex: index + 1,
+                                  surahId: index + 1),
                             ),
                           );
                         },

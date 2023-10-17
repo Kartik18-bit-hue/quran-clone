@@ -24,14 +24,15 @@ class SurahDetailsScreen extends StatefulWidget {
   final int verseIndex; // Add this field to specify the verse to scroll to
   final int surahIndex;
   final int surahId;
+  
 
-  const SurahDetailsScreen(
-      {Key? key,
-      required this.surah,
-      required this.verseIndex,
-      required this.surahIndex,
-      required this.surahId})
-      : super(key: key);
+  const SurahDetailsScreen({
+    Key? key,
+    required this.surah,
+    required this.verseIndex,
+    required this.surahIndex,
+    required this.surahId,
+  }) : super(key: key);
 
   @override
   SurahDetailsScreenState createState() => SurahDetailsScreenState();
@@ -53,7 +54,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
     return await rootBundle
-        .loadString('assets/json/quran_translations-1680683324.json');
+        .loadString('assets/json/translation.json');
   }
 
   List<QuranTranslation>? translation1;
@@ -93,9 +94,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   updateTranslation();
-    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      updateTranslation();
+    });
     verses = List.from(widget.surah['verses']);
     bookmarkStatus =
         List.generate(verses.length, (index) => isVerseBookmarked(index));
@@ -199,6 +200,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadLin(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isHarakat2DetectedInVerse &&
+          isMadAsli2(currentIndex, verse)) {
+        return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadAsli3(currentIndex, verse)) {
         return Colors.orange;
       }
@@ -207,9 +211,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
-        return Colors.green;
       } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
@@ -226,15 +230,17 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadBadal(verse, currentIndex)) {
         return Colors.orange;
-      }
+      } 
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
       if (isHarakat2DetectedInVerse && isMadLin2(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse &&
-          isMadAsliCharacter(verse, currentIndex)) {
+          isMadAsli(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
       }
     }
     return Colors.black;
@@ -257,29 +263,30 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     fontWeight: FontWeight.bold, // Set the font weight to bold
                   ),
                 ),
-                const Spacer(),
-                // GestureDetector(
-                //   onTap: () {
-                //     setState(() {
-                //       // Toggle between Malay and English translations
-                //       currentTranslationLanguage =
-                //           currentTranslationLanguage == 'Malay'
-                //               ? 'English'
-                //               : 'Malay';
-                //
-                //       // Toggle between Malaysian and US flags
-                //       currentFlagAsset =
-                //           currentFlagAsset == 'assets/images/malaysia.png'
-                //               ? 'assets/images/british.png'
-                //               : 'assets/images/malaysia.png';
-                //     });
-                //   },
-                //   child: Image.asset(
-                //     currentFlagAsset,
-                //     width: 25, // Adjust the width as needed
-                //     height: 25, // Adjust the height as needed
-                //   ),
-                // ),
+                Spacer(),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      // Toggle between Malay and English translations
+
+                      currentTranslationLanguage =
+                          currentTranslationLanguage == 'Malay'
+                              ? 'English'
+                              : 'Malay';
+
+                      // Toggle between Malaysian and US flags
+                      currentFlagAsset =
+                          currentFlagAsset == 'assets/images/malaysia.png'
+                              ? 'assets/images/british.png'
+                              : 'assets/images/malaysia.png';
+                    });
+                  },
+                  child: Image.asset(
+                    currentFlagAsset,
+                    width: 25, // Adjust the width as needed
+                    height: 25, // Adjust the height as needed
+                  ),
+                ),
               ],
             ),
           ),
@@ -295,7 +302,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: const BoxDecoration(color: primaryColor),
+              decoration: BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.tajweed_title,
@@ -466,17 +473,29 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       toggleBookmark(index, widget.surah['name'], bookmark);
                     },
                   ),
+
                   IconButton(
                     icon: const Icon(
                       Icons.share,
                       color: Colors.black,
                     ),
-                    onPressed: () {
-                      final shareText =
-                          '${widget.surah['name']} Ayat ${verse['verse']}:\n${verse['text']}';
+                      onPressed: () {
+                      // Determine which translation to include based on the selected language
+                      String translationText =
+                          currentTranslationLanguage == 'Malay'
+                              ? translation1![index].text // Use translation1
+                              : translation2![index].text; // Use translation2
+
+                      // Customize the shared text here by formatting it as you desire
+                      final shareText = 
+                        'Surah: ${widget.surah['name']}'
+                        ', Ayat: ${verse['verse']}'
+                        '\n${verse['text']}'
+                        '\n$translationText';
+
                       Share.share(shareText);
                     },
-                  ),
+                  )
                 ],
               ),
             ],
@@ -584,19 +603,19 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       ),
     );
   }
-//
-//   Future<void> updateTranslation() async {
-//     List<QuranTranslation> newData = await translationData();
-//     List<QuranTranslation> newData1 = await translationData1();
-//     setState(() {
-//       translation1 = newData
-//           .where((element) => element.sura_id == widget.surahId.toString())
-//           .toList();
-//     });
-//     setState(() {
-//       translation2 = newData1
-//           .where((element) => element.sura_id == widget.surahId.toString())
-//           .toList();
-//     });
-//   }
+
+  Future<void> updateTranslation() async {
+    List<QuranTranslation> newData = await translationData();
+    List<QuranTranslation> newData1 = await translationData1();
+    setState(() {
+      translation1 = newData
+          .where((element) => element.sura_id == widget.surahId.toString())
+          .toList();
+    });
+    setState(() {
+      translation2 = newData1
+          .where((element) => element.sura_id == widget.surahId.toString())
+          .toList();
+    });
+  }
 }

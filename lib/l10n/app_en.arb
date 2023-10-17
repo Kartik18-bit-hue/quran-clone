@@ -7,17 +7,20 @@
 "tajweed_list":"Tajweed List",
 
 "first_message":"Learn Tajweed to launch the recitation of the Quran",
-"significance_message":"Avoid mistakes in reciting verses of the Quran",
+"significance_message":"Avoid mistakes in reciting verses of the Quran and fix our tajweed",
 "benefit":"Benefit",
 "benefit_message":"Achieve confidence in the correct recitation of the Quran",
 "significance":"Significance",
 "get_started":"Get Started",
 
 "tajwid_list_title":"TAJWEED LIST",
-"explaination":"Explaination",
+"explaination":"Explanation",
 "close":"Close",
 
 "tajweed_title":"TAJWEED",
 "surah_list_hb":"SURAH LIST",
-"bookmark_page_hb":"BOOKMARK PAGE"
+"bookmark_page_hb":"BOOKMARK PAGE",
+"verse":"Verse",
+
+"explanationLang": "english"
 }

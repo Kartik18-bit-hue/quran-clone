@@ -26,7 +26,12 @@ Future<void> main() async {
 
 Locale? _locale;
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -46,6 +51,7 @@ class MyApp extends StatelessWidget {
         locale: _locale,
         supportedLocales: const [
           Locale('ms', 'MY'),
+          Locale('en', 'US'),
         ],
         title: 'QURAN TAJWEED',
         theme: ThemeData(
