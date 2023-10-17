@@ -88,6 +88,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ),
         body: Column(
           children: [
+            Text("ﲐ",style:TextStyle(fontFamily:"MeQuran2")),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
