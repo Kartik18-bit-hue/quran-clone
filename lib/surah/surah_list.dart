@@ -237,7 +237,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                   surah: filteredSurahData[index],
                                   verseIndex: 0,
                                   surahIndex: index + 1,
-                                  surahId: index + 1),
+                                  surahId: filteredSurahData[index]['id']),
                             ),
                           );
                           if (newLocale == null) {
