@@ -31,28 +31,25 @@ class _TajwidListState extends State<TajwidList> {
     loadSurahData();
   }
 
-   
-
   Future<void> loadSurahData() async {
-  final jsonString = await rootBundle.loadString('assets/json/tajwid_list2.json');
-  final List<dynamic> jsonData = json.decode(jsonString);
-  setState(() {
-    surahData = jsonData.cast<Map<String, dynamic>>();
-  });
-}
+    final jsonString =
+        await rootBundle.loadString('assets/json/tajwid_list2.json');
+    final List<dynamic> jsonData = json.decode(jsonString);
+    setState(() {
+      surahData = jsonData.cast<Map<String, dynamic>>();
+    });
+  }
 
   String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
-  final lang = AppLocalizations.of(context)!.explanationLang;
-  return Intl.message(
-    ':\n\n${surahData?[lang]}',
-    args: [ lang],
-    name: 'getExplanation',
-    desc: 'Get explanation text based on the selected language.',
-    locale: Localizations.localeOf(context).toString(),
-  );
-}
-
-
+    final lang = AppLocalizations.of(context)!.explanationLang;
+    return Intl.message(
+      ':\n\n${surahData?[lang]}',
+      args: [lang],
+      name: 'getExplanation',
+      desc: 'Get explanation text based on the selected language.',
+      locale: Localizations.localeOf(context).toString(),
+    );
+  }
 
   void showOverlay(Map<String, dynamic> data) {
     setState(() {
@@ -142,10 +139,10 @@ class _TajwidListState extends State<TajwidList> {
                             TextSpan(
                                 text:
                                     AppLocalizations.of(context)!.explaination,
-                                style: TextStyle(fontWeight: FontWeight.bold)),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold)),
                             TextSpan(
-                              text:
-                                  getExplanation(context, selectedSurahData),
+                              text: getExplanation(context, selectedSurahData),
                             )
                           ],
                           style: textStyle,
@@ -175,5 +172,3 @@ class _TajwidListState extends State<TajwidList> {
     );
   }
 }
-
-

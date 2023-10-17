@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
+import '../main.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
@@ -87,6 +88,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var locale = MyApp.of(context)!.getLocale().languageCode;
     return SafeArea(
       child: Scaffold(
         backgroundColor: primaryColor,
@@ -105,6 +107,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ),
         body: Column(
           children: [
+            const Text("ﲐ", style: TextStyle(fontFamily: "MeQuran2")),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
@@ -166,16 +169,18 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     ),
                                   ),
                                   Padding(
-                                    padding:
-                                        const EdgeInsets.fromLTRB(0, 0, 0, 12),
-                                    child: Text(
-                                      filteredSurahData[index]['malay'],
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                  ),
+                                      padding: const EdgeInsets.fromLTRB(
+                                          0, 0, 0, 12),
+                                      child: Text(
+                                        (locale == 'ms_MY')
+                                            ? filteredSurahData[index]['malay']
+                                            : filteredSurahData[index]
+                                                ['english'],
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.black,
+                                        ),
+                                      )),
                                 ],
                               ),
                             ),
@@ -224,17 +229,20 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             ),
                           ],
                         ),
-                        onTap: () {
-                          Navigator.push(
+                        onTap: () async {
+                          var newLocale = await Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => SurahDetailsScreen(
                                   surah: filteredSurahData[index],
                                   verseIndex: 0,
                                   surahIndex: index + 1,
-                                  surahId: index + 1),
+                                  surahId: filteredSurahData[index]['id']),
                             ),
                           );
+                          if (newLocale == null) {
+                            setState(() {});
+                          }
                         },
                       ),
                     ),

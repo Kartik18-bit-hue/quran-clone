@@ -24,14 +24,29 @@ Future<void> main() async {
   runApp(MyApp());
 }
 
-Locale? _locale;
-
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
   State<MyApp> createState() => _MyAppState();
+
+  static _MyAppState? of(BuildContext context) =>
+      context.findAncestorStateOfType<_MyAppState>();
 }
 
 class _MyAppState extends State<MyApp> {
+  Locale _locale = const Locale("ms_MY");
+  //func to change language
+  void setLocaleV1(Locale value) {
+    setState(() {
+      _locale = value;
+    });
+  }
+
+  Locale getLocale() {
+    return _locale;
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
