@@ -89,7 +89,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: const Color(0XFF495057),
+        backgroundColor: primaryColor,
         appBar: AppBar(
           elevation: 0,
           automaticallyImplyLeading: false,
