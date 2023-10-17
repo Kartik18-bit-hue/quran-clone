@@ -9,6 +9,7 @@ import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/navigation_screen.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/idgham_bilaghunnah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -45,6 +46,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
   bool isHarakat2DetectedInVerse = false;
+  bool isIdghamDetectedInVerse = false;
+  bool isIkhfaDetectedInVerse = false;
+
 
   // Add a variable to track the current translation language
   String currentTranslationLanguage = 'English';
@@ -181,6 +185,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
         return Colors.orange;
       }
+    } else if (isIdghamDetectedInVerse && idghamBilaghunnah(verse, currentIndex)){
+      return Colors.green;
     }
 
     if ((currentIndex == verse.length - 1) ||
@@ -235,6 +241,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isHarakat2DetectedInVerse &&
           isMadAsliCharacter(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isIdghamDetectedInVerse && idghamBilaghunnah(verse, currentIndex)){
+        return Colors.green;
       }
     }
     return Colors.black;
@@ -257,7 +265,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     fontWeight: FontWeight.bold, // Set the font weight to bold
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 // GestureDetector(
                 //   onTap: () {
                 //     setState(() {
@@ -295,7 +303,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: primaryColor),
+              decoration: const BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.tajweed_title,
@@ -353,6 +361,28 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   style: TextStyle(
                     color: isThickRaDetectedInVerse ? Colors.green : Colors.red,
                     decoration: isThickRaDetectedInVerse
+                        ? TextDecoration.underline
+                        : TextDecoration.none,
+                  ),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.bookmarks,
+                color: Colors.green,
+              ),
+              title: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isIdghamDetectedInVerse = !isIdghamDetectedInVerse;
+                  });
+                },
+                child: Text(
+                  isIdghamDetectedInVerse ? 'IdghamBilaghunnah ON' : 'IdghamBilaghunnah OFF',
+                  style: TextStyle(
+                    color: isIdghamDetectedInVerse ? Colors.green : Colors.red,
+                    decoration: isIdghamDetectedInVerse
                         ? TextDecoration.underline
                         : TextDecoration.none,
                   ),
