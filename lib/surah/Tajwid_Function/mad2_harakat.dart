@@ -19,10 +19,10 @@ const String tanwinDepan = "\u064C"; //baris depan (tanwin)
 const String tanwinAtas = "\u064B"; //baris atas (tanwin)
 
 ////////////////
-/// MAD 2 HARAKAT ///
+/// MAD ASLI ///
 ////////////////
 
-bool isMadAsli(String verse, int currentIndex) {
+bool madAsli(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -34,7 +34,6 @@ bool isMadAsli(String verse, int currentIndex) {
     String nextCharacter2 = verse[currentIndex + 2];
     String nextCharacter3 = verse[currentIndex + 3];
     String nextCharacter4 = verse[currentIndex + 4];
-
 
 //small alif
     if ((currentCharacter == "ا") &&
@@ -63,8 +62,7 @@ bool isMadAsli(String verse, int currentIndex) {
         (nextCharacter == syaddah) &&
         (nextCharacter2 == fathah) &&
         (nextCharacter3 == "ا") &&
-        (nextCharacter4 != harakat) 
-        ) {
+        (nextCharacter4 != harakat)) {
       return true;
     }
 
@@ -80,8 +78,7 @@ bool isMadAsli(String verse, int currentIndex) {
         (beforeChar == "ل") &&
         (nextCharacter == fathah) &&
         (nextCharacter2 == "ا") &&
-        (nextCharacter3 != harakat)
-        ) {
+        (nextCharacter3 != harakat)) {
       return true;
     }
 
@@ -89,17 +86,15 @@ bool isMadAsli(String verse, int currentIndex) {
         (nextCharacter != harakat) &&
         (beforeChar == "ل") &&
         (beforeChar2 == syaddah) &&
-        (beforeChar3 == fathah) 
-        ) {
+        (beforeChar3 == fathah)) {
       return true;
     }
 
-     if ((currentCharacter != harakat) &&
+    if ((currentCharacter != harakat) &&
         (beforeChar == "ا") &&
         (beforeChar2 == "ل") &&
         (beforeChar3 == syaddah) &&
-        (beforeChar4 == fathah) 
-        ) {
+        (beforeChar4 == fathah)) {
       return true;
     }
 
@@ -107,54 +102,72 @@ bool isMadAsli(String verse, int currentIndex) {
 
     if ((currentCharacter == "ا") &&
         (beforeChar == fathah) &&
-        (nextCharacter != harakat && nextCharacter != sukun && nextCharacter != syaddah && nextCharacter != fathah && nextCharacter != kasrah && nextCharacter != dhammah)) {
+        (nextCharacter != harakat &&
+            nextCharacter != sukun &&
+            nextCharacter != syaddah &&
+            nextCharacter != fathah &&
+            nextCharacter != kasrah &&
+            nextCharacter != dhammah)) {
       return true;
     }
 
-     if ((currentCharacter == "ي") &&
+    if ((currentCharacter == "ي") &&
         (beforeChar == kasrah) &&
-        (nextCharacter != harakat && nextCharacter != sukun && nextCharacter != syaddah && nextCharacter != fathah && nextCharacter != kasrah && nextCharacter != dhammah )) {
+        (nextCharacter != harakat &&
+            nextCharacter != sukun &&
+            nextCharacter != syaddah &&
+            nextCharacter != fathah &&
+            nextCharacter != kasrah &&
+            nextCharacter != dhammah)) {
       return true;
     }
 
     if ((currentCharacter == "و") &&
-      (beforeChar == dhammah) &&
-      (beforeChar2 != "أ") &&
-      (nextCharacter != harakat) && (nextCharacter != syaddah) && (nextCharacter != fathah) && (nextCharacter != kasrah) && (nextCharacter != dhammah)) {
-    return true;
-    }
-
-    if ((currentCharacter == "ٰ" || currentCharacter == "ٖ" ) //smal alif 
-            &&
-            (nextCharacter != harakat) 
-
-        ) {
+        (beforeChar == dhammah) &&
+        (beforeChar2 != "أ") &&
+        (nextCharacter != harakat) &&
+        (nextCharacter != syaddah) &&
+        (nextCharacter != fathah) &&
+        (nextCharacter != kasrah) &&
+        (nextCharacter != dhammah)) {
       return true;
     }
 
-     if (currentCharacter == "ٰ") {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-bool isMadAsli2(int currentIndex, String verse) {
-    if (currentIndex < verse.length && currentIndex == 2) {
-    String thirdFirstChar = verse[currentIndex];
-    String nextCharacter = verse[currentIndex + 1];
-    String beforeChar = verse[currentIndex - 1];
-    String beforeChar2 = verse[currentIndex - 2];
-  
-  //small alif at the first verse
-    if (thirdFirstChar == "ٰ") {
+    if ((currentCharacter == "ٰ" || currentCharacter == "ٖ") //smal alif
+        &&
+        (nextCharacter != harakat)) {
       return true;
     }
 
-    // if ((thirdFirstChar == "و") &&
-    //     (beforeChar == dhammah) &&
-    //   (nextCharacter != harakat) && (nextCharacter != sukun) && (nextCharacter != syaddah) && (nextCharacter != fathah) && (nextCharacter != kasrah) && (nextCharacter != dhammah)
+    if (currentCharacter == "ٰ") {
+      return true;
+    }
+
+    if ((currentCharacter == "ى") &&
+        (beforeChar != tanwinAtas &&
+            beforeChar != tanwinBawah &&
+            beforeChar != tanwinDepan) &&
+        (nextCharacter != "ٰ" || nextCharacter != "ٖ") //smal alif
+        &&
+        (nextCharacter2 != harakat)) {
+      return true;
+    }
+
+    // if ((currentCharacter == "ئ") &&
+    //     (nextCharacter == kasrah ||
+    //         nextCharacter == fathah ||
+    //         nextCharacter == dhammah) &&
+    //         (beforeChar != harakat)
+    //         ) {
+    //   return true;
+    // }
+
+    // if ((currentCharacter == kasrah ||
+    //      currentCharacter == fathah ||
+    //     currentCharacter == dhammah) &&
+    //     (beforeChar == "ئ") &&
+    //     (beforeChar2 != harakat)
+        
     //     ) {
     //   return true;
     // }
@@ -164,20 +177,125 @@ bool isMadAsli2(int currentIndex, String verse) {
   return false;
 }
 
-bool isMadAsli3(int currentIndex, String verse) {
+bool madAsli2(int currentIndex, String verse) {
+  if (currentIndex < verse.length && currentIndex == 2) {
+    String thirdFirstChar = verse[currentIndex];
 
-    if (currentIndex == verse.length - 3) {
-    String thirdLastChar = verse[currentIndex];
+    if (currentIndex + 4 < verse.length) {
+      String nextCharacter = verse[currentIndex + 1];
+      String nextCharacter2 = verse[currentIndex + 2];
+      String nextCharacter3 = verse[currentIndex + 3];
+      String nextCharacter4 = verse[currentIndex + 4];
 
-    if (thirdLastChar ==  "ٰ") //small alif
-    {
+      String beforeChar = verse[currentIndex - 1];
+
+      // Check for the small alif at the first verse
+      if (thirdFirstChar == "ٰ") {
+        return true;
+      }
+
+      if (thirdFirstChar == "ل" &&
+          nextCharacter == syaddah &&
+          nextCharacter2 == fathah &&
+          nextCharacter3 == "ا" &&
+          nextCharacter4 != harakat) {
+        return true;
+      }
+
+      if ((thirdFirstChar == "ي") &&
+          (beforeChar == kasrah) &&
+          (nextCharacter != harakat &&
+              nextCharacter != sukun &&
+              nextCharacter != syaddah &&
+              nextCharacter != fathah &&
+              nextCharacter != kasrah &&
+              nextCharacter != dhammah)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+bool madAsli3(int currentIndex, String verse) {
+  if (currentIndex < verse.length && currentIndex == 3) {
+    String forthFirstChar = verse[currentIndex];
+
+    if (currentIndex + 3 < verse.length) {
+      String beforeChar = verse[currentIndex - 1];
+      String nextCharacter = verse[currentIndex + 1];
+      String nextCharacter2 = verse[currentIndex + 2];
+      String nextCharacter3 = verse[currentIndex + 3];
+
+      if ((forthFirstChar == syaddah) &&
+          (beforeChar == "ل") &&
+          (nextCharacter == fathah) &&
+          (nextCharacter2 == "ا") &&
+          (nextCharacter3 != harakat)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+bool madAsli4(int currentIndex, String verse) {
+  if (currentIndex == verse.length - 1) {
+    String lastChar = verse[currentIndex];
+    String beforeChar = verse[currentIndex - 1];
+
+    if ((lastChar == "ٰ" || lastChar == "ٖ") //smal alif
+        &&
+        (beforeChar == "ى")) {
+      return true;
+    }
+
+    if ((lastChar == "ى")) {
       return true;
     }
   }
   return false;
 }
 
-bool isMadAridhLissukun(int currentIndex, String verse) {
+bool madAsli5(int currentIndex, String verse) {
+  if (currentIndex == verse.length - 2) {
+    String secondLastChar = verse[currentIndex];
+
+    if (secondLastChar == "ى") {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool madAsli6(int currentIndex, String verse) {
+  if (currentIndex == verse.length - 3) {
+    String thirdLastChar = verse[currentIndex];
+    String beforeChar = verse[currentIndex - 1];
+    String beforeChar2 = verse[currentIndex - 2];
+
+    if (thirdLastChar == "ٰ") //small alif
+    {
+      return true;
+    }
+
+    if ((thirdLastChar == "ى") &&
+        (beforeChar == harakat) //smal alif
+        &&
+        (beforeChar2 == "ٰ" || beforeChar2 == "ٖ")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+////////////////
+/// MAD ARIDH LISSUKUN
+////////////////
+
+bool madAridhLissukun(int currentIndex, String verse) {
   if (currentIndex == verse.length - 3) {
     String thirdLastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -193,7 +311,11 @@ bool isMadAridhLissukun(int currentIndex, String verse) {
   return false;
 }
 
-bool isMadBadal(String verse, int currentIndex) {
+////////////////
+/// MAD BADAL///
+////////////////
+
+bool madBadal(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -224,24 +346,20 @@ bool isMadBadal(String verse, int currentIndex) {
       return true;
     }
 
-    // if ((currentCharacter == "أ" || currentCharacter == "إ") &&
-    //     (nextCharacter == fathah ||
-    //         nextCharacter == kasrah ||
-    //         nextCharacter == dhammah)) {
-    //   return true;
-    // }
-
-    // if ((currentCharacter == fathah ||
-    //         currentCharacter == kasrah ||
-    //         currentCharacter == dhammah) &&
-    //     (beforeChar == "أ" || beforeChar == "إ")) {
-    //   return true;
-    // }
+    if ((currentCharacter == fathah ||
+            currentCharacter == kasrah ||
+            currentCharacter == dhammah) &&
+        (beforeChar == "ء") &&
+        (nextCharacter == "ا" ||
+            nextCharacter == "و" ||
+            nextCharacter == "ي") &&
+        (nextCharacter2 != sukun)) {
+      return true;
+    }
   }
 
   return false;
 }
-
 
 // bool isMadBadal2(int currentIndex, String verse) {
 
@@ -268,7 +386,7 @@ bool isMadBadal(String verse, int currentIndex) {
 //     if ((secondFirstChar == fathah ||
 //             secondFirstChar == kasrah ||
 //             secondFirstChar == dhammah) &&
-//         (beforeChar == "أ" || beforeChar == "إ") && 
+//         (beforeChar == "أ" || beforeChar == "إ") &&
 //         (nextCharacter == "و")) {
 //       return true;
 //     }
@@ -277,9 +395,11 @@ bool isMadBadal(String verse, int currentIndex) {
 //   return false;
 // }
 
+////////////////
+/// MAD IWAD ///
+////////////////
 
-
-bool isMadIwad(int currentIndex, String verse) {
+bool madIwad(int currentIndex, String verse) {
   if (currentIndex == verse.length - 1) {
     String lastChar = verse[currentIndex];
     String secondLastChar = verse[currentIndex - 1];
@@ -295,7 +415,11 @@ bool isMadIwad(int currentIndex, String verse) {
   return false;
 }
 
-bool isMadLin(int currentIndex, String verse) {
+////////////////
+/// MAD LIN ///
+////////////////
+
+bool madLin(int currentIndex, String verse) {
   if (currentIndex == verse.length - 3) {
     String thirdLastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -337,7 +461,7 @@ bool isMadLin(int currentIndex, String verse) {
   return false;
 }
 
-bool isMadLin2(String verse, int currentIndex) {
+bool madLin2(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -368,7 +492,11 @@ bool isMadLin2(String verse, int currentIndex) {
   return false;
 }
 
-bool isMadSilahQasirah(String verse, int currentIndex) {
+////////////////
+/// MAD SILAH QASIRAH
+////////////////
+
+bool madSilahQasirah(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -378,14 +506,11 @@ bool isMadSilahQasirah(String verse, int currentIndex) {
     String nextCharacter2 = verse[currentIndex + 2];
     String nextCharacter3 = verse[currentIndex + 3];
 
-
     if ((currentCharacter == "ه") //Ha Dhamir
-            &&
-            (nextCharacter == kasrah || nextCharacter == dhammah) &&
-            (nextCharacter2 == "ۦ" || 
-            nextCharacter2 == "ۥ") && // Madd (small wau)
-            (nextCharacter3 != harakat)
-        ) {
+        &&
+        (nextCharacter == kasrah || nextCharacter == dhammah) &&
+        (nextCharacter2 == "ۦ" || nextCharacter2 == "ۥ") && // Madd (small wau)
+        (nextCharacter3 != harakat)) {
       return true;
     }
 
@@ -399,9 +524,30 @@ bool isMadSilahQasirah(String verse, int currentIndex) {
     if ((currentCharacter == kasrah || currentCharacter == dhammah) &&
         (beforeChar == "ه") &&
         (nextCharacter == "ۦ" || nextCharacter == "ۥ") &&
-        (nextCharacter2 != harakat)
-        ) {
+        (nextCharacter2 != harakat)) {
       return true;
+    }
+  }
+  return false;
+}
+
+bool madSilahQasirah2(int currentIndex, String verse) {
+  if (currentIndex < verse.length && currentIndex == 2) {
+    String thirdFirstChar = verse[currentIndex];
+
+    if (currentIndex + 3 < verse.length) {
+      String nextCharacter = verse[currentIndex + 1];
+      String nextCharacter2 = verse[currentIndex + 2];
+      String nextCharacter3 = verse[currentIndex + 3];
+
+      if ((thirdFirstChar == "ه") //Ha Dhamir
+          &&
+          (nextCharacter == kasrah || nextCharacter == dhammah) &&
+          (nextCharacter2 == "ۦ" ||
+              nextCharacter2 == "ۥ") && // Madd (small wau)
+          (nextCharacter3 != harakat)) {
+        return true;
+      }
     }
   }
   return false;

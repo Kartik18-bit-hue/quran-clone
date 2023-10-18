@@ -181,15 +181,23 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           isThickRaCharacter(currentChar, nextChar, beforeChar)) {
         return Colors.blue;
       } else if (isQalqalahInVerse &&
-          isQalqalahSughra(
+          qalqalahSughra(
               currentChar, beforeChar, nextChar, currentIndex, verse)) {
         return Colors.pink;
       }
     }
 
-    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2)) {
-      if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
+    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2 || currentIndex == 3)) {
+      if (isHarakat2DetectedInVerse && madAsli2(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && madAsli3(currentIndex, verse)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && madSilahQasirah2(currentIndex, verse)) {
+        return Colors.orange;
+      } else if (isMadInVerse && madWajibMuttasil4(currentIndex, verse)) {
+        return Colors.green;
+      } else if (isMadInVerse && madWajibMuttasil5(currentIndex, verse)) {
+        return Colors.green;
       }
     }
 
@@ -198,55 +206,55 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         (currentIndex == verse.length - 3) ||
         (currentIndex == verse.length - 4) ||
         (currentIndex == verse.length - 5)) {
-      if (isQalqalahInVerse && isQalqalahKubra(currentIndex, verse)) {
+      if (isQalqalahInVerse && qalqalahKubra(currentIndex, verse)) {
         return Colors.pink;
-      } else if (isQalqalahInVerse && isQalqalahAkbar(currentIndex, verse)) {
+      } else if (isQalqalahInVerse && qalqalahAkbar(currentIndex, verse)) {
         return Colors.pink;
-      } else if (isHarakat2DetectedInVerse &&
-          isMadAridhLissukun(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAridhLissukun(currentIndex, verse)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadIwad(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madIwad(currentIndex, verse)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadLin(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madLin(currentIndex, verse)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli4(currentIndex, verse)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadAsli3(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli5(currentIndex, verse)) {
         return Colors.orange;
-      }
+      } else if (isHarakat2DetectedInVerse && madAsli6(currentIndex, verse)) {
+        return Colors.orange;
+      } 
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
-      if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
+      if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
+      } else if (isMadInVerse && madSilahTawilah(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
+      } else if (isMadInVerse && madWajibMuttasil2(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadWajibMuttasil2(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil3(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadJaizMunfasil3(verse, currentIndex)) {
+      } else if (isMadInVerse && madWajibMuttasil3(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && MadWajibMuttasil3(verse, currentIndex)) {
-        return Colors.green;
-      } else if (isHarakat2DetectedInVerse &&
-          isMadSilahQasirah(verse, currentIndex)) {
+      } else if (isHarakat2DetectedInVerse && madSilahQasirah(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadBadal(verse, currentIndex)) {
+      } else if (isHarakat2DetectedInVerse && madBadal(verse, currentIndex)) {
         return Colors.orange;
       }
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
-      if (isHarakat2DetectedInVerse && isMadLin2(verse, currentIndex)) {
+      if (isHarakat2DetectedInVerse && madLin2(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && isMadAsli(verse, currentIndex)) {
+      } else if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+      } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
       }
     }
