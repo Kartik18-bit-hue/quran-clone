@@ -16,6 +16,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
+import '../main.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -24,7 +25,6 @@ class SurahDetailsScreen extends StatefulWidget {
   final int verseIndex; // Add this field to specify the verse to scroll to
   final int surahIndex;
   final int surahId;
-  
 
   const SurahDetailsScreen({
     Key? key,
@@ -48,13 +48,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isHarakat2DetectedInVerse = false;
 
   // Add a variable to track the current translation language
-  String currentTranslationLanguage = 'English';
-  String currentFlagAsset = 'assets/images/malaysia.png';
+  late String currentTranslationLanguage;
+  late String currentFlagAsset;
 
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
-    return await rootBundle
-        .loadString('assets/json/translation.json');
+    return await rootBundle.loadString('assets/json/translation.json');
   }
 
   List<QuranTranslation>? translation1;
@@ -94,6 +93,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    currentTranslationLanguage = MyApp.of(context)!.getLocale().languageCode;
+    print(currentTranslationLanguage);
+    if (currentTranslationLanguage == "ms_MY") {
+      setState(() {});
+      currentFlagAsset = 'assets/images/malaysia.png';
+    } else {
+      setState(() {});
+      currentFlagAsset = 'assets/images/british.png';
+    }
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       updateTranslation();
     });
@@ -200,6 +209,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadLin(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
+        return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadAsli3(currentIndex, verse)) {
         return Colors.orange;
       }
@@ -208,12 +219,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && isQalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
-        return Colors.green;}
-        else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
+      } else if (isMadInVerse && MadJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
-      }
-         else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
+      } else if (isMadInVerse && MadSilahTawilah(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && MadWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
@@ -230,15 +238,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadBadal(verse, currentIndex)) {
         return Colors.orange;
-      } 
+      }
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
       if (isHarakat2DetectedInVerse && isMadLin2(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse &&
-          isMadAsliCharacter(verse, currentIndex)) {
+      } else if (isHarakat2DetectedInVerse && isMadAsli(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isMadInVerse && MadJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
       }
     }
     return Colors.black;
@@ -261,22 +270,24 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     fontWeight: FontWeight.bold, // Set the font weight to bold
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 GestureDetector(
                   onTap: () {
                     setState(() {
                       // Toggle between Malay and English translations
-
-                      currentTranslationLanguage =
-                          currentTranslationLanguage == 'Malay'
-                              ? 'English'
-                              : 'Malay';
-
-                      // Toggle between Malaysian and US flags
-                      currentFlagAsset =
-                          currentFlagAsset == 'assets/images/malaysia.png'
-                              ? 'assets/images/british.png'
-                              : 'assets/images/malaysia.png';
+                      if (currentTranslationLanguage == "ms_MY") {
+                        currentTranslationLanguage = 'en';
+                        MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(
+                            languageCode:
+                                'en')); // Toggle between Malaysian and US flags
+                        currentFlagAsset =
+                            currentFlagAsset = 'assets/images/british.png';
+                      } else {
+                        currentTranslationLanguage = 'ms_MY';
+                        MyApp.of(context)!.setLocaleV1(
+                            const Locale.fromSubtags(languageCode: 'ms_MY'));
+                        currentFlagAsset = 'assets/images/malaysia.png';
+                      }
                     });
                   },
                   child: Image.asset(
@@ -300,7 +311,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: primaryColor),
+              decoration: const BoxDecoration(color: primaryColor),
               child: Center(
                 child: Text(
                   AppLocalizations.of(context)!.tajweed_title,
@@ -453,11 +464,21 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       color: Colors.black,
                     ),
                     onPressed: () {
-                      final shareText =
-                          '${widget.surah['name']} Ayat ${verse['verse']}:\n${verse['text']}';
+                      // Determine which translation to include based on the selected language
+                      String translationText =
+                          currentTranslationLanguage == 'ms_MY'
+                              ? translation1![index].text // Use translation1
+                              : translation2![index].text; // Use translation2
+
+                      // Customize the shared text here by formatting it as you desire
+                      final shareText = 'Surah: ${widget.surah['name']}'
+                          ', Ayat: ${verse['verse']}'
+                          '\n${verse['text']}'
+                          '\n$translationText';
+
                       Share.share(shareText);
                     },
-                  ),
+                  )
                 ],
               ),
             ],
@@ -545,7 +566,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         child: Column(
                           children: [
                             Text(
-                              currentTranslationLanguage == 'Malay'
+                              currentTranslationLanguage != 'ms_MY'
                                   ? translation1![index].text
                                   : translation2![index].text,
                               style: const TextStyle(

@@ -137,14 +137,18 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                     },
                                   ),
                                   IconButton(
-                                    icon: Icon(Icons.share),
+                                    icon: const Icon(
+                                      Icons.share,
+                                      color: Colors.black,
+                                    ),
                                     onPressed: () {
+                                      final customShareText = 'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}\n${bookmarkedVerse.text}';
                                       Share.share(
-                                        'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}',
-                                        subject: 'Surah Details',
+                                        customShareText,
+                                        subject: 'Surah Details', // Optional subject for sharing
                                       );
                                     },
-                                  ),
+                                  )
                                 ],
                               ),
                             ),

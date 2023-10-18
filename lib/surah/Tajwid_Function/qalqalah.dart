@@ -1,8 +1,10 @@
 const String sukun = "\u06E1"; //tanda mati @ sukun
 const String syaddah = "\u0651"; //syaddah @ sabdu
-const String wakfu = "\u06D7"; //small qaf lam
+const String alWakfuAula = "\u06D7"; //small qaf lam
 const String wakafJaiz = "\u06DA"; //small jim
-//small mim = "ۢ" @ "ۭ"
+const String alWashluAula = "ۖ"; //small jim
+const String wakafLazim = "ۢ"; //small jim
+const String wakafLazim2 = "ۭ"; //small jim
 
 const String fathah = "\u064E"; //baris atas
 const String kasrah = "\u0650"; //baris bawah
@@ -25,7 +27,7 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
     String beforeChar2 = verse[currentIndex - 2];
     String beforeChar3 = verse[currentIndex - 3];
 
-    //Wakfu
+    //al-Wakfu Aula
     if (((currentCharacter == "ق" ||
             currentCharacter == "ط" ||
             currentCharacter == "ب" ||
@@ -33,11 +35,11 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
             currentCharacter == "د") &&
         nextCharacter == syaddah &&
         nextCharacter2 == kasrah &&
-        (nextCharacter3 == wakfu))) {
+        (nextCharacter3 == alWakfuAula))) {
       return true;
     }
 
-    if ((currentCharacter == wakfu) &&
+    if ((currentCharacter == alWakfuAula) &&
         beforeChar == kasrah &&
         beforeChar2 == syaddah &&
         (beforeChar3 == "ق" ||
@@ -55,7 +57,7 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
             beforeChar2 == "ب" ||
             beforeChar2 == "ج" ||
             beforeChar2 == "د") &&
-        (nextCharacter == wakfu)) {
+        (nextCharacter == alWakfuAula)) {
       return true;
     }
 
@@ -66,7 +68,7 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
             beforeChar == "ج" ||
             beforeChar == "د") &&
         nextCharacter == kasrah &&
-        (nextCharacter2 == wakfu)) {
+        (nextCharacter2 == alWakfuAula)) {
       return true;
     }
 
@@ -121,13 +123,13 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
             currentCharacter == "ب" ||
             currentCharacter == "ج" ||
             currentCharacter == "د") &&
-        (nextCharacter == kasrah || nextCharacter == dhammah) &&
+        (nextCharacter == fathah || nextCharacter == kasrah || nextCharacter == dhammah) &&
         (nextCharacter2 == wakafJaiz))) {
       return true;
     }
 
     if ((currentCharacter == wakafJaiz) &&
-        (beforeChar == kasrah || beforeChar == dhammah) &&
+        (beforeChar == fathah || beforeChar == kasrah || beforeChar == dhammah) &&
         (beforeChar2 == "ق" ||
             beforeChar2 == "ط" ||
             beforeChar2 == "ب" ||
@@ -136,7 +138,7 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
       return true;
     }
 
-    if ((currentCharacter == kasrah || currentCharacter == dhammah) &&
+    if ((currentCharacter == fathah ||currentCharacter == kasrah || currentCharacter == dhammah) &&
         (beforeChar == "ق" ||
             beforeChar == "ط" ||
             beforeChar == "ب" ||
@@ -145,6 +147,38 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
         (nextCharacter == wakafJaiz)) {
       return true;
     }
+
+    //al-Washlu Aula without syaddah
+    if (((currentCharacter == "ق" ||
+            currentCharacter == "ط" ||
+            currentCharacter == "ب" ||
+            currentCharacter == "ج" ||
+            currentCharacter == "د") &&
+        (nextCharacter == fathah || nextCharacter == kasrah || nextCharacter == dhammah || nextCharacter == "ٰ" || nextCharacter == "ٖ" ) &&
+        (nextCharacter2 == alWashluAula))) {
+      return true;
+    }
+
+    if ((currentCharacter == alWashluAula) &&
+        (beforeChar == fathah || beforeChar == kasrah || beforeChar == dhammah || beforeChar == "ٰ" || beforeChar == "ٖ" ) &&
+        (beforeChar2 == "ق" ||
+            beforeChar2 == "ط" ||
+            beforeChar2 == "ب" ||
+            beforeChar2 == "ج" ||
+            beforeChar2 == "د")) {
+      return true;
+    }
+
+      if ((currentCharacter == fathah ||currentCharacter == kasrah || currentCharacter == dhammah || currentCharacter == "ٰ" || currentCharacter == "ٖ" ) &&
+        (beforeChar == "ق" ||
+            beforeChar == "ط" ||
+            beforeChar == "ب" ||
+            beforeChar == "ج" ||
+            beforeChar == "د") &&
+        (nextCharacter == alWashluAula)) {
+      return true;
+    }
+
   }
   return false;
 }
@@ -162,8 +196,8 @@ bool isQalqalahKubra(int currentIndex, String verse) {
             lastChar == tanwinBawah ||
             lastChar == tanwinDepan ||
             //small mim
-            lastChar == "ۢ" ||
-            lastChar == "ۭ") &&
+            lastChar == wakafLazim ||
+            lastChar == wakafLazim2) &&
         (secondLastChar == "ق" ||
             secondLastChar == "ط" ||
             secondLastChar == "ب" ||
@@ -197,8 +231,8 @@ bool isQalqalahKubra(int currentIndex, String verse) {
             nextchar == tanwinBawah ||
             nextchar == tanwinDepan ||
             //small mim
-            nextchar == "ۢ" ||
-            nextchar == "ۭ" ||
+            nextchar == wakafLazim ||
+            nextchar == wakafLazim2 ||
             nextchar == "۩")) {
       return true;
     }
