@@ -408,31 +408,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
               ),
             ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.orange, // Set the color to orange
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isHarakat2DetectedInVerse = !isHarakat2DetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isHarakat2DetectedInVerse
-                      ? 'Mad 2 Harakat ON'
-                      : 'Mad 2 Harakat OFF',
-                  style: TextStyle(
-                    color:
-                        isHarakat2DetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isHarakat2DetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
+            
           ],
         ),
       ),
