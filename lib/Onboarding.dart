@@ -44,12 +44,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           background: [
             Lottie.asset("assets/json/animation_guyreadquran.json",
                 width: size.width, height: size.height * 1.0),
-            Lottie.asset("assets/json/animation_wrong.json",
-                width: size.width, height: size.height * 0.6),
+            // Lottie.asset("assets/json/animation_wrong.json",
+            //     width: size.width, height: size.height * 0.6),
             Lottie.asset("assets/json/Animation-glassguyreadquran.json",
                 width: size.width, height: size.height * 0.6),
           ],
-          totalPage: 3,
+          totalPage: 2,
           speed: 1.8,
           pageBodies: [
             ///1st page
@@ -76,31 +76,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
 
             ///2nd page
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
-              child: Column(
-                children: <Widget>[
-                  const SizedBox(
-                    height: 500,
-                  ),
-                  Align(
-                    alignment: Alignment.center,
-                    child: Text(
-                      AppLocalizations.of(context)!.significance,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
-                  ),
-                  Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        AppLocalizations.of(context)!.significance_message,
-                        textAlign: TextAlign.center,
-                      )),
-                ],
-              ),
-            ),
-
-            ///3rd page
+            // Container(
+            //   padding: const EdgeInsets.symmetric(horizontal: 40),
+            //   child: Column(
+            //     children: <Widget>[
+            //       const SizedBox(
+            //         height: 500,
+            //       ),
+            //       Align(
+            //         alignment: Alignment.center,
+            //         child: Text(
+            //           AppLocalizations.of(context)!.significance,
+            //           style: Theme.of(context).textTheme.headlineLarge,
+            //         ),
+            //       ),
+            //       Align(
+            //           alignment: Alignment.center,
+            //           child: Text(
+            //             AppLocalizations.of(context)!.significance_message,
+            //             textAlign: TextAlign.center,
+            //           )),
+            //     ],
+            //   ),
+            // ),
+            //
+            // ///3rd page
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Column(

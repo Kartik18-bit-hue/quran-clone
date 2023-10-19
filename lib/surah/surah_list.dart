@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -106,6 +107,14 @@ class _SurahListScreenState extends State<SurahListScreen> {
               fontSize: 30,
             ),
           ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => GroupBookmark()),
+            );
+          },
         ),
         body: Column(
           children: [

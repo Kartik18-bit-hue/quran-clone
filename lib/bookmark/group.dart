@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:share/share.dart';
@@ -51,10 +52,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
         MaterialPageRoute(
           builder: (context) => SurahDetailsScreen(
             surah: matchingSurah, // Pass the entire Surah data
-            verseIndex: bookmarkedVerse.verse, 
+            verseIndex: bookmarkedVerse.verse,
             surahIndex: bookmarkedVerse.suraId,
-            surahId: 1,  // Corrected
-            
+            surahId: 1, // Corrected
           ),
         ),
       );
@@ -62,9 +62,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
       // Handle if the surah data was not found
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.surah_data_not_found
-    .replaceFirst('\$surahName', surahName)),
-
+          content: Text(AppLocalizations.of(context)!
+              .surah_data_not_found
+              .replaceFirst('\$surahName', surahName)),
         ),
       );
     }
@@ -73,6 +73,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: AppBar(),
         backgroundColor: primaryColor,
         body: Column(
           children: [
@@ -91,7 +92,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
               child:
                   Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
                 return snapshot.allBookmarkedVerses.isEmpty
-                    ?  Center(
+                    ? Center(
                         child: Text(
                           AppLocalizations.of(context)!.no_bookmarked_verse,
                           style: TextStyle(color: Colors.white, fontSize: 18),
@@ -142,10 +143,12 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                       color: Colors.black,
                                     ),
                                     onPressed: () {
-                                      final customShareText = 'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}\n${bookmarkedVerse.text}';
+                                      final customShareText =
+                                          'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}\n${bookmarkedVerse.text}';
                                       Share.share(
                                         customShareText,
-                                        subject: 'Surah Details', // Optional subject for sharing
+                                        subject:
+                                            'Surah Details', // Optional subject for sharing
                                       );
                                     },
                                   )
