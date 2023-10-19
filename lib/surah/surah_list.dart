@@ -86,6 +86,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
     return suggestions;
   }
 
+  TextEditingController _textEditingController =
+      TextEditingController(); //function
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
@@ -107,19 +109,18 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ),
         body: Column(
           children: [
-            const Text("ﲐ", style: TextStyle(fontFamily: "MeQuran2")),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
+                controller: _textEditingController,
                 onChanged: _filterSurahs,
-                style: const TextStyle(color: Colors.black), // Text when search
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: septenaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        color: Colors.black), // Set the border color to black
+                    borderSide: const BorderSide(color: Colors.black),
                     borderRadius: BorderRadius.circular(27),
                   ),
                   hintText: 'Search',
@@ -131,6 +132,19 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       color: Colors.black,
                       size: 40,
                       Icons.search,
+                    ),
+                  ),
+                  suffixIcon: GestureDetector(
+                    onTap: () {
+                      _textEditingController.clear(); //Clear text function
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(right: 20),
+                      child: const Icon(
+                        color: Colors.black,
+                        size: 40,
+                        Icons.delete,
+                      ),
                     ),
                   ),
                 ),
