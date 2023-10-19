@@ -35,10 +35,19 @@ dependencies:
   path_provider: ^2.0.5
   string_similarity:
   provider:
+  share: ^2.0.4
+  auto_size_text:
+  lottie: ^2.6.0
+  flutter_onboarding_slider: ^1.0.10
+  quran: ^1.2.2
+  shared_preferences :
+  intl: ^0.18.1
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
@@ -60,7 +69,22 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
+  
     - assets/json/surahs.json
+    - assets/json/tajwid_list.json
+    - assets/json/tajwid_list2.json
+    - assets/json/translation.json
+    - assets/json/Animation-hello.json
+    - assets/json/Animation-comedynews.json
+    - assets/json/Animation-glassguyreadquran.json
+    - assets/json/animation_guyreadquran.json
+    - assets/json/animation_exclamationmark.json
+    - assets/json/animation_wrong.json
+    - assets/images/star_symbol.png
+    - assets/images/us.png
+    - assets/images/malaysia.png
+    - assets/images/british.png
+    - assets/json/quran_translations-1680683324.json
   fonts:
     - family: Amiri
       fonts:
@@ -71,10 +95,12 @@ flutter:
         - asset: assets/fonts/me_quran2.ttf
 
 
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   # assets:

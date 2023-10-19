@@ -1,0 +1,167 @@
+[
+    {
+      "id": 1,
+      "name": "Wajibul Ghunnah",
+      "english": "Mim and Nun mushaddadah (نّ م) must be recited with ghunnah.",
+      "malay": "Mim dan Nun mushaddadah (نّ م) mesti dibaca dengan ghunnah.",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 2,
+      "name": "Mad Asli",
+      "english": "Technically, it means the lengthening of sound in the letters of madd . The letters of mad are alif, waw and ya (ا ، و ،ي) Mad Asli occurs when:\na.  ا is sakin, preceeded by a fathah.\nb.   و is sakin, preceeded by a dhommah\nc.   ي is sakin, preceeded by a kasrah",
+     "malay":"Ianya terjadi apabila 3 huruf mad ini tidak didahului oleh hamzah atau sukun.Boleh dikenalpasti apabila huruf alif dan sebelumnya terdapat huruf yang berbaris fathah,huruf wau dan sebelumya terdapat huruf yang berbaris depan,huruf ya dan sebelumnya terdapat huruf berbaris kasrah",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 3,
+      "name": "Izhar Halqi",
+      "english": "Izhar means to make clear or apparent. If a nun sakin or tanwin is followed by any of the letters of the throat ( ء، ه، ع،غ، ح، خ ) Izhar will take place i.e. it will be pronounced clearly without any extra ghunnah",
+      "malay":"Izhar bermaksud membuat jelas atau nyata. Jika nun sakin atau tanwin diikuti oleh mana-mana huruf tenggorokan ( ء، ه، ع،غ، ح، خ ) Izhar akan berlaku iaitu akan sebut dengan jelas tanpa ghunnah tambahan.",
+      "harakat": "-"
+    },
+    {
+      "id": 4,
+      "name": "Idgham bi Ghunnah",
+      "english": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ي و م ن) then Idhgam bi Ghunnah will take place. Idgham bi Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter with a 2 harakat ghunnah\n\nNote: If a ya or waw appears after a nun sakin in the same word, then idgham will not take place. It will become Izhar Mutlaq and be read clearly without any merging or ghunnah",
+      "malay":"Idgham bermaksud untuk menggabungkan. Jika nun sakin atau tanwin diikuti oleh mana-mana huruf (ي و م ن), maka Idhgam bi Ghunnah akan berlaku. Idgham bi Ghunnah dibaca dengan menggabungkan bunyi nun sakin atau tanwin dengan huruf seterusnya dengan 2 harakat ghunnah.",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 5,
+      "name": "Idgham bila Ghunnah",
+      "english": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ل ر) then Idgham bila Ghunnah will take place. Idgham bila Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter without any ghunnah",
+      "malay":"Idgham bermaksud untuk menggabungkan. Jika nun sakin atau tanwin diikuti oleh mana-mana huruf (ل ر), maka Idgham bila Ghunnah akan berlaku. Idgham bila Ghunnah dibaca dengan menggabungkan bunyi nun sakin atau tanwin dengan huruf seterusnya tanpa ghunnah.",
+      "harakat": "-"
+    },
+    {
+      "id": 6,
+      "name": "Iqlab",
+      "english": "Iqlab literally means to change. If a nun sakin or tanwin is followed by a (ب) iqlab will take place, i.e. the nun sakin or tanwin will be changed into a (م) and read with 2 harakat ghunnah.",
+      "malay":"Iqlab secara harfiah bermaksud untuk menukar. Jika nun sakin atau tanwin diikuti oleh (ب), iqlab akan berlaku, iaitu nun sakin atau tanwin akan ditukar kepada (م)",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 7,
+      "name": "Ikhfa’ Haqiqi",
+      "english": "Ikhfa’ literally means to conceal or hide. If a nun sakin or tanwin is followed by letters other than the letters of Izhar, Idgham or Iqlab, then Ikhfa’ will take place and it will be read with 2 harakat ghunnah.",
+      "malay":"Ikhfa’ secara harfiah bermaksud untuk menyembunyikan. Jika nun sakin atau tanwin diikuti oleh huruf selain huruf-huruf Izhar, Idgham, atau Iqlab, maka Ikhfa’ akan berlaku",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 8,
+      "name": "Idgham Mithlain",
+      "english": "Idgham means to assimilate or merge. If the mim sakin (مْ) is followed by another م Idgham will take place. The first mim will be assimilated into the second mim and it will be read with a 2 harakat ghunnah.",
+      "malay":" Idgham bermaksud untuk menggabungkan atau menyatukan. Jika mim sakin (مْ) diikuti oleh mim lain, maka Idgham akan berlaku. Mim pertama akan digabungkan dengan mim kedua",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 9,
+      "name": "Ikhfa’ Shafawi",
+      "english": "Ikhfa’ literally means to conceal or hide.If the mim sakin (م) is followed by a ب, Ikhfa’ will take place. The mim will be concealed and it will be read with a ghunnah.",
+      "malay":" Ikhfa’ secara harfiah bermaksud untuk menyembunyikan. Jika mim sakin (م) diikuti oleh huruf ب, maka Ikhfa’ akan berlaku. Mim akan disembunyikan dan akan dibaca dengan ghunnah.",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 10,
+      "name": "Izhar Shafawi",
+      "english": "Izhar means to make clear or apparent. If the mim sakin is followed by any letters besides (ب) and (م) then Izhar will take place. The mim will be read clearly without any extra ghunnah.",
+      "malay":"Izhar bermaksud untuk membuat jelas atau nyata. Jika mim sakin diikuti oleh huruf selain (ب) dan (م), maka Izhar akan berlaku. Mim akan dibaca dengan jelas tanpa ghunnah tambahan.",
+      "harakat": "-"
+    },
+    {
+      "id": 11,
+      "name": "Mad Wajib Muttasil",
+      "english": "When the letter madd(ﺍ,ﻭ,ﻯ) meets a hamzah (ء) in the same word , it becomes Mad Wajib Muttasil.",
+      "malay":"Apabila huruf madd (ﺍ,ﻭ,ﻯ) bertemu dengan hamzah (ء) dalam perkataan yang sama, ia menjadi Mad Wajib Muttasil.",
+      "harakat": "4 & 5 harakat"
+    },
+    {
+      "id": 12,
+      "name": "Mad Jaiz Munfasil",
+      "english": "When the letter madd meets a hamzah (ء) in the separate word ",
+      "malay":"Apabila hurud mad bertemu dengan hamzah dalam dua perkataan",
+      "harakat": "2,4,6 harakat"
+    },
+    {
+      "id": 13,
+      "name": "Mad Aridh lil Sukun",
+      "english": "Mad Aridh happens when a Mad Asli meets a temporary sukun due to waqf or stopping.",
+      "malay":"Mad Aridh berlaku apabila Mad Asli bertemu dengan sukun sementara disebabkan oleh waqaf atau berhenti.",
+      "harakat": "2,4,6 harakat"
+    },
+    {
+      "id": 14,
+      "name": "Mad Iwad",
+      "english": "Mad Iwad occurs only at the end of a word that has tanween fathah or fatahatan and the reader intents to make waqf.",
+      "malay":"Mad Iwad berlaku hanya di hujung perkataan yang mempunyai tanween fathah atau fatahatan dan pembaca berniat untuk membuat waqaf.",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 15,
+      "name": "Mad Lin",
+      "english": "Mad Lin happens when the letters ya (يْ) or waw (وْ) sakin preceded by a fathah and followed by a temporary sukun because of waqf.",
+      "malay":"Mad Lin berlaku apabila huruf ya (يْ) atau waw (وْ) sakin yang berbaris oleh fathah dan diikuti oleh sukun sementara disebabkan oleh waqf.",
+      "harakat": "2,4,6 harakat"
+    },
+    {
+      "id": 16,
+      "name": "Mad Lazim Kalimi Muthaqqal",
+      "english": "Mad Lazim Kalimi Muthaqqal happens when Mad Asli meets a shaddah (ّ ) in one word. It is to be recited with 6 harakat and some weight on the shaddah.",
+      "malay":" Mad Lazim Kalimi Muthaqqal berlaku apabila Mad Asli bertemu dengan shaddah (ّ ) dalam satu perkataan. Ia harus dibaca dengan 6 harakat dan memberi tumpuan pada shaddah.",
+      "harakat": "6 harakat"
+    },
+    {
+      "id": 17,
+      "name": "Mad Lazim Kalimi Mukhaffaf",
+      "english": "Mad Lazim Kalimi Mukhaffaf happens when Mad Asli meets a sukun. It is to be recited with 6 harakat.",
+      "malay":"Mad Lazim Kalimi Mukhaffaf berlaku apabila Mad Asli bertemu dengan sukun. Ia harus dibaca dengan 6 harakat.",
+      "harakat": "6 harakat"
+    },
+    {
+      "id": 18,
+      "name": "Mad Lazim Harfi Muthaqqal",
+      "english": "Mad Lazim Harfi Muthaqqal are only found in al-huruf al-muqattaat (the disjointed letters). When there is a shaddah in the disjointed letters it will be read with 6 harakat and ghunnah.",
+      "malay":"Mad Lazim Harfi Muthaqqal hanya terdapat dalam huruf al-muqattaat (huruf-huruf terpisah). Apabila terdapat shaddah dalam huruf-huruf terpisah, ia akan dibaca dengan 6 harakat dan ghunnah.",
+      "harakat": "6 harakat"
+    },
+    {
+      "id": 19,
+      "name": "Mad Lazim Harfi Mukhaffaf",
+      "english": "Mad Lazim Harfi Mukhaffaf are only found in al-huruf al-muqattaat (the disjointed letters). When there is no shaddah the disjointed letters it will be read with 6 harakat",
+      "malay":"Mad Lazim Harfi Mukhaffaf hanya terdapat dalam huruf al-muqattaat (huruf-huruf terpisah). Apabila tiada shaddah dalam huruf-huruf terpisah, ia akan dibaca dengan 6 harakat.",
+      "harakat": "6 harakat"
+    },
+    {
+      "id": 20,
+      "name": "Mad Silah Qasirah",
+      "english": "To be recited with 2 harakat.",
+      "malay":"Dibaca dengan 2 harakat.",
+      "harakat": "2 harakat"
+    },
+    {
+      "id": 21,
+      "name": "Mad Silah Tawilah",
+      "english": "Its occurs on the letter of Ha Dhomir(pronoun) where it is located between 2 letters where it is either fathah,kasrah or dhommah and there is a hamzah after it. It also part of madd jaiz munfasil originally because knotted ha meets hamzah in two words.",
+      "malay":"Ia berlaku pada huruf Ha Dhomir (kata ganti) di mana ia terletak di antara 2 huruf di mana ia boleh berupa fathah, kasrah, atau dhommah dan terdapat hamzah selepasnya. Ia juga sebahagian daripada madd jaiz munfasil pada asalnya kerana huruf Ha yang diikat bertemu dengan hamzah dalam dua perkataan.",
+      "harakat": "4,5 harakat"
+    },
+    {
+      "id": 22,
+      "name": "Qalqalah",
+      "english": "Qalqalah literally means shaking. The letters of qalqalah are  (ق ط ب ج د).  Whenever these letters are sakin, it will be read with a shaking or a bounce.",
+      "malay":"Qalqalah secara harfiah bermaksud gemetar. Huruf-huruf qalqalah adalah (ق ط ب ج د). Apabila huruf-huruf ini berada dalam keadaan sakin, ia akan dibaca dengan gemetar atau terkejut.",
+      "harakat": "-"
+    },
+    {
+      "id": 23,
+      "name": "Thick Ra (ر)",
+      "english": "Whenever a (ر) has a fathah it will be read thick.",
+      "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
+      "harakat": "-"
+    }
+  
+  
+  
+  ]
+  

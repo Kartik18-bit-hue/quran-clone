@@ -1,11 +1,18 @@
+import 'dart:convert' show json;
+
 import 'package:flutter/material.dart';
-import 'package:quran_tajweed3/surah/surah_data.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
+import '../main.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
+  const SurahListScreen({super.key});
+
   @override
   _SurahListScreenState createState() => _SurahListScreenState();
 }
@@ -13,20 +20,33 @@ class SurahListScreen extends StatefulWidget {
 class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
-
-  Future<void> _loadSurahData() async {
-    // final jsonString = await rootBundle.loadString('assets/json/surahs.json');
-    // final List<dynamic> jsonData = json.decode(jsonString);
-    setState(() {
-      surahData = surahLocal;
-      filteredSurahData = surahData; // Initialize filtered data
-    });
-  }
+  List<Map<String, dynamic>> surahId = [];
 
   @override
   void initState() {
     super.initState();
-    _loadSurahData();
+    loadSurahData();
+  }
+
+  String currentLanguage = "malay";
+
+  Future<void> loadSurahData() async {
+    final jsonString = await rootBundle.loadString('assets/json/surahs.json');
+    final List<dynamic> jsonData = json.decode(jsonString);
+    setState(() {
+      surahData = jsonData.cast<Map<String, dynamic>>();
+      filteredSurahData = surahData; // Initialize filtered data
+    });
+  }
+
+  String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
+    final lang = AppLocalizations.of(context)!.explanationLang;
+    return Intl.message(
+      '${surahData?[lang]}',
+      args: [lang],
+      name: 'getExplanation',
+      locale: Localizations.localeOf(context).toString(),
+    );
   }
 
   void _filterSurahs(String query) {
@@ -66,105 +86,185 @@ class _SurahListScreenState extends State<SurahListScreen> {
     return suggestions;
   }
 
+  TextEditingController _textEditingController =
+      TextEditingController(); //function
   @override
   Widget build(BuildContext context) {
+    var locale = MyApp.of(context)!.getLocale().languageCode;
     return SafeArea(
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              primaryColor,
-              secondaryColor,
-            ],
+      child: Scaffold(
+        backgroundColor: primaryColor,
+        appBar: AppBar(
+          elevation: 0,
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.transparent,
+          title: const Text(
+            "Quran",
+            textAlign: TextAlign.start,
+            style: TextStyle(
+              color: septenaryColor,
+              fontSize: 30,
+            ),
           ),
         ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            elevation: 0,
-            automaticallyImplyLeading: false,
-            backgroundColor: Colors.transparent,
-            title: Text(
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                  color: tertiaryColor,
-                  fontSize: 30,
-                ),
-                "Quran"),
-          ),
-          body: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextField(
-                  onChanged: _filterSurahs,
-                  style: TextStyle(color: quaternaryColor), // Text when search
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: quinaryColor,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.black), // Set the border color to black
-                      borderRadius: BorderRadius.circular(16),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: TextField(
+                controller: _textEditingController,
+                onChanged: _filterSurahs,
+                style: const TextStyle(color: Colors.black),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: septenaryColor,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                  border: OutlineInputBorder(
+                    borderSide: const BorderSide(color: Colors.black),
+                    borderRadius: BorderRadius.circular(27),
+                  ),
+                  hintText: 'Search',
+                  hintStyle:
+                      const TextStyle(fontSize: 20.0, color: Colors.black),
+                  prefixIcon: Container(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: const Icon(
+                      color: Colors.black,
+                      size: 40,
+                      Icons.search,
                     ),
-                    hintText: 'Search',
-                    hintStyle:
-                        const TextStyle(fontSize: 20.0, color: quaternaryColor),
-                    prefixIcon: Container(
-                      padding: const EdgeInsets.only(left: 20),
+                  ),
+                  suffixIcon: GestureDetector(
+                    onTap: () {
+                      _textEditingController.clear(); //Clear text function
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(right: 20),
                       child: const Icon(
-                        color: quaternaryColor,
+                        color: Colors.black,
                         size: 40,
-                        Icons.search,
+                        Icons.delete,
                       ),
                     ),
                   ),
                 ),
               ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: ListView.builder(
-                    itemCount: filteredSurahData.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Column(
-                        children: [
-                          ListTile(
-                            title: Text(
-                              filteredSurahData[index]['name'],
-                              style:
-                                  TextStyle(fontSize: 20, color: Colors.white),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: filteredSurahData.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 4.0, horizontal: 8),
+                    child: Card(
+                      elevation: 10,
+                      color: secondaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: ListTile(
+                        title: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 15, 0, 6),
+                                    child: Text(
+                                      filteredSurahData[index]['name'],
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                          0, 0, 0, 12),
+                                      child: Text(
+                                        (locale == 'ms_MY')
+                                            ? filteredSurahData[index]['malay']
+                                            : filteredSurahData[index]
+                                                ['english'],
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.black,
+                                        ),
+                                      )),
+                                ],
+                              ),
                             ),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => SurahDetailsScreen(
-                                    surah: filteredSurahData[index],
-                                    verseIndex: 0,
-                                    surahIndex: index + 1,
-                                    verses: [],
+                            const SizedBox(width: 10),
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Positioned(
+                                  child: Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 12, 0, 0),
+                                    child: Text(
+                                      filteredSurahData[index]['arabic'],
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 30,
+                                        color: Colors.black,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              );
-                            },
-                            trailing: Text(
-                              filteredSurahData[index]['arabic'],
-                              style: TextStyle(
-                                  fontSize: 30, color: quaternaryColor),
+                              ],
                             ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
+                            const SizedBox(
+                              width: 2,
+                            ),
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                const Image(
+                                  width: 55, // Adjust as needed.
+                                  height: 70, // Adjust as needed.
+                                  image: AssetImage(
+                                      'assets/images/star_symbol.png'), // Provide the image path.
+                                ),
+                                Text(
+                                  filteredSurahData[index]['arab no']
+                                      .toString(),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        onTap: () async {
+                          var newLocale = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SurahDetailsScreen(
+                                  surah: filteredSurahData[index],
+                                  verseIndex: 0,
+                                  surahIndex: index + 1,
+                                  surahId: filteredSurahData[index]['id']),
+                            ),
+                          );
+                          if (newLocale == null) {
+                            setState(() {});
+                          }
+                        },
+                      ),
+                    ),
+                  );
+                },
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
