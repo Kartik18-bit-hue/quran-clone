@@ -17,7 +17,7 @@ const String tanwinDepan = "\u064C"; //baris depan (tanwin)
 /// QALQALAH ///
 ////////////////
 
-bool isQalqalahAkbarTengah(String verse, int currentIndex) {
+bool qalqalahAkbarTengah(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -183,7 +183,7 @@ bool isQalqalahAkbarTengah(String verse, int currentIndex) {
   return false;
 }
 
-bool isQalqalahKubra(int currentIndex, String verse) {
+bool qalqalahKubra(int currentIndex, String verse) {
   if (currentIndex == verse.length - 1) {
     // Handle Qalqalah for the last character.
     String lastChar = verse[currentIndex];
@@ -258,7 +258,7 @@ bool isQalqalahKubra(int currentIndex, String verse) {
   return false;
 }
 
-bool isQalqalahAkbar(int currentIndex, String verse) {
+bool qalqalahAkbar(int currentIndex, String verse) {
   if (currentIndex == verse.length - 1) {
     String lastChar = verse[currentIndex];
     String secondLastChar = verse[currentIndex - 1];
@@ -296,7 +296,7 @@ bool isQalqalahAkbar(int currentIndex, String verse) {
   return false;
 }
 
-bool isQalqalahSughra(String currentCharacter, String beforeCharacter,
+bool qalqalahSughra(String currentCharacter, String beforeCharacter,
     String nextCharacter, int currentIndex, String verse) {
   if ((currentCharacter == "ق" ||
           currentCharacter == "ط" ||
