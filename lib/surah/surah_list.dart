@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
-import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -88,7 +87,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   }
 
   TextEditingController _textEditingController =
-      TextEditingController(); //function
+      TextEditingController(); //function for clear text field
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
@@ -100,21 +99,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
           title: const Text(
-            "Quran",
+            "QURAN",
             textAlign: TextAlign.start,
             style: TextStyle(
-              color: septenaryColor,
-              fontSize: 30,
-            ),
+                color: senaryColor, fontSize: 30, fontWeight: FontWeight.bold),
           ),
-        ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => GroupBookmark()),
-            );
-          },
         ),
         body: Column(
           children: [
