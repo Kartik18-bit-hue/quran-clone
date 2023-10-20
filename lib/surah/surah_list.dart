@@ -64,8 +64,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 children: <Widget>[
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: Colors.blue, // Change the button color
-                      onPrimary: Colors.white, // Change the text color
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
                     ),
                     onPressed: () {
                       // Handle Beginner level action
@@ -82,8 +82,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: Colors.blue, // Change the button color
-                      onPrimary: Colors.white, // Change the text color
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
                     ),
                     onPressed: () {
                       // Handle Intermediate level action
@@ -100,8 +100,8 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      primary: Colors.blue, // Change the button color
-                      onPrimary: Colors.white, // Change the text color
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
                     ),
                     onPressed: () {
                       // Handle Advanced level action
