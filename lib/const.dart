@@ -10,4 +10,4 @@ const quinaryColor = Color(0XFF191919); //
 const senaryColor = Colors.black; //    Text color
 const septenaryColor = Colors.white; //
 
-//idgham bilaghunnah
+//merge with amira.

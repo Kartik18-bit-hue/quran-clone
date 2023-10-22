@@ -1,12 +1,15 @@
 import 'dart:convert' show json;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
+import '../main.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
@@ -24,7 +27,101 @@ class _SurahListScreenState extends State<SurahListScreen> {
   @override
   void initState() {
     super.initState();
+    checkFirstTimeUser();
     loadSurahData();
+  }
+
+  Future<void> checkFirstTimeUser() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
+    if (isFirstTimeUser) {
+      _showFirstTimeUserAlertDialog(context);
+      prefs.setBool('isFirstTimeUser', false);
+    }
+  }
+
+  Future<void> _showFirstTimeUserAlertDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Stack(
+          children: [
+            // Blurred background
+            BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+              child: Container(
+                color: Colors.black.withOpacity(0.5),
+              ),
+            ),
+
+            // Centered dialog
+            AlertDialog(
+              title: const Text("Select Your Tajweed Level.",
+                  style: TextStyle(fontSize: 14)),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Beginner level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 8),
+                        Text("Beginner"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Intermediate level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 10),
+                        Text("Intermediate"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Advanced level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 12),
+                        Text("Advanced"),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   String currentLanguage = "malay";
@@ -85,8 +182,12 @@ class _SurahListScreenState extends State<SurahListScreen> {
     return suggestions;
   }
 
+  TextEditingController _textEditingController =
+      TextEditingController(); //function
   @override
   Widget build(BuildContext context) {
+    var locale = MyApp.of(context)!.getLocale().languageCode;
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: primaryColor,
@@ -108,15 +209,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
+                controller: _textEditingController,
                 onChanged: _filterSurahs,
-                style: const TextStyle(color: Colors.black), // Text when search
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: septenaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        color: Colors.black), // Set the border color to black
+                    borderSide: const BorderSide(color: Colors.black),
                     borderRadius: BorderRadius.circular(27),
                   ),
                   hintText: 'Search',
@@ -128,6 +229,19 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       color: Colors.black,
                       size: 40,
                       Icons.search,
+                    ),
+                  ),
+                  suffixIcon: GestureDetector(
+                    onTap: () {
+                      _textEditingController.clear(); //Clear text function
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(right: 20),
+                      child: const Icon(
+                        color: Colors.black,
+                        size: 40,
+                        Icons.delete,
+                      ),
                     ),
                   ),
                 ),
@@ -166,16 +280,18 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     ),
                                   ),
                                   Padding(
-                                    padding:
-                                        const EdgeInsets.fromLTRB(0, 0, 0, 12),
-                                    child: Text(
-                                      filteredSurahData[index]['malay'],
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                  ),
+                                      padding: const EdgeInsets.fromLTRB(
+                                          0, 0, 0, 12),
+                                      child: Text(
+                                        (locale == 'ms_MY')
+                                            ? filteredSurahData[index]['malay']
+                                            : filteredSurahData[index]
+                                                ['english'],
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.black,
+                                        ),
+                                      )),
                                 ],
                               ),
                             ),
@@ -224,17 +340,20 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             ),
                           ],
                         ),
-                        onTap: () {
-                          Navigator.push(
+                        onTap: () async {
+                          var newLocale = await Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => SurahDetailsScreen(
                                   surah: filteredSurahData[index],
                                   verseIndex: 0,
                                   surahIndex: index + 1,
-                                  surahId: index + 1),
+                                  surahId: filteredSurahData[index]['id']),
                             ),
                           );
+                          if (newLocale == null) {
+                            setState(() {});
+                          }
                         },
                       ),
                     ),

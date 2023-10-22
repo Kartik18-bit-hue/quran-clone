@@ -37,7 +37,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 MaterialPageRoute(
                     builder: (context) => const NavigationScreen(index: 0)))
           },
-          skipTextButton: Text(AppLocalizations.of(context)!.skip),
+          skipTextButton: Text(
+            AppLocalizations.of(context)!.skip,
+            style: const TextStyle(color: Colors.amberAccent),
+          ),
           background: [
             Lottie.asset("assets/json/animation_guyreadquran.json",
                 width: size.width, height: size.height * 1.0),
@@ -54,11 +57,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Column(
                 children: <Widget>[
-                  SizedBox(
+                  const SizedBox(
                     height: 48,
                   ),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.center,
                     child: Text(
                       "Qur'an Tajweed",
                       style: Theme.of(context).textTheme.headlineLarge,
@@ -66,6 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   Text(
                     AppLocalizations.of(context)!.first_message,
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
@@ -80,13 +84,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     height: 500,
                   ),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.center,
                     child: Text(
                       AppLocalizations.of(context)!.significance,
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-                  Text(AppLocalizations.of(context)!.significance_message),
+                  Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        AppLocalizations.of(context)!.significance_message,
+                        textAlign: TextAlign.center,
+                      )),
                 ],
               ),
             ),
@@ -100,13 +109,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     height: 500,
                   ),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.center,
                     child: Text(
                       AppLocalizations.of(context)!.benefit,
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-                  Text(AppLocalizations.of(context)!.benefit_message),
+                  Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        AppLocalizations.of(context)!.benefit_message,
+                        textAlign: TextAlign.center,
+                      )),
                 ],
               ),
             ),
