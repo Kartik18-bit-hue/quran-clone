@@ -9,7 +9,7 @@ import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/navigation_screen.dart';
-import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
+
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -18,6 +18,7 @@ import 'package:share/share.dart';
 
 import '../hive_manager.dart';
 import 'Tajwid_Function/idgham_bilaghunnah.dart';
+import 'Tajwid_Function/ikhfa_hakiki.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -50,6 +51,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isHarakat2DetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaDetectedInVerse = false;
+
 
   // Add a variable to track the current translation language
   String currentTranslationLanguage = 'English';
@@ -185,6 +187,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2)) {
       if (isHarakat2DetectedInVerse && isMadAsli2(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isIkhfaDetectedInVerse && ikhfaHakiki2 (currentIndex, verse)) {
+        return Colors.green;
       }
     }
 
@@ -209,6 +213,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadAsli3(currentIndex, verse)) {
         return Colors.orange;
+      } else if (isIkhfaDetectedInVerse && ikhfaHakiki2(currentIndex, verse)) {
+        return Colors.green;
       }
     }
 
@@ -234,6 +240,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && isMadBadal(verse, currentIndex)) {
         return Colors.orange;
+      }else if (isIkhfaDetectedInVerse && ikhfaHakiki3(verse, currentIndex)) {
+        return Colors.green;
       }
     }
 
