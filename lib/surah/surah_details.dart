@@ -13,11 +13,11 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
-import 'package:quran_tajweed3/tajwid_list/tajwid_list.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
 import '../main.dart';
+import '../tajwid_list.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -190,7 +190,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.pink;
       }
     }
-    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2 || currentIndex == 3)) {
+    if ((currentIndex == 0 ||
+        currentIndex == 1 ||
+        currentIndex == 2 ||
+        currentIndex == 3)) {
       if (isHarakat2DetectedInVerse && madAsli2(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli3(verse, currentIndex)) {
@@ -316,7 +319,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         ),
         backgroundColor: primaryColor,
         iconTheme: const IconThemeData(
-          color: septenaryColor, // Set the color for the icons (back icon and list icon)
+          color:
+              septenaryColor, // Set the color for the icons (back icon and list icon)
         ),
       ),
       endDrawer: Drawer(
@@ -490,7 +494,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         itemCount: verses.length,
         itemBuilder: (BuildContext context, int index) {
           final verse = verses[index];
-          final verseNumber = getArabicVerseNumber(verse['verse']); // Arabic verse number retrieval
+          final verseNumber = getArabicVerseNumber(
+              verse['verse']); // Arabic verse number retrieval
           final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
 
           bool icon = false;
@@ -502,18 +507,22 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           Color qalqalah = Colors.pink;
           Color thickRa = Colors.blue;
           for (int i = 0; i < verseText.length; i++) {
-              if(mad2Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon = true;
-              }
-              if(mad4or5Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon2 = true;
-              }
-                if(qalqalah == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon3 = true;
-              }
-              if(thickRa == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon4 = true;
-              }
+            if (mad2Harakat ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon = true;
+            }
+            if (mad4or5Harakat ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon2 = true;
+            }
+            if (qalqalah ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon3 = true;
+            }
+            if (thickRa ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon4 = true;
+            }
           }
 
           // Create Thick Ra IconButton based on the value of 'icon'
@@ -581,14 +590,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
               Row(
                 children: [
-                  mad2HarakatIconButton ?? const SizedBox(), // Display the IconButton if not null
-                  mad4or5HarakatIconButton ?? const SizedBox(), 
-                  qalqalahIconButton ?? const SizedBox(), 
-                  thickRaIconButton ?? const SizedBox(), 
+                  mad2HarakatIconButton ??
+                      const SizedBox(), // Display the IconButton if not null
+                  mad4or5HarakatIconButton ?? const SizedBox(),
+                  qalqalahIconButton ?? const SizedBox(),
+                  thickRaIconButton ?? const SizedBox(),
 
                   PopupMenuButton<int>(
                     icon: const Icon(
-                      Icons.more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
+                      Icons
+                          .more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
                       color: Colors.black,
                     ),
                     onSelected: (int choice) {
