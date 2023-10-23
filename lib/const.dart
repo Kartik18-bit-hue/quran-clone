@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 //sequence note in as reference  primary, secondary, tertiary, quaternary, quinary, senary, septenary, octonary, nonary, and denary.
 
-const primaryColor = Color(0XFFBCBABA); //BackgroundColor: Kelabu & bot nav bar
+const primaryColor = Color(0xff9c6644); //BackgroundColor: Light Brown
 const secondaryColor = Colors.white; //  Card Color list of surah
-const tertiaryColor = Color(0XFF004F54); //
+const tertiaryColor = Colors.white; // Search Bar : Dark Brown
 const quaternaryColor = Colors.blue; //
 const quinaryColor = Color(0XFF191919); //
 const senaryColor = Colors.black; //    Text color
@@ -21,3 +21,7 @@ const septenaryColor = Colors.white; //
 // Surah Detail
 // 1. Card background Quran Line : 598 (Card Color)
 // 2.
+// Deep Brown      : Color(0xff9c6644);
+// Half Dark Brown : Color(0xffA47A69);
+// light Brown     : Color(0xffC9A479);
+// List of Surah Background Color(0xffE9E0D8);

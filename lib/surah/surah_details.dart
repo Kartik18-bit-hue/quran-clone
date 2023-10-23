@@ -402,6 +402,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
               ElevatedButton(
                 onPressed: () {
+                  Navigator.push(
+                    // kalau guna navigator push die akan auto generate back button
+                    context,
+                    MaterialPageRoute(builder: (context) => TajwidList()),
+                  );
+                },
+                child: Text('NOTA TAJWID'),
+              ),
+              ElevatedButton(
+                onPressed: () {
                   _showBottomSheet(context);
                 },
                 child: Text('Open Bottom Sheet'),
