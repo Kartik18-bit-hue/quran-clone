@@ -1,3 +1,4 @@
+import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 ////////////////
 /// MAD 4-5 HARAKAT ///
 ////////////////
@@ -7,9 +8,9 @@ const String dhammah = "\u064F"; //baris depan
 const String fathah = "\u064E"; //baris atas
 const String tanwinDepan = "\u064C";
 //u/0653 tanda dengung
-const String harakat ="ٓ";
+const String harakat = "ٓ";
 
-bool MadJaizMunfasil(String verse, int currentIndex) {
+bool madJaizMunfasil(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -20,7 +21,6 @@ bool MadJaizMunfasil(String verse, int currentIndex) {
     String beforeChar2 = verse[currentIndex - 2];
     String beforeChar3 = verse[currentIndex - 3];
     String beforeChar4 = verse[currentIndex - 4];
-
 
     if ((currentCharacter == "ا") &&
         nextCharacter == harakat &&
@@ -46,7 +46,7 @@ bool MadJaizMunfasil(String verse, int currentIndex) {
       return true;
     }
 
-    if ((currentCharacter == " ") && 
+    if ((currentCharacter == " ") &&
         (nextCharacter == "أ" || nextCharacter == "ﺇ") &&
         nextCharacter2 == dhammah &&
         (beforeChar == harakat) &&
@@ -54,19 +54,18 @@ bool MadJaizMunfasil(String verse, int currentIndex) {
       return true;
     }
 
-    if ((currentCharacter == dhammah) && 
-        (beforeChar == "أ" || beforeChar == "ﺇ") && 
-        beforeChar2 == " " && 
+    if ((currentCharacter == dhammah) &&
+        (beforeChar == "أ" || beforeChar == "ﺇ") &&
+        beforeChar2 == " " &&
         (beforeChar3 == harakat) &&
-        (beforeChar4 == "ا") 
-        ) {
+        (beforeChar4 == "ا")) {
       return true;
     }
   }
   return false;
 }
 
-bool MadJaizMunfasil2(String verse, int currentIndex) {
+bool madJaizMunfasil2(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -87,7 +86,7 @@ bool MadJaizMunfasil2(String verse, int currentIndex) {
   return false;
 }
 
-bool MadJaizMunfasil3(String verse, int currentIndex) {
+bool madJaizMunfasil3(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -95,13 +94,13 @@ bool MadJaizMunfasil3(String verse, int currentIndex) {
     String beforeChar = verse[currentIndex - 1];
 
     if ((currentCharacter == "و") &&
-        nextCharacter == "ٓ" &&
-        (nextCharacter2 == "ا")) {
+        nextCharacter == harakat &&
+        (nextCharacter2 == "ا" || nextCharacter2 == "ء")) {
       return true;
     }
 
-    if ((currentCharacter == "ٓ") &&
-        nextCharacter == "ا" &&
+    if ((currentCharacter == harakat) &&
+        (nextCharacter == "ا" || nextCharacter == "ء") &&
         beforeChar == "و") {
       return true;
     }
@@ -111,9 +110,89 @@ bool MadJaizMunfasil3(String verse, int currentIndex) {
 
 ///////////////////////////////////////////////////////////////////////////////
 const String kasrah = "\u0650"; //baris bawah
-const String smallya ="\u06E6";
+const String smallya = "\u06E6";
+const String sukun = "\u06E1"; //tanda mati @ sukun
 
-bool MadWajibMuttasil(String verse, int currentIndex) {
+bool madWajibMuttasil(String verse, int currentIndex) {
+  if (currentIndex >= 4 && currentIndex < verse.length) {
+    String currentCharacter = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
+    String nextCharacter2 = verse[currentIndex + 2];
+    String nextCharacter3 = verse[currentIndex + 3];
+
+    String beforeChar = verse[currentIndex - 1];
+    String beforeChar2 = verse[currentIndex - 2];
+    String beforeChar3 = verse[currentIndex - 3];
+
+    if ((currentCharacter == "ا") &&
+        nextCharacter == harakat &&
+        (nextCharacter2 == "ء") &&
+        (nextCharacter3 == tanwinDepan ||
+            nextCharacter3 == tanwinAtas ||
+            nextCharacter3 == tanwinBawah)) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) &&
+        beforeChar == "ا" &&
+        (nextCharacter == "ﺀ") &&
+        (nextCharacter2 == tanwinDepan ||
+            nextCharacter2 == tanwinAtas ||
+            nextCharacter2 == tanwinBawah)) {
+      return true;
+    }
+
+    if ((currentCharacter == "ء") &&
+        (nextCharacter == tanwinDepan ||
+            nextCharacter == tanwinAtas ||
+            nextCharacter == tanwinBawah) &&
+        beforeChar == harakat &&
+        (beforeChar2 == "ا")) {
+      return true;
+    }
+
+    if ((currentCharacter == tanwinDepan ||
+            currentCharacter == tanwinAtas ||
+            currentCharacter == tanwinBawah) &&
+        (beforeChar == "ء") &&
+        beforeChar2 == harakat &&
+        (beforeChar3 == "ا")) {
+      return true;
+    }
+
+    //Lam Alif + hamzah + harakat
+    if ((currentCharacter == "ل") &&
+        (nextCharacter == sukun || nextCharacter == kasrah) &&
+        (nextCharacter2 == "أ") &&
+        (nextCharacter3 == harakat)) {
+      return true;
+    }
+
+    if ((currentCharacter == sukun || currentCharacter == kasrah) &&
+        (beforeChar == "ل") &&
+        (nextCharacter == "أ") &&
+        (nextCharacter2 == harakat)) {
+      return true;
+    }
+
+    if ((currentCharacter == "أ") &&
+        (nextCharacter == harakat) &&
+        (beforeChar == sukun || beforeChar == kasrah) &&
+        (beforeChar2 == "ل")) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) &&
+        (beforeChar == "أ") &&
+        (beforeChar2 == sukun || beforeChar2 == kasrah) &&
+        (beforeChar3 == "ل")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool madWajibMuttasil2(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -121,77 +200,138 @@ bool MadWajibMuttasil(String verse, int currentIndex) {
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
 
-    if ((currentCharacter == "ا") &&
+//smal alif = "ٰ"
+    if ((currentCharacter == "ٰ") //small alif
+        &&
+        nextCharacter == harakat) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) && (beforeChar == "ٰ") //small alif
+
+        ) {
+      return true;
+    }
+
+    if ((currentCharacter == "ٰ") //small alif
+        &&
         nextCharacter == harakat &&
-        (nextCharacter2 == "ء")) {
+        (beforeChar == "ى")) {
       return true;
     }
 
     if ((currentCharacter == harakat) &&
-        beforeChar == "ا" &&
-        (nextCharacter == "ﺀ")) {
+        (beforeChar == "ٰ") //small alif
+        &&
+        (beforeChar2 == "ى")) {
       return true;
     }
 
-    if ((currentCharacter == "ء") &&
-        beforeChar == harakat &&
-        (beforeChar2 == "ا")) {
+    if ((currentCharacter == "ى") &&
+            (nextCharacter == "ٰ") &&
+            (nextCharacter2 == harakat) //small alif
+
+        ) {
       return true;
     }
+
+    if ((currentCharacter == "ا") &&
+            (nextCharacter == harakat) &&
+            (nextCharacter2 == "ئ") 
+
+        ) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) &&
+            (beforeChar == "ا") &&
+            (nextCharacter == "ئ") 
+
+        ) {
+      return true;
+    }
+
+
   }
   return false;
 }
 
-bool MadWajibMuttasil2(String verse, int currentIndex) {
+bool madWajibMuttasil3(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
-    String beforeChar = verse[currentIndex - 1];
+    String nextCharacter2 = verse[currentIndex + 2];
+    String nextCharacter3 = verse[currentIndex + 3];
 
-//smal alif = "ٰ"
-
-    if ((currentCharacter == "ٰ") && //small alif0 d
-        nextCharacter == "ٓ") {
-      return true;
-    }
-
-    if ((currentCharacter == "ٓ") && beforeChar == "ٰ") //small alif
-    {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool MadWajibMuttasil3(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
-    String currentCharacter = verse[currentIndex];
-    String nextCharacter = verse[currentIndex + 1];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
 
     if ((currentCharacter == "ا") &&
-      (nextCharacter == harakat) &&
-        beforeChar == fathah &&
-        beforeChar2 == "ء") {
+        (nextCharacter == harakat) &&
+        nextCharacter2 == "ء" &&
+        beforeChar == fathah) {
       return true;
     }
 
-if ((currentCharacter == harakat) &&
-      (nextCharacter == "ء") &&
+    if ((currentCharacter == harakat) &&
+        (nextCharacter == "ء") &&
         beforeChar == "ا" &&
         beforeChar2 == fathah) {
       return true;
     }
 
+    if ((currentCharacter == "ا") &&
+        (nextCharacter == harakat) &&
+        (nextCharacter2 == " ") &&
+        (nextCharacter3 == "ء" ||
+            nextCharacter3 == "أ" ||
+            nextCharacter3 == "ﺇ") &&
+        beforeChar == fathah) {
+      return true;
+    }
+
+    if ((currentCharacter == harakat) &&
+        (nextCharacter == " ") &&
+        (nextCharacter2 == "ء" ||
+            nextCharacter2 == "أ" ||
+            nextCharacter2 == "ﺇ") &&
+        beforeChar == "ا" &&
+        beforeChar2 == fathah) {
+      return true;
+    }
   }
+  return false;
+}
+
+bool madWajibMuttasil4(int currentIndex, String verse) {
+  if (currentIndex < verse.length && currentIndex == 1) {
+    String secondFirstChar = verse[currentIndex];
+
+      // Check for the small alif at the first verse
+      if (secondFirstChar == "ٰ") {
+        return true;
+      }
+  }
+
+  return false;
+}
+
+bool madWajibMuttasil5(int currentIndex, String verse) {
+  if (currentIndex < verse.length && currentIndex == 2) {
+    String thirdFirstChar = verse[currentIndex];
+
+      // Check for the small alif at the first verse
+      if (thirdFirstChar == harakat) {
+        return true;
+      }
+  }
+
   return false;
 }
 
 /////////////////////////////////////////////////////////////////
 
-
-bool MadSilahTawilah(String verse, int currentIndex) {
+bool madSilahTawilah(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
@@ -201,24 +341,18 @@ bool MadSilahTawilah(String verse, int currentIndex) {
 // harakat = "ٓ"
 // ya kecil = "ۦ"
     if ((currentCharacter == "ۦ") // ya kecil
-    && nextCharacter == "ٓ") //harakat
+        &&
+        nextCharacter == "ٓ") //harakat
     {
       return true;
     }
 
     if ((currentCharacter == "ٓ") //harakat
-    && beforeChar == "ۦ") // ya kecil
+        &&
+        beforeChar == "ۦ") // ya kecil
     {
       return true;
     }
   }
   return false;
 }
-
-
-
-
-
-
-
-                                

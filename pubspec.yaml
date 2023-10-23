@@ -84,7 +84,6 @@ flutter:
     - assets/images/us.png
     - assets/images/malaysia.png
     - assets/images/british.png
-    - assets/json/quran_translations-1680683324.json
   fonts:
     - family: Amiri
       fonts:

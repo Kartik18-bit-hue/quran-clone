@@ -37,7 +37,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 MaterialPageRoute(
                     builder: (context) => const NavigationScreen(index: 0)))
           },
-          skipTextButton: Text(AppLocalizations.of(context)!.skip,style: const TextStyle(color: Colors.green),),
+          skipTextButton: Text(
+            AppLocalizations.of(context)!.skip,
+            style: const TextStyle(color: Colors.amberAccent),
+          ),
           background: [
             Lottie.asset("assets/json/animation_guyreadquran.json",
                 width: size.width, height: size.height * 1.0),
@@ -65,7 +68,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   Text(
-                    AppLocalizations.of(context)!.first_message,textAlign: TextAlign.center,
+                    AppLocalizations.of(context)!.first_message,
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
@@ -86,8 +90,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-              Align(alignment: Alignment.center,
-                  child:Text(AppLocalizations.of(context)!.significance_message,textAlign: TextAlign.center,)),
+                  Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        AppLocalizations.of(context)!.significance_message,
+                        textAlign: TextAlign.center,
+                      )),
                 ],
               ),
             ),
@@ -107,8 +115,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
-                  Align(alignment: Alignment.center,
-                      child: Text(AppLocalizations.of(context)!.benefit_message,textAlign: TextAlign.center,)),
+                  Align(
+                      alignment: Alignment.center,
+                      child: Text(
+                        AppLocalizations.of(context)!.benefit_message,
+                        textAlign: TextAlign.center,
+                      )),
                 ],
               ),
             ),
