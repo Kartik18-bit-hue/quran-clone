@@ -183,37 +183,24 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
   Color getCharacterColor(
       String currentCharacter, String verse, int currentIndex) {
-    // Ensure that currentIndex is within valid bounds.
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
-      // Get the current character, the character before, and the next character.
-      String currentChar = verse[currentIndex];
-      String beforeChar = verse[currentIndex - 1];
-      String nextChar = verse[currentIndex + 1];
-
-      if (isThickRaDetectedInVerse &&
-          isThickRaCharacter(currentChar, nextChar, beforeChar)) {
+      if (isThickRaDetectedInVerse && thickRa(verse, currentIndex)) {
         return Colors.blue;
-      } else if (isQalqalahInVerse &&
-          qalqalahSughra(
-              currentChar, beforeChar, nextChar, currentIndex, verse)) {
+      } else if (isQalqalahInVerse && qalqalahSughra(verse, currentIndex)) {
         return Colors.pink;
       }
     }
-
-    if ((currentIndex == 0 ||
-        currentIndex == 1 ||
-        currentIndex == 2 ||
-        currentIndex == 3)) {
-      if (isHarakat2DetectedInVerse && madAsli2(currentIndex, verse)) {
+    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2 || currentIndex == 3)) {
+      if (isHarakat2DetectedInVerse && madAsli2(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli3(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli3(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse &&
-          madSilahQasirah2(currentIndex, verse)) {
+          madSilahQasirah2(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isMadInVerse && madWajibMuttasil4(currentIndex, verse)) {
+      } else if (isMadInVerse && madWajibMuttasil4(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && madWajibMuttasil5(currentIndex, verse)) {
+      } else if (isMadInVerse && madWajibMuttasil5(verse, currentIndex)) {
         return Colors.green;
       }
     }
@@ -223,22 +210,22 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         (currentIndex == verse.length - 3) ||
         (currentIndex == verse.length - 4) ||
         (currentIndex == verse.length - 5)) {
-      if (isQalqalahInVerse && qalqalahKubra(currentIndex, verse)) {
+      if (isQalqalahInVerse && qalqalahKubra(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isQalqalahInVerse && qalqalahAkbar(currentIndex, verse)) {
+      } else if (isQalqalahInVerse && qalqalahAkbar(verse, currentIndex)) {
         return Colors.pink;
       } else if (isHarakat2DetectedInVerse &&
-          madAridhLissukun(currentIndex, verse)) {
+          madAridhLissukun(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madLin(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli4(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli5(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli5(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli6(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli6(verse, currentIndex)) {
         return Colors.orange;
       }
     }
@@ -329,8 +316,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         ),
         backgroundColor: primaryColor,
         iconTheme: const IconThemeData(
-          color:
-              septenaryColor, // Set the color for the icons (back icon and list icon)
+          color: septenaryColor, // Set the color for the icons (back icon and list icon)
         ),
       ),
       endDrawer: Drawer(
@@ -390,7 +376,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               onPressed: () {
                 _showBottomSheet(context);
               },
-              child: Text('Open Bottom Sheet'),
+              child: const Text('Open Bottom Sheet'),
             ),
             ListTile(
               leading: const Icon(
@@ -400,7 +386,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Thick Ra',
                     style: TextStyle(color: Colors.black),
                   ),
@@ -425,7 +411,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Qalqalah',
                     style: TextStyle(
                       color: Colors.black,
@@ -452,7 +438,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Mad 4/5 Harakat',
                     style: TextStyle(
                       color: Colors.black,
@@ -479,7 +465,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Mad 2 Harakat',
                     style: TextStyle(color: Colors.black),
                   ),
@@ -504,9 +490,84 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         itemCount: verses.length,
         itemBuilder: (BuildContext context, int index) {
           final verse = verses[index];
-          final verseNumber = getArabicVerseNumber(
-              verse['verse']); // Arabic verse number retrieval
+          final verseNumber = getArabicVerseNumber(verse['verse']); // Arabic verse number retrieval
           final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
+
+          bool icon = false;
+          bool icon2 = false;
+          bool icon3 = false;
+          bool icon4 = false;
+          Color mad2Harakat = Colors.orange;
+          Color mad4or5Harakat = Colors.green;
+          Color qalqalah = Colors.pink;
+          Color thickRa = Colors.blue;
+          for (int i = 0; i < verseText.length; i++) {
+              if(mad2Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
+                icon = true;
+              }
+              if(mad4or5Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
+                icon2 = true;
+              }
+                if(qalqalah == getCharacterColor(verseText[i],verse['text'] as String,i)){
+                icon3 = true;
+              }
+              if(thickRa == getCharacterColor(verseText[i],verse['text'] as String,i)){
+                icon4 = true;
+              }
+          }
+
+          // Create Thick Ra IconButton based on the value of 'icon'
+          IconButton? mad2HarakatIconButton;
+          if (icon) {
+            mad2HarakatIconButton = IconButton(
+              icon: const Icon(
+                Icons.circle,
+                color: Colors.orange,
+              ),
+              onPressed: () {
+                // Do something when the IconButton is pressed.
+              },
+            );
+          }
+
+          IconButton? mad4or5HarakatIconButton;
+          if (icon2) {
+            mad4or5HarakatIconButton = IconButton(
+              icon: const Icon(
+                Icons.circle,
+                color: Colors.green,
+              ),
+              onPressed: () {
+                // Do something when the IconButton is pressed.
+              },
+            );
+          }
+
+          IconButton? qalqalahIconButton;
+          if (icon3) {
+            qalqalahIconButton = IconButton(
+              icon: const Icon(
+                Icons.circle,
+                color: Colors.pink,
+              ),
+              onPressed: () {
+                // Do something when the IconButton is pressed.
+              },
+            );
+          }
+
+          IconButton? thickRaIconButton;
+          if (icon4) {
+            thickRaIconButton = IconButton(
+              icon: const Icon(
+                Icons.circle,
+                color: Colors.blue,
+              ),
+              onPressed: () {
+                // Do something when the IconButton is pressed.
+              },
+            );
+          }
 
           final subtitle = Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -520,39 +581,59 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ),
               Row(
                 children: [
-                  IconButton(
-                    icon: bookmarkStatus[index]
-                        ? const Icon(
-                            Icons.bookmark,
-                            color: Colors.red,
-                          )
-                        : const Icon(
-                            Icons.bookmark,
-                            color: Colors.black,
-                          ),
-                    onPressed: () {
-                      toggleBookmark(index, widget.surah['name'], bookmark);
-                    },
-                  ),
-                  IconButton(
+                  mad2HarakatIconButton ?? const SizedBox(), // Display the IconButton if not null
+                  mad4or5HarakatIconButton ?? const SizedBox(), 
+                  qalqalahIconButton ?? const SizedBox(), 
+                  thickRaIconButton ?? const SizedBox(), 
+
+                  PopupMenuButton<int>(
                     icon: const Icon(
-                      Icons.share,
+                      Icons.more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
                       color: Colors.black,
                     ),
-                    onPressed: () {
-                      // Determine which translation to include based on the selected language
-                      String translationText =
-                          currentTranslationLanguage == 'ms_MY'
-                              ? translation1![index].text // Use translation1
-                              : translation2![index].text; // Use translation2
-
-                      // Customize the shared text here by formatting it as you desire
-                      final shareText = 'Surah: ${widget.surah['name']}'
-                          ', Ayat: ${verse['verse']}'
-                          '\n${verse['text']}'
-                          '\n$translationText';
-
-                      Share.share(shareText);
+                    onSelected: (int choice) {
+                      if (choice == 0) {
+                        toggleBookmark(index, widget.surah['name'], bookmark);
+                      } else if (choice == 1) {
+                        String translationText =
+                            currentTranslationLanguage == 'ms_MY'
+                                ? translation1![index].text
+                                : translation2![index].text;
+                        final shareText = 'Surah: ${widget.surah['name']}'
+                            ', Ayat: ${verse['verse']}'
+                            '\n${verse['text']}'
+                            '\n$translationText';
+                        Share.share(shareText);
+                      }
+                    },
+                    itemBuilder: (BuildContext context) {
+                      return [
+                        PopupMenuItem<int>(
+                          value: 0,
+                          child: ListTile(
+                            leading: bookmarkStatus[index]
+                                ? const Icon(
+                                    Icons.bookmark,
+                                    color: Colors.red,
+                                  )
+                                : const Icon(
+                                    Icons.bookmark,
+                                    color: Colors.black,
+                                  ),
+                            title: const Text('Bookmark'),
+                          ),
+                        ),
+                        const PopupMenuItem<int>(
+                          value: 1,
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.share,
+                              color: Colors.black,
+                            ),
+                            title: Text('Share'),
+                          ),
+                        ),
+                      ];
                     },
                   )
                 ],
