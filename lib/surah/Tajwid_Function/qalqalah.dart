@@ -123,13 +123,17 @@ bool qalqalahAkbarTengah(String verse, int currentIndex) {
             currentCharacter == "ب" ||
             currentCharacter == "ج" ||
             currentCharacter == "د") &&
-        (nextCharacter == fathah || nextCharacter == kasrah || nextCharacter == dhammah) &&
+        (nextCharacter == fathah ||
+            nextCharacter == kasrah ||
+            nextCharacter == dhammah) &&
         (nextCharacter2 == wakafJaiz))) {
       return true;
     }
 
     if ((currentCharacter == wakafJaiz) &&
-        (beforeChar == fathah || beforeChar == kasrah || beforeChar == dhammah) &&
+        (beforeChar == fathah ||
+            beforeChar == kasrah ||
+            beforeChar == dhammah) &&
         (beforeChar2 == "ق" ||
             beforeChar2 == "ط" ||
             beforeChar2 == "ب" ||
@@ -138,7 +142,9 @@ bool qalqalahAkbarTengah(String verse, int currentIndex) {
       return true;
     }
 
-    if ((currentCharacter == fathah ||currentCharacter == kasrah || currentCharacter == dhammah) &&
+    if ((currentCharacter == fathah ||
+            currentCharacter == kasrah ||
+            currentCharacter == dhammah) &&
         (beforeChar == "ق" ||
             beforeChar == "ط" ||
             beforeChar == "ب" ||
@@ -154,13 +160,21 @@ bool qalqalahAkbarTengah(String verse, int currentIndex) {
             currentCharacter == "ب" ||
             currentCharacter == "ج" ||
             currentCharacter == "د") &&
-        (nextCharacter == fathah || nextCharacter == kasrah || nextCharacter == dhammah || nextCharacter == "ٰ" || nextCharacter == "ٖ" ) &&
+        (nextCharacter == fathah ||
+            nextCharacter == kasrah ||
+            nextCharacter == dhammah ||
+            nextCharacter == "ٰ" ||
+            nextCharacter == "ٖ") &&
         (nextCharacter2 == alWashluAula))) {
       return true;
     }
 
     if ((currentCharacter == alWashluAula) &&
-        (beforeChar == fathah || beforeChar == kasrah || beforeChar == dhammah || beforeChar == "ٰ" || beforeChar == "ٖ" ) &&
+        (beforeChar == fathah ||
+            beforeChar == kasrah ||
+            beforeChar == dhammah ||
+            beforeChar == "ٰ" ||
+            beforeChar == "ٖ") &&
         (beforeChar2 == "ق" ||
             beforeChar2 == "ط" ||
             beforeChar2 == "ب" ||
@@ -169,7 +183,11 @@ bool qalqalahAkbarTengah(String verse, int currentIndex) {
       return true;
     }
 
-      if ((currentCharacter == fathah ||currentCharacter == kasrah || currentCharacter == dhammah || currentCharacter == "ٰ" || currentCharacter == "ٖ" ) &&
+    if ((currentCharacter == fathah ||
+            currentCharacter == kasrah ||
+            currentCharacter == dhammah ||
+            currentCharacter == "ٰ" ||
+            currentCharacter == "ٖ") &&
         (beforeChar == "ق" ||
             beforeChar == "ط" ||
             beforeChar == "ب" ||
@@ -178,12 +196,11 @@ bool qalqalahAkbarTengah(String verse, int currentIndex) {
         (nextCharacter == alWashluAula)) {
       return true;
     }
-
   }
   return false;
 }
 
-bool qalqalahKubra(int currentIndex, String verse) {
+bool qalqalahKubra(String verse, int currentIndex) {
   if (currentIndex == verse.length - 1) {
     // Handle Qalqalah for the last character.
     String lastChar = verse[currentIndex];
@@ -258,7 +275,7 @@ bool qalqalahKubra(int currentIndex, String verse) {
   return false;
 }
 
-bool qalqalahAkbar(int currentIndex, String verse) {
+bool qalqalahAkbar(String verse, int currentIndex) {
   if (currentIndex == verse.length - 1) {
     String lastChar = verse[currentIndex];
     String secondLastChar = verse[currentIndex - 1];
@@ -296,25 +313,29 @@ bool qalqalahAkbar(int currentIndex, String verse) {
   return false;
 }
 
-bool qalqalahSughra(String currentCharacter, String beforeCharacter,
-    String nextCharacter, int currentIndex, String verse) {
-  if ((currentCharacter == "ق" ||
-          currentCharacter == "ط" ||
-          currentCharacter == "ب" ||
-          currentCharacter == "ج" ||
-          currentCharacter == "د") &&
-      nextCharacter == sukun) {
-    return true;
-  }
+bool qalqalahSughra( String verse, int currentIndex) {
+  if (currentIndex >= 1 && currentIndex < verse.length - 1) {
+    String currentCharacter = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
+    String beforeChar = verse[currentIndex - 1];
 
-  if ((beforeCharacter == "ق" ||
-          beforeCharacter == "ط" ||
-          beforeCharacter == "ب" ||
-          beforeCharacter == "ج" ||
-          beforeCharacter == "د") &&
-      currentCharacter == sukun) {
-    return true;
-  }
+    if ((currentCharacter == "ق" ||
+            currentCharacter == "ط" ||
+            currentCharacter == "ب" ||
+            currentCharacter == "ج" ||
+            currentCharacter == "د") &&
+        nextCharacter == sukun) {
+      return true;
+    }
 
+    if ((beforeChar == "ق" ||
+            beforeChar == "ط" ||
+            beforeChar == "ب" ||
+            beforeChar == "ج" ||
+            beforeChar == "د") &&
+        currentCharacter == sukun) {
+      return true;
+    }
+  }
   return false;
 }
