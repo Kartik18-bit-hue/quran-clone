@@ -183,7 +183,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   }
 
   TextEditingController _textEditingController =
-      TextEditingController(); //function
+      TextEditingController(); //function for clear text field
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
@@ -196,12 +196,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
           title: const Text(
-            "Quran",
+            "QURAN",
             textAlign: TextAlign.start,
             style: TextStyle(
-              color: septenaryColor,
-              fontSize: 30,
-            ),
+                color: senaryColor, fontSize: 30, fontWeight: FontWeight.bold),
           ),
         ),
         body: Column(
@@ -214,7 +212,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: septenaryColor,
+                  fillColor: tertiaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(color: Colors.black),

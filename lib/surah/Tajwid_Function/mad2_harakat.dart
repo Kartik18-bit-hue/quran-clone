@@ -177,7 +177,7 @@ bool madAsli(String verse, int currentIndex) {
   return false;
 }
 
-bool madAsli2(int currentIndex, String verse) {
+bool madAsli2(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 2) {
     String thirdFirstChar = verse[currentIndex];
 
@@ -218,7 +218,7 @@ bool madAsli2(int currentIndex, String verse) {
   return false;
 }
 
-bool madAsli3(int currentIndex, String verse) {
+bool madAsli3(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 3) {
     String forthFirstChar = verse[currentIndex];
 
@@ -241,7 +241,7 @@ bool madAsli3(int currentIndex, String verse) {
   return false;
 }
 
-bool madAsli4(int currentIndex, String verse) {
+bool madAsli4(String verse, int currentIndex) {
   if (currentIndex == verse.length - 1) {
     String lastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -259,7 +259,7 @@ bool madAsli4(int currentIndex, String verse) {
   return false;
 }
 
-bool madAsli5(int currentIndex, String verse) {
+bool madAsli5(String verse, int currentIndex) {
   if (currentIndex == verse.length - 2) {
     String secondLastChar = verse[currentIndex];
 
@@ -270,7 +270,7 @@ bool madAsli5(int currentIndex, String verse) {
   return false;
 }
 
-bool madAsli6(int currentIndex, String verse) {
+bool madAsli6(String verse, int currentIndex) {
   if (currentIndex == verse.length - 3) {
     String thirdLastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -295,7 +295,7 @@ bool madAsli6(int currentIndex, String verse) {
 /// MAD ARIDH LISSUKUN
 ////////////////
 
-bool madAridhLissukun(int currentIndex, String verse) {
+bool madAridhLissukun(String verse, int currentIndex) {
   if (currentIndex == verse.length - 3) {
     String thirdLastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -399,7 +399,7 @@ bool madBadal(String verse, int currentIndex) {
 /// MAD IWAD ///
 ////////////////
 
-bool madIwad(int currentIndex, String verse) {
+bool madIwad(String verse, int currentIndex) {
   if (currentIndex == verse.length - 1) {
     String lastChar = verse[currentIndex];
     String secondLastChar = verse[currentIndex - 1];
@@ -419,7 +419,7 @@ bool madIwad(int currentIndex, String verse) {
 /// MAD LIN ///
 ////////////////
 
-bool madLin(int currentIndex, String verse) {
+bool madLin(String verse, int currentIndex) {
   if (currentIndex == verse.length - 3) {
     String thirdLastChar = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
@@ -531,7 +531,7 @@ bool madSilahQasirah(String verse, int currentIndex) {
   return false;
 }
 
-bool madSilahQasirah2(int currentIndex, String verse) {
+bool madSilahQasirah2(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 2) {
     String thirdFirstChar = verse[currentIndex];
 

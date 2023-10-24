@@ -6,7 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../const.dart';
+import 'const.dart';
 
 class TajwidList extends StatefulWidget {
   @override
@@ -68,16 +68,14 @@ class _TajwidListState extends State<TajwidList> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: const Color(0XFF495057),
+        backgroundColor: primaryColor,
         appBar: AppBar(
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
+          backgroundColor: primaryColor,
           title: Text(
             AppLocalizations.of(context)!.tajwid_list_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
-              color: septenaryColor,
+              color: Colors.black,
               fontSize: 30,
             ),
           ),

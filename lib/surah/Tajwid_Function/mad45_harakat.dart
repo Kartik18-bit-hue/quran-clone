@@ -303,7 +303,7 @@ bool madWajibMuttasil3(String verse, int currentIndex) {
   return false;
 }
 
-bool madWajibMuttasil4(int currentIndex, String verse) {
+bool madWajibMuttasil4(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 1) {
     String secondFirstChar = verse[currentIndex];
 
@@ -316,12 +316,14 @@ bool madWajibMuttasil4(int currentIndex, String verse) {
   return false;
 }
 
-bool madWajibMuttasil5(int currentIndex, String verse) {
+bool madWajibMuttasil5(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 2) {
     String thirdFirstChar = verse[currentIndex];
+    String nextCharacter = verse[currentIndex + 1];
 
-      // Check for the small alif at the first verse
-      if (thirdFirstChar == harakat) {
+
+      if (thirdFirstChar == harakat && 
+      (nextCharacter == "ء")) {
         return true;
       }
   }
