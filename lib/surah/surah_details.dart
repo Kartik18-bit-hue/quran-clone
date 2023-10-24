@@ -366,12 +366,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               },
               child: Text(isAllSwitchesOn ? 'Turn all off' : 'Turn all on'),
             ),
-            ElevatedButton(
-              onPressed: () {
-                _showBottomSheet(context);
-              },
-              child: const Text('Open Bottom Sheet'),
-            ),
             ListTile(
               leading: const Icon(
                 Icons.bookmarks,
@@ -475,6 +469,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                 ],
               ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                _showBottomSheet(context);
+              },
+              child: const Text('VALUE NOTA'),
             ),
           ],
         ),
