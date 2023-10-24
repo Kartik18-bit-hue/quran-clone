@@ -137,13 +137,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       _textEditingController.clear(); //Clear text function
                     },
                     child: Container(
-                      padding: const EdgeInsets.only(right: 20),
-                      child: const Icon(
-                        color: Colors.black,
-                        size: 40,
-                        Icons.delete,
-                      ),
-                    ),
+                        padding: const EdgeInsets.only(right: 20),
+                        child: Image.asset(
+                            scale: 15, "assets/images/x-button.png")),
                   ),
                 ),
               ),

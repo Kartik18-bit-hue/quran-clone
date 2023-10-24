@@ -7,8 +7,8 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
+import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
-import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -340,35 +340,25 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const NavigationScreen(index: 0),
-                    ),
-                  );
-                },
-                child: Text(AppLocalizations.of(context)!.surah_list_hb),
-              ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  // kalau guna navigator push die akan auto generate back button
+                  context,
+                  MaterialPageRoute(builder: (context) => TajwidList()),
+                );
+              },
+              child: Text('NOTA TAJWID'),
             ),
-            ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const NavigationScreen(index: 1),
-                    ),
-                  );
-                },
-                child: Text(
-                  AppLocalizations.of(context)!.bookmark_page_hb,
-                ),
-              ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  // kalau guna navigator push die akan auto generate back button
+                  context,
+                  MaterialPageRoute(builder: (context) => GroupBookmark()),
+                );
+              },
+              child: Text('Bookmark page'),
             ),
             ElevatedButton(
               onPressed: () {
