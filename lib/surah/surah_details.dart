@@ -498,36 +498,36 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               verse['verse']); // Arabic verse number retrieval
           final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
 
-          bool icon = false;
-          bool icon2 = false;
-          bool icon3 = false;
-          bool icon4 = false;
+          bool iconMad2Harakat = false;
+          bool iconMad4or5Harakat = false;
+          bool iconQalqalah = false;
+          bool iconThickRa = false;
           Color mad2Harakat = Colors.orange;
           Color mad4or5Harakat = Colors.green;
           Color qalqalah = Colors.pink;
           Color thickRa = Colors.blue;
           for (int i = 0; i < verseText.length; i++) {
-            if (mad2Harakat ==
+              if (mad2Harakat ==
                 getCharacterColor(verseText[i], verse['text'] as String, i)) {
-              icon = true;
-            }
-            if (mad4or5Harakat ==
+                iconMad2Harakat = true;
+              }
+              if (mad4or5Harakat ==
                 getCharacterColor(verseText[i], verse['text'] as String, i)) {
-              icon2 = true;
-            }
-            if (qalqalah ==
+                iconMad4or5Harakat = true;
+              }
+                if (qalqalah ==
                 getCharacterColor(verseText[i], verse['text'] as String, i)) {
-              icon3 = true;
-            }
-            if (thickRa ==
+                iconQalqalah = true;
+              }
+              if (thickRa ==
                 getCharacterColor(verseText[i], verse['text'] as String, i)) {
-              icon4 = true;
-            }
+                iconThickRa = true;
+              }
           }
 
           // Create Thick Ra IconButton based on the value of 'icon'
           IconButton? mad2HarakatIconButton;
-          if (icon) {
+          if (iconMad2Harakat) {
             mad2HarakatIconButton = IconButton(
               icon: const Icon(
                 Icons.circle,
@@ -540,7 +540,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           }
 
           IconButton? mad4or5HarakatIconButton;
-          if (icon2) {
+          if (iconMad4or5Harakat) {
             mad4or5HarakatIconButton = IconButton(
               icon: const Icon(
                 Icons.circle,
@@ -553,7 +553,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           }
 
           IconButton? qalqalahIconButton;
-          if (icon3) {
+          if (iconQalqalah) {
             qalqalahIconButton = IconButton(
               icon: const Icon(
                 Icons.circle,
@@ -566,7 +566,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           }
 
           IconButton? thickRaIconButton;
-          if (icon4) {
+          if (iconThickRa) {
             thickRaIconButton = IconButton(
               icon: const Icon(
                 Icons.circle,
@@ -580,20 +580,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
           final subtitle = Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        floatingActionButton: FloatingActionButton.extended(
-          label: const Text('Bookmark'),
-          backgroundColor: Colors.blue,
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => GroupBookmark()),
-            );
-          },
-        ),
-        endDrawer: Drawer(
-          child: ListView(
-            padding: EdgeInsets.zero,
             children: [
               Text(
                 '${verse['verse']}:${widget.surah['aya']}',
@@ -660,151 +646,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     },
                   )
                 ],
-              // ListTile(
-              //   leading: const Icon(Icons.bookmarks),
-              //   title: GestureDetector(
-              //     onTap: () {
-              //       Navigator.push(
-              //         context,
-              //         MaterialPageRoute(
-              //           builder: (_) => const NavigationScreen(index: 0),
-              //         ),
-              //       );
-              //     },
-              //     child: Text(AppLocalizations.of(context)!.surah_list_hb),
-              //   ),
-              // ),
-              // ListTile(
-              //   leading: const Icon(Icons.bookmarks),
-              //   title: GestureDetector(
-              //     onTap: () {
-              //       Navigator.push(
-              //         context,
-              //         MaterialPageRoute(
-              //           builder: (_) => const NavigationScreen(index: 1),
-              //         ),
-              //       );
-              //     },
-              //     child: Text(
-              //       AppLocalizations.of(context)!.bookmark_page_hb,
-              //     ),
-              //   ),
-              // ),
-              ElevatedButton(
-                onPressed: () {
-                  toggleAllSwitches(!isAllSwitchesOn);
-                },
-                child: Text(isAllSwitchesOn ? 'Turn all off' : 'Turn all on'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  _showBottomSheet(context);
-                },
-                child: Text('Open Bottom Sheet'),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.blue,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Thick Ra',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    Switch(
-                      value: isThickRaDetectedInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isThickRaDetectedInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.blue,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.pink,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Qalqalah',
-                      style: TextStyle(
-                        color: Colors.black,
-                      ),
-                    ),
-                    Switch(
-                      value: isQalqalahInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isQalqalahInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.pinkAccent,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.green,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Mad 4/5 Harakat',
-                      style: TextStyle(
-                        color: Colors.black,
-                      ),
-                    ),
-                    Switch(
-                      value: isMadInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isMadInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.green,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.orange,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Mad 2 Harakat',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    Switch(
-                      value: isHarakat2DetectedInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isHarakat2DetectedInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.orange,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
               ),
             ],
           );
