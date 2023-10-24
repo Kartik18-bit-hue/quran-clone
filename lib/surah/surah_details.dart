@@ -8,16 +8,16 @@ import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
+import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
-import 'package:quran_tajweed3/tajwid_list.dart';
 import 'package:share/share.dart';
 
-import '../bookmark/group.dart';
 import '../hive_manager.dart';
 import '../main.dart';
+import '../tajwid_list.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -190,7 +190,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.pink;
       }
     }
-    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2 || currentIndex == 3)) {
+    if ((currentIndex == 0 ||
+        currentIndex == 1 ||
+        currentIndex == 2 ||
+        currentIndex == 3)) {
       if (isHarakat2DetectedInVerse && madAsli2(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli3(verse, currentIndex)) {
@@ -270,62 +273,54 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title: Align(
-            alignment: Alignment.center,
-            child: Container(
-              child: Row(
-                children: [
-                  Text(
-                    widget.surah['name'],
-                    style: const TextStyle(
-                      color: senaryColor, // Set the font color to black
-                      fontWeight:
-                          FontWeight.bold, // Set the font weight to bold
-                    ),
+    return Scaffold(
+      appBar: AppBar(
+        title: Align(
+          alignment: Alignment.center,
+          child: Container(
+            child: Row(
+              children: [
+                Text(
+                  widget.surah['name'],
+                  style: const TextStyle(
+                    color: septenaryColor, // Set the font color to black
+                    fontWeight: FontWeight.bold, // Set the font weight to bold
                   ),
-                  const Spacer(),
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        // Toggle between Malay and English translations
-                        if (currentTranslationLanguage == "ms_MY") {
-                          currentTranslationLanguage = 'en';
-                          MyApp.of(context)!.setLocaleV1(const Locale
-                              .fromSubtags(
-                              languageCode:
-                                  'en')); // Toggle between Malaysian and US flags
-                          currentFlagAsset =
-                              currentFlagAsset = 'assets/images/british.png';
-                        } else {
-                          currentTranslationLanguage = 'ms_MY';
-                          MyApp.of(context)!.setLocaleV1(
-                              const Locale.fromSubtags(languageCode: 'ms_MY'));
-                          currentFlagAsset = 'assets/images/malaysia.png';
-                        }
-                      });
-                    },
-                    child: Image.asset(
-                      currentFlagAsset,
-                      width: 25, // Adjust the width as needed
-                      height: 25, // Adjust the height as needed
-                    ),
+                ),
+                const Spacer(),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      // Toggle between Malay and English translations
+                      if (currentTranslationLanguage == "ms_MY") {
+                        currentTranslationLanguage = 'en';
+                        MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(
+                            languageCode:
+                                'en')); // Toggle between Malaysian and US flags
+                        currentFlagAsset =
+                            currentFlagAsset = 'assets/images/british.png';
+                      } else {
+                        currentTranslationLanguage = 'ms_MY';
+                        MyApp.of(context)!.setLocaleV1(
+                            const Locale.fromSubtags(languageCode: 'ms_MY'));
+                        currentFlagAsset = 'assets/images/malaysia.png';
+                      }
+                    });
+                  },
+                  child: Image.asset(
+                    currentFlagAsset,
+                    width: 25, // Adjust the width as needed
+                    height: 25, // Adjust the height as needed
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-          backgroundColor: primaryColor,
-          iconTheme: const IconThemeData(
-            color:
-                septenaryColor, // Set the color for the icons (back icon and list icon)
           ),
         ),
         backgroundColor: primaryColor,
         iconTheme: const IconThemeData(
-          color: septenaryColor, // Set the color for the icons (back icon and list icon)
+          color:
+              septenaryColor, // Set the color for the icons (back icon and list icon)
         ),
       ),
       endDrawer: Drawer(
@@ -499,7 +494,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         itemCount: verses.length,
         itemBuilder: (BuildContext context, int index) {
           final verse = verses[index];
-          final verseNumber = getArabicVerseNumber(verse['verse']); // Arabic verse number retrieval
+          final verseNumber = getArabicVerseNumber(
+              verse['verse']); // Arabic verse number retrieval
           final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
 
           bool icon = false;
@@ -511,18 +507,22 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           Color qalqalah = Colors.pink;
           Color thickRa = Colors.blue;
           for (int i = 0; i < verseText.length; i++) {
-              if(mad2Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon = true;
-              }
-              if(mad4or5Harakat == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon2 = true;
-              }
-                if(qalqalah == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon3 = true;
-              }
-              if(thickRa == getCharacterColor(verseText[i],verse['text'] as String,i)){
-                icon4 = true;
-              }
+            if (mad2Harakat ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon = true;
+            }
+            if (mad4or5Harakat ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon2 = true;
+            }
+            if (qalqalah ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon3 = true;
+            }
+            if (thickRa ==
+                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              icon4 = true;
+            }
           }
 
           // Create Thick Ra IconButton based on the value of 'icon'
@@ -595,17 +595,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           child: ListView(
             padding: EdgeInsets.zero,
             children: [
-              DrawerHeader(
-                decoration: const BoxDecoration(color: primaryColor),
-                child: Center(
-                  child: Text(
-                    AppLocalizations.of(context)!.tajweed_title,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: septenaryColor,
-                    ),
-                  ),
+              Text(
+                '${verse['verse']}:${widget.surah['aya']}',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
               Row(
@@ -813,169 +807,107 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
               ),
             ],
-          ),
-        ),
-        body: ListView.builder(
-          controller: _scrollController,
-          itemCount: verses.length,
-          itemBuilder: (BuildContext context, int index) {
-            final verse = verses[index];
-            final verseNumber = getArabicVerseNumber(
-                verse['verse']); // Arabic verse number retrieval
-            final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
+          );
 
-            final subtitle = Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '${verse['verse']}:${widget.surah['aya']}',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Row(
-                  children: [
-                    IconButton(
-                      icon: bookmarkStatus[index]
-                          ? const Icon(
-                              Icons.bookmark,
-                              color: Colors.red,
-                            )
-                          : const Icon(
-                              Icons.bookmark,
-                              color: Colors.black,
-                            ),
-                      onPressed: () {
-                        toggleBookmark(index, widget.surah['name'], bookmark);
-                      },
-                    ),
-                    IconButton(
-                      icon: const Icon(
-                        Icons.share,
-                        color: Colors.black,
-                      ),
-                      onPressed: () {
-                        // Determine which translation to include based on the selected language
-                        String translationText =
-                            currentTranslationLanguage == 'ms_MY'
-                                ? translation1![index].text // Use translation1
-                                : translation2![index].text; // Use translation2
-
-                        // Customize the shared text here by formatting it as you desire
-                        final shareText = 'Surah: ${widget.surah['name']}'
-                            ', Ayat: ${verse['verse']}'
-                            '\n${verse['text']}'
-                            '\n$translationText';
-
-                        Share.share(shareText);
-                      },
-                    )
-                  ],
+          return Container(
+            margin: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: primaryColor.withOpacity(
+                      0.5), // Customize the shadow color and opacity
+                  spreadRadius:
+                      5, // Adjust the spread radius to control the shadow size
+                  blurRadius:
+                      7, // Adjust the blur radius to control the blurriness
+                  offset: const Offset(0,
+                      3), // Adjust the offset to control the shadow's position
                 ),
               ],
-            );
-
-            return Container(
-              margin: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: primaryColor.withOpacity(
-                        0.5), // Customize the shadow color and opacity
-                    spreadRadius:
-                        5, // Adjust the spread radius to control the shadow size
-                    blurRadius:
-                        7, // Adjust the blur radius to control the blurriness
-                    offset: const Offset(0,
-                        3), // Adjust the offset to control the shadow's position
-                  ),
-                ],
-                borderRadius: BorderRadius.circular(
-                    10), // Adjust the border radius as needed
-              ),
-              child: Card(
-                elevation:
-                    0, // Set elevation to 0 to remove Card's default shadow
-                color: secondaryColor,
-                margin: const EdgeInsets.all(
-                    6.0), // Set margin to control spacing (0 for no padding)
-                child: ListTile(
-                  title: Row(
-                    children: [
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: RichText(
-                              textAlign: TextAlign.right,
-                              // Add this line to align the entire RichText to the right
-                              text: TextSpan(
-                                style: const TextStyle(
-                                  fontSize: 25,
-                                  fontFamily: 'MeQuran2',
-                                  color: Colors.black,
-                                ),
-                                children: [
-                                  for (int i = 0; i < verseText.length; i++)
-                                    TextSpan(
-                                      text: verseText[i],
-                                      style: TextStyle(
-                                        color: getCharacterColor(
-                                          verseText[i],
-                                          verse['text'] as String,
-                                          i,
-                                        ),
+              borderRadius: BorderRadius.circular(
+                  10), // Adjust the border radius as needed
+            ),
+            child: Card(
+              elevation:
+                  0, // Set elevation to 0 to remove Card's default shadow
+              color: septenaryColor,
+              margin: const EdgeInsets.all(
+                  6.0), // Set margin to control spacing (0 for no padding)
+              child: ListTile(
+                title: Row(
+                  children: [
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: RichText(
+                            textAlign: TextAlign.right,
+                            // Add this line to align the entire RichText to the right
+                            text: TextSpan(
+                              style: const TextStyle(
+                                fontSize: 25,
+                                fontFamily: 'MeQuran2',
+                                color: Colors.black,
+                              ),
+                              children: [
+                                for (int i = 0; i < verseText.length; i++)
+                                  TextSpan(
+                                    text: verseText[i],
+                                    style: TextStyle(
+                                      color: getCharacterColor(
+                                        verseText[i],
+                                        verse['text'] as String,
+                                        i,
                                       ),
                                     ),
-                                ],
-                              ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                  subtitle: Column(
-                    children: [
-                      Align(
-                        alignment: Alignment.center,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: subtitle,
+                    ),
+                  ],
+                ),
+                subtitle: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: subtitle,
+                      ),
+                    ),
+                    if (translation1 != null && translation2 != null)
+                      Container(
+                        padding: const EdgeInsets.all(8.0),
+                        margin: const EdgeInsets.all(8.0),
+                        decoration: BoxDecoration(
+                          color: Colors.grey, // Set the background color
+                          borderRadius:
+                              BorderRadius.circular(9), // Set the corner radius
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              currentTranslationLanguage != 'ms_MY'
+                                  ? translation1![index].text
+                                  : translation2![index].text,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      if (translation1 != null && translation2 != null)
-                        Container(
-                          padding: const EdgeInsets.all(8.0),
-                          margin: const EdgeInsets.all(8.0),
-                          decoration: BoxDecoration(
-                            color: Colors.grey, // Set the background color
-                            borderRadius: BorderRadius.circular(
-                                9), // Set the corner radius
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                currentTranslationLanguage != 'ms_MY'
-                                    ? translation1![index].text
-                                    : translation2![index].text,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
