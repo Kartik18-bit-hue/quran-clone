@@ -4,8 +4,7 @@ import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 // import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
 import 'package:quran_tajweed3/const.dart';
-
-import 'navigation_screen.dart';
+import 'package:quran_tajweed3/surah/surah_list.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -32,10 +31,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           onFinish: () => {
             // box.write('newUser', false),
-            Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const NavigationScreen(index: 0)))
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => SurahListScreen())),
           },
           skipTextButton: Text(
             AppLocalizations.of(context)!.skip,
