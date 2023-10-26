@@ -18,6 +18,11 @@ import 'package:share/share.dart';
 import '../hive_manager.dart';
 import '../main.dart';
 import '../tajwid_list.dart';
+import 'Tajwid_Details/thickRa.dart';
+import 'Tajwid_Details/qalqalah.dart';
+import 'Tajwid_Details/mad2Harakat.dart';
+import 'Tajwid_Details/mad4_5Harakat.dart';
+
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -525,7 +530,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               }
           }
 
-          // Create Thick Ra IconButton based on the value of 'icon'
+          // Create mad2Harakat IconButton based on the value of 'icon'
           IconButton? mad2HarakatIconButton;
           if (iconMad2Harakat) {
             mad2HarakatIconButton = IconButton(
@@ -533,8 +538,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 Icons.circle,
                 color: Colors.orange,
               ),
-              onPressed: () {
-                // Do something when the IconButton is pressed.
+                onPressed: () {
+                mad2HarakatBottomSheet(context);
               },
             );
           }
@@ -547,7 +552,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 color: Colors.green,
               ),
               onPressed: () {
-                // Do something when the IconButton is pressed.
+                mad4_5HarakatBottomSheet(context);
               },
             );
           }
@@ -560,7 +565,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 color: Colors.pink,
               ),
               onPressed: () {
-                // Do something when the IconButton is pressed.
+                qalqalahBottomSheet(context);
               },
             );
           }
@@ -573,7 +578,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 color: Colors.blue,
               ),
               onPressed: () {
-                // Do something when the IconButton is pressed.
+                thickRaBottomSheet(context);
               },
             );
           }
@@ -776,6 +781,50 @@ void _showBottomSheet(BuildContext context) {
     isScrollControlled: true,
     builder: (BuildContext context) {
       return TajwidList();
+    },
+  );
+}
+
+//bottom Sheet
+void mad2HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return mad2Harakat();
+    },
+  );
+}
+
+//bottom Sheet
+void mad4_5HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return mad4_5Harakat();
+    },
+  );
+}
+
+//bottom Sheet
+void qalqalahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return qalqalah();
+    },
+  );
+}
+
+//bottom Sheet
+void thickRaBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return thick_Ra();
     },
   );
 }
