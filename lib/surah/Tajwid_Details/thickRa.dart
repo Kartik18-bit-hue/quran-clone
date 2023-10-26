@@ -77,7 +77,7 @@ class _thick_RaState extends State<thick_Ra> {
         appBar: AppBar(
           backgroundColor: primaryColor,
           title: Text(
-            AppLocalizations.of(context)!.mad2Harakat_title,
+            AppLocalizations.of(context)!.thickRa_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,

@@ -77,7 +77,7 @@ class _qalqalahState extends State<qalqalah> {
         appBar: AppBar(
           backgroundColor: primaryColor,
           title: Text(
-            AppLocalizations.of(context)!.mad2Harakat_title,
+            AppLocalizations.of(context)!.qalqalah_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
