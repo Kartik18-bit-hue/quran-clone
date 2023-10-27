@@ -1,10 +1,12 @@
 import 'dart:convert' show json;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:quran_tajweed3/test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -26,7 +28,101 @@ class _SurahListScreenState extends State<SurahListScreen> {
   @override
   void initState() {
     super.initState();
+    checkFirstTimeUser();
     loadSurahData();
+  }
+
+  Future<void> checkFirstTimeUser() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
+    if (isFirstTimeUser) {
+      _showFirstTimeUserAlertDialog(context);
+      prefs.setBool('isFirstTimeUser', false);
+    }
+  }
+
+  Future<void> _showFirstTimeUserAlertDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Stack(
+          children: [
+            // Blurred background
+            BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+              child: Container(
+                color: Colors.black.withOpacity(0.5),
+              ),
+            ),
+
+            // Centered dialog
+            AlertDialog(
+              title: const Text("Select Your Tajweed Level.",
+                  style: TextStyle(fontSize: 14)),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Beginner level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 8),
+                        Text("Beginner"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Intermediate level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 10),
+                        Text("Intermediate"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.blue, // Change the text color
+                    ),
+                    onPressed: () {
+                      // Handle Advanced level action
+                      Navigator.of(context).pop();
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 12),
+                        Text("Advanced"),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   String currentLanguage = "malay";
