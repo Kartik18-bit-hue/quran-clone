@@ -12,7 +12,7 @@ const septenaryColor = Colors.white; //
 
 // Note Color
 // might change if we add more code
-
+// always put 0xff in small letter
 // Surah List
 // 1. Background Color Line : 96
 // 2. Search Bar Background Line : 118 (fill Color)

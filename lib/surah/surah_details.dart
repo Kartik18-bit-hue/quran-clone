@@ -18,11 +18,10 @@ import 'package:share/share.dart';
 import '../hive_manager.dart';
 import '../main.dart';
 import '../tajwid_list.dart';
-import 'Tajwid_Details/thickRa.dart';
-import 'Tajwid_Details/qalqalah.dart';
 import 'Tajwid_Details/mad2Harakat.dart';
 import 'Tajwid_Details/mad4_5Harakat.dart';
-
+import 'Tajwid_Details/qalqalah.dart';
+import 'Tajwid_Details/thickRa.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -510,12 +509,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
-              ElevatedButton(
-                onPressed: () {
-                  _showBottomSheet(context);
-                },
-                child: const Text('VALUE NOTA'),
-              ),
             ],
           ),
         ),
@@ -528,157 +521,159 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 verse['verse']); // Arabic verse number retrieval
             final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
 
-          bool iconMad2Harakat = false;
-          bool iconMad4or5Harakat = false;
-          bool iconQalqalah = false;
-          bool iconThickRa = false;
-          Color mad2Harakat = Colors.orange;
-          Color mad4or5Harakat = Colors.green;
-          Color qalqalah = Colors.pink;
-          Color thickRa = Colors.blue;
-          for (int i = 0; i < verseText.length; i++) {
+            bool iconMad2Harakat = false;
+            bool iconMad4or5Harakat = false;
+            bool iconQalqalah = false;
+            bool iconThickRa = false;
+            Color mad2Harakat = Colors.orange;
+            Color mad4or5Harakat = Colors.green;
+            Color qalqalah = Colors.pink;
+            Color thickRa = Colors.blue;
+            for (int i = 0; i < verseText.length; i++) {
               if (mad2Harakat ==
-                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad2Harakat = true;
               }
               if (mad4or5Harakat ==
-                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad4or5Harakat = true;
               }
-                if (qalqalah ==
-                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+              if (qalqalah ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconQalqalah = true;
               }
               if (thickRa ==
-                getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
               }
-          }
+            }
 
-          // Create mad2Harakat IconButton based on the value of 'icon'
-          IconButton? mad2HarakatIconButton;
-          if (iconMad2Harakat) {
-            mad2HarakatIconButton = IconButton(
-              icon: const Icon(
-                Icons.circle,
-                color: Colors.orange,
-              ),
-                onPressed: () {
-                mad2HarakatBottomSheet(context);
-              },
-            );
-          }
-
-          IconButton? mad4or5HarakatIconButton;
-          if (iconMad4or5Harakat) {
-            mad4or5HarakatIconButton = IconButton(
-              icon: const Icon(
-                Icons.circle,
-                color: Colors.green,
-              ),
-              onPressed: () {
-                mad4_5HarakatBottomSheet(context);
-              },
-            );
-          }
-
-          IconButton? qalqalahIconButton;
-          if (iconQalqalah) {
-            qalqalahIconButton = IconButton(
-              icon: const Icon(
-                Icons.circle,
-                color: Colors.pink,
-              ),
-              onPressed: () {
-                qalqalahBottomSheet(context);
-              },
-            );
-          }
-
-          IconButton? thickRaIconButton;
-          if (iconThickRa) {
-            thickRaIconButton = IconButton(
-              icon: const Icon(
-                Icons.circle,
-                color: Colors.blue,
-              ),
-              onPressed: () {
-                thickRaBottomSheet(context);
-              },
-            );
-          }
-
-          final subtitle = Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '${verse['verse']}:${widget.surah['aya']}',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
+            // Create mad2Harakat IconButton based on the value of 'icon'
+            IconButton? mad2HarakatIconButton;
+            if (iconMad2Harakat) {
+              mad2HarakatIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.orange,
                 ),
-              ),
-              Row(
-                children: [
-                  mad2HarakatIconButton ?? const SizedBox(), // Display the IconButton if not null
-                  mad4or5HarakatIconButton ?? const SizedBox(),
-                  qalqalahIconButton ?? const SizedBox(),
-                  thickRaIconButton ?? const SizedBox(),
+                onPressed: () {
+                  mad2HarakatBottomSheet(context);
+                },
+              );
+            }
 
-                  PopupMenuButton<int>(
-                    icon: const Icon(
-                      Icons.more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
-                      color: Colors.black,
-                    ),
-                    onSelected: (int choice) {
-                      if (choice == 0) {
-                        toggleBookmark(index, widget.surah['name'], bookmark);
-                      } else if (choice == 1) {
-                        String translationText =
-                            currentTranslationLanguage == 'ms_MY'
-                                ? translation1![index].text
-                                : translation2![index].text;
-                        final shareText = 'Surah: ${widget.surah['name']}'
-                            ', Ayat: ${verse['verse']}'
-                            '\n${verse['text']}'
-                            '\n$translationText';
-                        Share.share(shareText);
-                      }
-                    },
-                    itemBuilder: (BuildContext context) {
-                      return [
-                        PopupMenuItem<int>(
-                          value: 0,
-                          child: ListTile(
-                            leading: bookmarkStatus[index]
-                                ? const Icon(
-                                    Icons.bookmark,
-                                    color: Colors.red,
-                                  )
-                                : const Icon(
-                                    Icons.bookmark,
-                                    color: Colors.black,
-                                  ),
-                            title: const Text('Bookmark'),
-                          ),
-                        ),
-                        const PopupMenuItem<int>(
-                          value: 1,
-                          child: ListTile(
-                            leading: Icon(
-                              Icons.share,
-                              color: Colors.black,
+            IconButton? mad4or5HarakatIconButton;
+            if (iconMad4or5Harakat) {
+              mad4or5HarakatIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.green,
+                ),
+                onPressed: () {
+                  mad4_5HarakatBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? qalqalahIconButton;
+            if (iconQalqalah) {
+              qalqalahIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.pink,
+                ),
+                onPressed: () {
+                  qalqalahBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? thickRaIconButton;
+            if (iconThickRa) {
+              thickRaIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.blue,
+                ),
+                onPressed: () {
+                  thickRaBottomSheet(context);
+                },
+              );
+            }
+
+            final subtitle = Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${verse['verse']}:${widget.surah['aya']}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Row(
+                  children: [
+                    mad2HarakatIconButton ??
+                        const SizedBox(), // Display the IconButton if not null
+                    mad4or5HarakatIconButton ?? const SizedBox(),
+                    qalqalahIconButton ?? const SizedBox(),
+                    thickRaIconButton ?? const SizedBox(),
+
+                    PopupMenuButton<int>(
+                      icon: const Icon(
+                        Icons
+                            .more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
+                        color: Colors.black,
+                      ),
+                      onSelected: (int choice) {
+                        if (choice == 0) {
+                          toggleBookmark(index, widget.surah['name'], bookmark);
+                        } else if (choice == 1) {
+                          String translationText =
+                              currentTranslationLanguage == 'ms_MY'
+                                  ? translation1![index].text
+                                  : translation2![index].text;
+                          final shareText = 'Surah: ${widget.surah['name']}'
+                              ', Ayat: ${verse['verse']}'
+                              '\n${verse['text']}'
+                              '\n$translationText';
+                          Share.share(shareText);
+                        }
+                      },
+                      itemBuilder: (BuildContext context) {
+                        return [
+                          PopupMenuItem<int>(
+                            value: 0,
+                            child: ListTile(
+                              leading: bookmarkStatus[index]
+                                  ? const Icon(
+                                      Icons.bookmark,
+                                      color: Colors.red,
+                                    )
+                                  : const Icon(
+                                      Icons.bookmark,
+                                      color: Colors.black,
+                                    ),
+                              title: const Text('Bookmark'),
                             ),
-                            title: Text('Share'),
                           ),
-                        ),
-                      ];
-                    },
-                  )
-                ],
-              ),
-            ],
-          );
+                          const PopupMenuItem<int>(
+                            value: 1,
+                            child: ListTile(
+                              leading: Icon(
+                                Icons.share,
+                                color: Colors.black,
+                              ),
+                              title: Text('Share'),
+                            ),
+                          ),
+                        ];
+                      },
+                    )
+                  ],
+                ),
+              ],
+            );
 
             return Container(
               margin: const EdgeInsets.all(8),
@@ -798,17 +793,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           .toList();
     });
   }
-}
-
-//bottom Sheet
-void _showBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    builder: (BuildContext context) {
-      return TajwidList();
-    },
-  );
 }
 
 //bottom Sheet
