@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 const primaryColor = Color(0xff9c6644); //BackgroundColor: Light Brown
 const secondaryColor = Colors.white; //  Card Color list of surah
-const tertiaryColor = Colors.white; // Search Bar : Dark Brown
+const tertiaryColor = Colors.white; // Search Bar
 const quaternaryColor = Colors.blue; //
 const quinaryColor = Color(0XFF191919); //
 const senaryColor = Colors.black; //    Text color

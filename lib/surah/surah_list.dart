@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:quran_tajweed3/test.dart';
 import 'package:string_similarity/string_similarity.dart';
 
 import '../const.dart';
@@ -98,11 +99,23 @@ class _SurahListScreenState extends State<SurahListScreen> {
           elevation: 0,
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
-          title: const Text(
-            "QURAN",
-            textAlign: TextAlign.start,
-            style: TextStyle(
-                color: senaryColor, fontSize: 30, fontWeight: FontWeight.bold),
+          title: GestureDetector(
+            onTap: () {
+              debugPrint;
+              Navigator.push(
+                // kalau guna navigator push die akan auto generate back button
+                context,
+                MaterialPageRoute(builder: (context) => NavRailExample()),
+              );
+            },
+            child: const Text(
+              "QURAN",
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  color: senaryColor,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold),
+            ),
           ),
         ),
         body: Column(
