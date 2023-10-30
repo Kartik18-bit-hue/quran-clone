@@ -99,7 +99,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                       ? Center(
                           child: Text(
                             AppLocalizations.of(context)!.no_bookmarked_verse,
-                            style: TextStyle(color: Colors.white, fontSize: 18),
+                            style: TextStyle(color: senaryColor, fontSize: 18),
                           ),
                         )
                       : ListView.builder(
