@@ -56,19 +56,6 @@ class _thick_RaState extends State<thick_Ra> {
     );
   }
 
-  void showOverlay(Map<String, dynamic> data) {
-    setState(() {
-      isOverlayVisible = true;
-      selectedSurahData = data;
-    });
-  }
-
-  void hideOverlay() {
-    setState(() {
-      isOverlayVisible = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -89,7 +76,8 @@ class _thick_RaState extends State<thick_Ra> {
           children: [
             // Add Opacity widget here to control background opacity
             Opacity(
-              opacity: isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
+              opacity:
+                  isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: GridView.builder(
@@ -99,20 +87,17 @@ class _thick_RaState extends State<thick_Ra> {
                   ),
                   itemCount: surahData.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return InkWell(
-                      onTap: () => showOverlay(surahData[index]),
-                      child: Card(
-                        elevation: 10,
-                        color: secondaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(27),
-                        ),
-                        child: Center(
-                          child: AutoSizeText(
-                            surahData[index]['name'],
-                            style: textStyle,
-                            textAlign: TextAlign.center,
-                          ),
+                    return Card(
+                      elevation: 10,
+                      color: secondaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(27),
+                      ),
+                      child: Center(
+                        child: AutoSizeText(
+                          surahData[index]['name'],
+                          style: textStyle,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     );
@@ -165,10 +150,6 @@ class _thick_RaState extends State<thick_Ra> {
                         style: textStyle,
                       ),
                       const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: hideOverlay,
-                        child: Text(AppLocalizations.of(context)!.close),
-                      ),
                     ],
                   ),
                 ),

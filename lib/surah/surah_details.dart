@@ -340,9 +340,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   child: Text(
                     AppLocalizations.of(context)!.tajweed_title,
                     style: const TextStyle(
-                      fontSize: 24,
+                      color: senaryColor,
+                      fontSize: 30,
                       fontWeight: FontWeight.bold,
-                      color: septenaryColor,
                     ),
                   ),
                 ),
@@ -796,23 +796,22 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 }
 
 //bottom Sheet
-void mad2HarakatBottomSheet(BuildContext context) {
+void thickRaBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
-    isScrollControlled: true,
+    isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return mad2Harakat();
-    },
-  );
-}
-
-//bottom Sheet
-void mad4_5HarakatBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    builder: (BuildContext context) {
-      return mad4_5Harakat();
+      return ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              2, // Set half of the screen height
+          child: thick_Ra(),
+        ),
+      );
     },
   );
 }
@@ -821,20 +820,41 @@ void mad4_5HarakatBottomSheet(BuildContext context) {
 void qalqalahBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
-    isScrollControlled: true,
+    isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return qalqalah();
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: qalqalah(),
+      );
     },
   );
 }
 
-//bottom Sheet
-void thickRaBottomSheet(BuildContext context) {
+void mad4_5HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
-    isScrollControlled: true,
+    isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return thick_Ra();
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: mad4_5Harakat(),
+      );
+    },
+  );
+}
+
+void mad2HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: mad2Harakat(),
+      );
     },
   );
 }

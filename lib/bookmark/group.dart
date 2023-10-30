@@ -79,8 +79,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
             title: Text(
               AppLocalizations.of(context)!.bookmark,
               style: TextStyle(
+                color: senaryColor,
                 fontSize: 30,
-                color: septenaryColor,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),

@@ -75,8 +75,9 @@ class _TajwidListState extends State<TajwidList> {
             AppLocalizations.of(context)!.tajwid_list_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
-              color: Colors.black,
+              color: senaryColor,
               fontSize: 30,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ),
