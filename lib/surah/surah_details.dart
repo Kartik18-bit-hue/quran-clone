@@ -361,13 +361,13 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(0.0),
-                          side: BorderSide(color: Colors.black),
+                          side: const BorderSide(color: Colors.black),
                         ),
                       ),
                       backgroundColor:
                           MaterialStateProperty.all<Color>(Colors.white),
                     ),
-                    child: Text(
+                    child: const Text(
                       'NOTA TAJWID',
                       style: TextStyle(color: Colors.black),
                     ),
@@ -377,20 +377,20 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => GroupBookmark()),
+                            builder: (context) => const GroupBookmark()),
                       );
                     },
                     style: ButtonStyle(
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(0.0),
-                          side: BorderSide(color: Colors.black),
+                          side: const BorderSide(color: Colors.black),
                         ),
                       ),
                       backgroundColor:
                           MaterialStateProperty.all<Color>(Colors.white),
                     ),
-                    child: Text(
+                    child: const Text(
                       'Bookmark page',
                       style: TextStyle(color: Colors.black),
                     ),
@@ -802,7 +802,7 @@ void thickRaBottomSheet(BuildContext context) {
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
       return ClipRRect(
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
