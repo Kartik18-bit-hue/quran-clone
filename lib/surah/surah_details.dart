@@ -17,7 +17,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
-import 'Tajwid_Function/idgham_bilaghunnah.dart';
+import 'Tajwid_Function/idgham.dart';
 import 'Tajwid_Function/ikhfa_hakiki.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
