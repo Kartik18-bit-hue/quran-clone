@@ -159,9 +159,16 @@
       "english": "Whenever a (ر) has a fathah it will be read thick.",
       "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
       "harakat": "-"
-    }
-  
-  
-  
-  ]
+    },
+  {
+    "id": 24,
+    "name": " (ر)Nipis Ra",
+    "english": "Ra sukun, before the letter  a (ر) has a fathah it will be read thick.",
+    "malay":". Ra sukun, sebelumnya huruf berbaris kasrah, selepasnya bukan huruf isti’la’.",
+    "harakat": "-"
+  }
+
+
+
+]
   
