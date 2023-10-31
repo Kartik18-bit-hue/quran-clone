@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../const.dart';
 
-class thick_Ra extends StatefulWidget {
+class thick_Ra  extends StatefulWidget {
   @override
   _thick_RaState createState() => _thick_RaState();
 }
@@ -33,10 +33,10 @@ class _thick_RaState extends State<thick_Ra> {
 
   Future<void> loadSurahData() async {
     final jsonString =
-        await rootBundle.loadString('assets/json/tajwid_list2.json');
+    await rootBundle.loadString('assets/json/tajwid_list2.json');
     final List<dynamic> jsonData = json.decode(jsonString);
 
-    // Filter the list to include only the desired IDs (2, 14, 15, and 20)
+    // Filter the list to include only the desired IDs
     final desiredIds = [23,24];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
@@ -54,6 +54,19 @@ class _thick_RaState extends State<thick_Ra> {
       desc: 'Get explanation text based on the selected language.',
       locale: Localizations.localeOf(context).toString(),
     );
+  }
+
+  void showOverlay(Map<String, dynamic> data) {
+    setState(() {
+      isOverlayVisible = true;
+      selectedSurahData = data;
+    });
+  }
+
+  void hideOverlay() {
+    setState(() {
+      isOverlayVisible = false;
+    });
   }
 
   @override
@@ -77,27 +90,30 @@ class _thick_RaState extends State<thick_Ra> {
             // Add Opacity widget here to control background opacity
             Opacity(
               opacity:
-                  isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
+              isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount:
-                        2, // Change this to control the number of columns
+                    2, // Change this to control the number of columns
                   ),
                   itemCount: surahData.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return Card(
-                      elevation: 10,
-                      color: secondaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(27),
-                      ),
-                      child: Center(
-                        child: AutoSizeText(
-                          surahData[index]['name'],
-                          style: textStyle,
-                          textAlign: TextAlign.center,
+                    return InkWell(
+                      onTap: () => showOverlay(surahData[index]),
+                      child: Card(
+                        elevation: 10,
+                        color: secondaryColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(27),
+                        ),
+                        child: Center(
+                          child: AutoSizeText(
+                            surahData[index]['name'],
+                            style: textStyle,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
                     );
@@ -130,7 +146,7 @@ class _thick_RaState extends State<thick_Ra> {
                           children: [
                             TextSpan(
                                 text:
-                                    AppLocalizations.of(context)!.explaination,
+                                AppLocalizations.of(context)!.explaination,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold)),
                             TextSpan(
@@ -150,6 +166,10 @@ class _thick_RaState extends State<thick_Ra> {
                         style: textStyle,
                       ),
                       const SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: hideOverlay,
+                        child: Text(AppLocalizations.of(context)!.close),
+                      ),
                     ],
                   ),
                 ),

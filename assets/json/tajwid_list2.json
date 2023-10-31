@@ -155,14 +155,14 @@
     },
     {
       "id": 23,
-      "name": "Thick Ra (ر)",
+      "name": "Tafkhim (ر)",
       "english": "Whenever a (ر) has a fathah it will be read thick.",
       "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
       "harakat": "-"
     },
   {
     "id": 24,
-    "name": " (ر)Nipis Ra",
+    "name": " (ر)Tarqiq",
     "english": "Ra sukun, before the letter line up kasrah , after it is not an istila letter.",
     "malay":". Ra sukun, sebelumnya huruf berbaris kasrah, selepasnya bukan huruf isti’la’.",
     "harakat": "-"
