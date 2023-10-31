@@ -42,11 +42,13 @@ class GroupBookmarkState extends State<GroupBookmark> {
     // Find the matching surah data based on its name
     final matchingSurah = surahData.firstWhere(
       (surah) => surah['name'] == surahName,
-      orElse: () =>
-          {'name': '', 'verses': []}, // Return an empty map as a placeholder
+      orElse: () => {'name': '', 'verses': [], 'id': -1}, // Add 'id' field
     );
 
     if (matchingSurah['name'].isNotEmpty) {
+      final surahId = matchingSurah['id']; // Extract surahId from JSON data
+
+      // Navigate to SurahDetailsScreen with surahId
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -54,7 +56,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
             surah: matchingSurah, // Pass the entire Surah data
             verseIndex: bookmarkedVerse.verse,
             surahIndex: bookmarkedVerse.suraId,
-            surahId: 1, // Corrected
+            surahId: surahId, // Pass the extracted surahId
           ),
         ),
       );
