@@ -417,7 +417,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Thick Ra',
+                      'Tafkhim & Tarqiq  ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
