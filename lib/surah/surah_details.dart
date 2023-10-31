@@ -257,6 +257,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madBadal(verse, currentIndex)) {
         return Colors.orange;
+
+      }else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
+        return Colors.blue;
       }
     }
 
@@ -414,7 +417,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Thick Ra',
+                      'Tafkhim & Tarqiq  ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
