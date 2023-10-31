@@ -825,38 +825,58 @@ void qalqalahBottomSheet(BuildContext context) {
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: qalqalah(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.2, // Set half of the screen height
+          child: qalqalah(),
+        ),
       );
     },
   );
 }
 
+//bottom Sheet
 void mad4_5HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: mad4_5Harakat(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad4_5Harakat(),
+        ),
       );
     },
   );
 }
 
+//bottom Sheet
 void mad2HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: mad2Harakat(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height / 
+              1.5, // Set half of the screen height
+          child: mad2Harakat(),
+        ),
       );
     },
   );

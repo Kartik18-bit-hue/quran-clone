@@ -37,7 +37,7 @@ class _thick_RaState extends State<thick_Ra> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs
-    final desiredIds = [23,24];
+    final desiredIds = [22,23];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
