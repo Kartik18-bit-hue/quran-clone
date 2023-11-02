@@ -1,3 +1,5 @@
+
+
 [
     {
       "id": 1,
@@ -148,20 +150,64 @@
     },
     {
       "id": 22,
-      "name": "Qalqalah",
-      "english": "Qalqalah literally means shaking. The letters of qalqalah are  (ق ط ب ج د).  Whenever these letters are sakin, it will be read with a shaking or a bounce.",
-      "malay":"Qalqalah secara harfiah bermaksud gemetar. Huruf-huruf qalqalah adalah (ق ط ب ج د). Apabila huruf-huruf ini berada dalam keadaan sakin, ia akan dibaca dengan gemetar atau terkejut.",
+      "name": "Tafkhim (ر)",
+      "english": "Whenever a (ر) has a fathah it will be read thick.",
+      "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
       "harakat": "-"
     },
     {
       "id": 23,
-      "name": "Thick Ra (ر)",
-      "english": "Whenever a (ر) has a fathah it will be read thick.",
-      "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
+      "name": " (ر)Tarqiq",
+      "english": "Ra sukun, before the letter line up kasrah , after it is not an istila letter.",
+      "malay":"Ra sukun, sebelumnya huruf berbaris kasrah, selepasnya bukan huruf isti’la’.",
       "harakat": "-"
+    },
+
+    {
+      "id": 24,
+      "name": "Qalqalah Sughra",
+      "english": "Sughra means small, referring to the smallest or lowest tone. It occurs when a letter with a qalqalah (ق ط ب ج د) sign (a diacritical mark indicating a slight bounce or vibration) is located in the middle of a word or in the middle of a reading.",
+      "malay": "Sughra bermaksud kecil, merujuk kepada lantunan yang paling kecil atau rendah. Ia terjadi apabila huruf qalqalah (ق ط ب ج د) bertanda sukun berada di pertengahan kalimah, atau berada di pertengahan bacaan.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahSughra.png",
+        "width": 140,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-ALAQ (96) : 10"
+
+    },
+    
+    {
+      "id": 25,
+      "name": "Qalqalah Kubra",
+      "english": "The term Kubra means big or large, referring to a powerful but moderate intonation. It occurs when prolonging the recitation on a letter with qalqalah (ق ط ب ج د) at the end of a word, and that letter is not marked with a shaddah. The sukun (pausing) on the letter with qalqalah in this case is a sukun 'aridh (coming sukun) due to stopping (waqf) on it.",
+      "malay":"Kubra bermaksud besar, merujuk kepada lantunan yang sederhana kuat. Ia terjadi apabila mewaqafkan bacaan pada huruf qalqalah (ق ط ب ج د) yang berada dihujung kalimah, dan huruf tersebut tidak bertanda syaddah. Sukun pada huruf qalqalah di sini merupakan sukun yang ‘aridh (mendatang) disebabkan waqaf padanya.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahKubra.png",
+        "width": 200,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-FALAQ (113) : 1"
+
+
+    },
+
+    {
+      "id": 26,
+      "name": "Qalqalah Akhbar",
+      "english": "Akbar means the largest, referring to the most powerful or intense enunciation. It occurs when stopping the recitation on a letter of qalqalah (ق ط ب ج د) at the end of a word, and the letter has a **syaddah** mark. The **sukun** (stop) on the **qalqalah** letter in this case is a **sukun 'aridh** (coming to a stop) due to stopping on it.",
+      "malay":"Akbar bermaksud paling besar, merujuk kepada lantunan yang paling kuat. Ia berlaku apabila mewaqafkan bacaan pada huruf qalqalah (ق ط ب ج د) yang berada di hujung kalimah, dan huruf tersebut bertanda syaddah. Sukun pada huruf qalqalah di sini merupakan sukun yang ‘aridh (mendatang) disebabkan waqaf padanya.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahAkhbar.png",
+        "width": 230,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-MASAD (111) : 1"
+
     }
-  
-  
-  
-  ]
+
+]
   

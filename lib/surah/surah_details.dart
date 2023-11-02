@@ -257,6 +257,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madBadal(verse, currentIndex)) {
         return Colors.orange;
+
+      }else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
+        return Colors.blue;
       }
     }
 
@@ -361,13 +364,13 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(0.0),
-                          side: BorderSide(color: Colors.black),
+                          side: const BorderSide(color: Colors.black),
                         ),
                       ),
                       backgroundColor:
                           MaterialStateProperty.all<Color>(Colors.white),
                     ),
-                    child: Text(
+                    child: const Text(
                       'NOTA TAJWID',
                       style: TextStyle(color: Colors.black),
                     ),
@@ -377,20 +380,20 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => GroupBookmark()),
+                            builder: (context) => const GroupBookmark()),
                       );
                     },
                     style: ButtonStyle(
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(0.0),
-                          side: BorderSide(color: Colors.black),
+                          side: const BorderSide(color: Colors.black),
                         ),
                       ),
                       backgroundColor:
                           MaterialStateProperty.all<Color>(Colors.white),
                     ),
-                    child: Text(
+                    child: const Text(
                       'Bookmark page',
                       style: TextStyle(color: Colors.black),
                     ),
@@ -414,7 +417,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Thick Ra',
+                      'Tafkhim & Tarqiq  ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
@@ -802,7 +805,7 @@ void thickRaBottomSheet(BuildContext context) {
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
       return ClipRRect(
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
@@ -822,38 +825,58 @@ void qalqalahBottomSheet(BuildContext context) {
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: qalqalah(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.2, // Set half of the screen height
+          child: qalqalah(),
+        ),
       );
     },
   );
 }
 
+//bottom Sheet
 void mad4_5HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: mad4_5Harakat(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad4_5Harakat(),
+        ),
       );
     },
   );
 }
 
+//bottom Sheet
 void mad2HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
     builder: (BuildContext context) {
-      return Container(
-        height: MediaQuery.of(context).size.height /
-            2, // Set half of the screen height
-        child: mad2Harakat(),
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height / 
+              1.5, // Set half of the screen height
+          child: mad2Harakat(),
+        ),
       );
     },
   );
