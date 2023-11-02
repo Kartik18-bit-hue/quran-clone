@@ -7,9 +7,8 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
+import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
-import 'package:quran_tajweed3/navigation_screen.dart';
-
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -17,8 +16,12 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
-import 'Tajwid_Function/idgham.dart';
-import 'Tajwid_Function/ikhfa_hakiki.dart';
+import '../main.dart';
+import '../tajwid_list.dart';
+import 'Tajwid_Details/mad2Harakat.dart';
+import 'Tajwid_Details/mad4_5Harakat.dart';
+import 'Tajwid_Details/qalqalah.dart';
+import 'Tajwid_Details/thickRa.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -47,13 +50,23 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
-  bool isHarakat2DetectedInVerse = false;
-  bool isIdghamDetectedInVerse = false;
-  bool isIkhfaDetectedInVerse = false;
+  bool isHarakat2DetectedInVerse = false; //Tajwid Function
+
+  bool isAllSwitchesOn = false; //all Tajwid Function
+
+  void toggleAllSwitches(bool value) {
+    setState(() {
+      isAllSwitchesOn = value;
+      isThickRaDetectedInVerse = value;
+      isQalqalahInVerse = value;
+      isMadInVerse = value;
+      isHarakat2DetectedInVerse = value;
+    });
+  }
 
   // Add a variable to track the current translation language
-  String currentTranslationLanguage = 'English';
-  String currentFlagAsset = 'assets/images/malaysia.png';
+  late String currentTranslationLanguage;
+  late String currentFlagAsset;
 
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
@@ -97,6 +110,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    currentTranslationLanguage = MyApp.of(context)!.getLocale().languageCode;
+    print(currentTranslationLanguage);
+    if (currentTranslationLanguage == "ms_MY") {
+      setState(() {});
+      currentFlagAsset = 'assets/images/malaysia.png';
+    } else {
+      setState(() {});
+      currentFlagAsset = 'assets/images/british.png';
+    }
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       updateTranslation();
     });
@@ -164,27 +187,27 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
   Color getCharacterColor(
       String currentCharacter, String verse, int currentIndex) {
-    // Ensure that currentIndex is within valid bounds.
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
-      // Get the current character, the character before, and the next character.
-      String currentChar = verse[currentIndex];
-      String beforeChar = verse[currentIndex - 1];
-      String nextChar = verse[currentIndex + 1];
-
-      if (isThickRaDetectedInVerse &&
-          isThickRaCharacter(currentChar, nextChar, beforeChar)) {
+      if (isThickRaDetectedInVerse && thickRa(verse, currentIndex)) {
         return Colors.blue;
-      } else if (isQalqalahInVerse &&
-          qalqalahSughra(
-              currentChar, beforeChar, nextChar, currentIndex, verse)) {
+      } else if (isQalqalahInVerse && qalqalahSughra(verse, currentIndex)) {
         return Colors.pink;
       }
     }
-
-    if ((currentIndex == 0 || currentIndex == 1 || currentIndex == 2)) {
-      if (isHarakat2DetectedInVerse && madAsli2(currentIndex, verse)) {
+    if ((currentIndex == 0 ||
+        currentIndex == 1 ||
+        currentIndex == 2 ||
+        currentIndex == 3)) {
+      if (isHarakat2DetectedInVerse && madAsli2(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isIkhfaDetectedInVerse && ikhfaHakiki2(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli3(verse, currentIndex)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse &&
+          madSilahQasirah2(verse, currentIndex)) {
+        return Colors.orange;
+      } else if (isMadInVerse && madWajibMuttasil4(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && madWajibMuttasil5(verse, currentIndex)) {
         return Colors.green;
       }
     }
@@ -194,29 +217,23 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         (currentIndex == verse.length - 3) ||
         (currentIndex == verse.length - 4) ||
         (currentIndex == verse.length - 5)) {
-      if (isQalqalahInVerse && qalqalahKubra(currentIndex, verse)) {
+      if (isQalqalahInVerse && qalqalahKubra(verse, currentIndex)) {
         return Colors.pink;
-      } else if (isQalqalahInVerse && qalqalahAkbar(currentIndex, verse)) {
+      } else if (isQalqalahInVerse && qalqalahAkbar(verse, currentIndex)) {
         return Colors.pink;
       } else if (isHarakat2DetectedInVerse &&
-          madAridhLissukun(currentIndex, verse)) {
+          madAridhLissukun(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madLin(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli2(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli3(currentIndex, verse)) {
+      } else if (isHarakat2DetectedInVerse && madAsli5(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isIkhfaDetectedInVerse && ikhfaHakiki2(currentIndex, verse)) {
-        return Colors.green;
-      }
-    }
-
-    if (currentIndex >= 1 && currentIndex < verse.length - 2) {
-      if (isIkhfaDetectedInVerse && ikhfaHakiki3(verse, currentIndex)) {
-        return Colors.green;
+      } else if (isHarakat2DetectedInVerse && madAsli6(verse, currentIndex)) {
+        return Colors.orange;
       }
     }
 
@@ -229,8 +246,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil2(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && madWajibMuttasil2(verse, currentIndex)) {
-        return Colors.green;
       } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madJaizMunfasil3(verse, currentIndex)) {
@@ -239,14 +254,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isHarakat2DetectedInVerse &&
           madSilahQasirah(verse, currentIndex)) {
-        return Colors.green;
-      } else if (isHarakat2DetectedInVerse &&
-          madSilahQasirah(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madBadal(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isIkhfaDetectedInVerse && ikhfaHakiki(verse, currentIndex)) {
-        return Colors.green;
       }
     }
 
@@ -257,8 +267,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
         return Colors.green;
-      } else if (isIdghamDetectedInVerse &&
-          idghamBilaghunnah(verse, currentIndex)) {
+      } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
       }
     }
@@ -268,404 +277,504 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Align(
-          alignment: Alignment.center,
-          child: Container(
-            child: Row(
-              children: [
-                Text(
-                  widget.surah['name'],
-                  style: const TextStyle(
-                    color: septenaryColor, // Set the font color to black
-                    fontWeight: FontWeight.bold, // Set the font weight to bold
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Align(
+            alignment: Alignment.center,
+            child: Container(
+              child: Row(
+                children: [
+                  Text(
+                    widget.surah['name'],
+                    style: const TextStyle(
+                      color: septenaryColor, // Set the font color to black
+                      fontWeight:
+                          FontWeight.bold, // Set the font weight to bold
+                    ),
                   ),
-                ),
-                Spacer(),
-                GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      // Toggle between Malay and English translations
-
-                      currentTranslationLanguage =
-                          currentTranslationLanguage == 'Malay'
-                              ? 'English'
-                              : 'Malay';
-
-                      // Toggle between Malaysian and US flags
-                      currentFlagAsset =
-                          currentFlagAsset == 'assets/images/malaysia.png'
-                              ? 'assets/images/british.png'
-                              : 'assets/images/malaysia.png';
-                    });
-                  },
-                  child: Image.asset(
-                    currentFlagAsset,
-                    width: 25, // Adjust the width as needed
-                    height: 25, // Adjust the height as needed
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        // Toggle between Malay and English translations
+                        if (currentTranslationLanguage == "ms_MY") {
+                          currentTranslationLanguage = 'en';
+                          MyApp.of(context)!.setLocaleV1(const Locale
+                              .fromSubtags(
+                              languageCode:
+                                  'en')); // Toggle between Malaysian and US flags
+                          currentFlagAsset =
+                              currentFlagAsset = 'assets/images/british.png';
+                        } else {
+                          currentTranslationLanguage = 'ms_MY';
+                          MyApp.of(context)!.setLocaleV1(
+                              const Locale.fromSubtags(languageCode: 'ms_MY'));
+                          currentFlagAsset = 'assets/images/malaysia.png';
+                        }
+                      });
+                    },
+                    child: Image.asset(
+                      currentFlagAsset,
+                      width: 25, // Adjust the width as needed
+                      height: 25, // Adjust the height as needed
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
+          backgroundColor: primaryColor,
+          iconTheme: const IconThemeData(
+            color:
+                septenaryColor, // Set the color for the icons (back icon and list icon)
+          ),
         ),
-        backgroundColor: primaryColor,
-        iconTheme: const IconThemeData(
-          color:
-              septenaryColor, // Set the color for the icons (back icon and list icon)
-        ),
-      ),
-      endDrawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(color: primaryColor),
-              child: Center(
-                child: Text(
-                  AppLocalizations.of(context)!.tajweed_title,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: septenaryColor,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const NavigationScreen(index: 0),
-                    ),
-                  );
-                },
-                child: Text(AppLocalizations.of(context)!.surah_list_hb),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.bookmarks),
-              title: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const NavigationScreen(index: 1),
-                    ),
-                  );
-                },
-                child: Text(
-                  AppLocalizations.of(context)!.bookmark_page_hb,
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.blue,
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isThickRaDetectedInVerse = !isThickRaDetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isThickRaDetectedInVerse ? 'ThickRa ON' : 'ThickRa OFF',
-                  style: TextStyle(
-                    color: isThickRaDetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isThickRaDetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.green,
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isIdghamDetectedInVerse = !isIdghamDetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isIdghamDetectedInVerse
-                      ? 'IdghamBilaghunnah ON'
-                      : 'IdghamBilaghunnah OFF',
-                  style: TextStyle(
-                    color: isIdghamDetectedInVerse ? Colors.green : Colors
-                        .red,
-                    decoration: isIdghamDetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.green,
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isIkhfaDetectedInVerse = !isIkhfaDetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isIkhfaDetectedInVerse
-                      ? 'IkhfaHakiki ON'
-                      : ' IkhfaHakiki OFF',
-                  style: TextStyle(
-                    color: isIkhfaDetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isIkhfaDetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.pink,
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isQalqalahInVerse = !isQalqalahInVerse;
-                  });
-                },
-                child: Text(
-                  isQalqalahInVerse ? 'Qalqalah ON' : 'Qalqalah OFF',
-                  style: TextStyle(
-                    color: isQalqalahInVerse ? Colors.green : Colors.red,
-                    decoration: isQalqalahInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.green,
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isMadInVerse = !isMadInVerse;
-                  });
-                },
-                child: Text(
-                  isMadInVerse ? 'Mad 4/5 Harakat ON' : 'Mad 4/5 Harakat OFF',
-                  style: TextStyle(
-                    color: isMadInVerse ? Colors.green : Colors.red,
-                    decoration: isMadInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.bookmarks,
-                color: Colors.orange, // Set the color to orange
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isHarakat2DetectedInVerse = !isHarakat2DetectedInVerse;
-                  });
-                },
-                child: Text(
-                  isHarakat2DetectedInVerse
-                      ? 'Mad 2 Harakat ON'
-                      : 'Mad 2 Harakat OFF',
-                  style: TextStyle(
-                    color:
-                        isHarakat2DetectedInVerse ? Colors.green : Colors.red,
-                    decoration: isHarakat2DetectedInVerse
-                        ? TextDecoration.underline
-                        : TextDecoration.none,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      body: ListView.builder(
-        controller: _scrollController,
-        itemCount: verses.length,
-        itemBuilder: (BuildContext context, int index) {
-          final verse = verses[index];
-          final verseNumber = getArabicVerseNumber(
-              verse['verse']); // Arabic verse number retrieval
-          final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
-
-          final subtitle = Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        endDrawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.zero,
             children: [
-              Text(
-                '${verse['verse']}:${widget.surah['aya']}',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
+              DrawerHeader(
+                decoration: const BoxDecoration(color: primaryColor),
+                child: Center(
+                  child: Text(
+                    AppLocalizations.of(context)!.tajweed_title,
+                    style: const TextStyle(
+                      color: senaryColor,
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  IconButton(
-                    icon: bookmarkStatus[index]
-                        ? const Icon(
-                            Icons.bookmark,
-                            color: Colors.red,
-                          )
-                        : const Icon(
-                            Icons.bookmark,
-                            color: Colors.black,
-                          ),
+                  ElevatedButton(
                     onPressed: () {
-                      toggleBookmark(index, widget.surah['name'], bookmark);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => TajwidList()),
+                      );
                     },
-                  ),
-                  IconButton(
-                    icon: const Icon(
-                      Icons.share,
-                      color: Colors.black,
+                    style: ButtonStyle(
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0.0),
+                          side: BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
                     ),
+                    child: Text(
+                      'NOTA TAJWID',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
+                  ElevatedButton(
                     onPressed: () {
-                      // Determine which translation to include based on the selected language
-                      String translationText =
-                          currentTranslationLanguage == 'Malay'
-                              ? translation1![index].text // Use translation1
-                              : translation2![index].text; // Use translation2
-
-                      // Customize the shared text here by formatting it as you desire
-                      final shareText = 'Surah: ${widget.surah['name']}'
-                          ', Ayat: ${verse['verse']}'
-                          '\n${verse['text']}'
-                          '\n$translationText';
-
-                      Share.share(shareText);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => GroupBookmark()),
+                      );
                     },
-                  )
+                    style: ButtonStyle(
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0.0),
+                          side: BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
+                    ),
+                    child: Text(
+                      'Bookmark page',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
                 ],
               ),
-            ],
-          );
-
-          return Container(
-            margin: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: primaryColor.withOpacity(
-                      0.5), // Customize the shadow color and opacity
-                  spreadRadius:
-                      5, // Adjust the spread radius to control the shadow size
-                  blurRadius:
-                      7, // Adjust the blur radius to control the blurriness
-                  offset: const Offset(0,
-                      3), // Adjust the offset to control the shadow's position
+              SwitchListTile(
+                title:
+                    Text(isAllSwitchesOn ? 'Tajwid Button' : 'Tajwid Button'),
+                value: isAllSwitchesOn,
+                onChanged: (value) {
+                  toggleAllSwitches(!isAllSwitchesOn);
+                },
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.blue,
                 ),
-              ],
-              borderRadius: BorderRadius.circular(
-                  10), // Adjust the border radius as needed
-            ),
-            child: Card(
-              elevation:
-                  0, // Set elevation to 0 to remove Card's default shadow
-              color: septenaryColor,
-              margin: const EdgeInsets.all(
-                  6.0), // Set margin to control spacing (0 for no padding)
-              child: ListTile(
                 title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: RichText(
-                            textAlign: TextAlign.right,
-                            // Add this line to align the entire RichText to the right
-                            text: TextSpan(
-                              style: const TextStyle(
-                                fontSize: 25,
-                                fontFamily: 'MeQuran2',
+                    const Text(
+                      'Thick Ra',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isThickRaDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isThickRaDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.blue,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.pink,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Qalqalah',
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                    Switch(
+                      value: isQalqalahInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isQalqalahInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.pinkAccent,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.green,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Mad 4/5 Harakat',
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                    Switch(
+                      value: isMadInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isMadInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.green,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.orange,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Mad 2 Harakat',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isHarakat2DetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isHarakat2DetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.orange,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        body: ListView.builder(
+          controller: _scrollController,
+          itemCount: verses.length,
+          itemBuilder: (BuildContext context, int index) {
+            final verse = verses[index];
+            final verseNumber = getArabicVerseNumber(
+                verse['verse']); // Arabic verse number retrieval
+            final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
+
+            bool iconMad2Harakat = false;
+            bool iconMad4or5Harakat = false;
+            bool iconQalqalah = false;
+            bool iconThickRa = false;
+            Color mad2Harakat = Colors.orange;
+            Color mad4or5Harakat = Colors.green;
+            Color qalqalah = Colors.pink;
+            Color thickRa = Colors.blue;
+            for (int i = 0; i < verseText.length; i++) {
+              if (mad2Harakat ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconMad2Harakat = true;
+              }
+              if (mad4or5Harakat ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconMad4or5Harakat = true;
+              }
+              if (qalqalah ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconQalqalah = true;
+              }
+              if (thickRa ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconThickRa = true;
+              }
+            }
+
+            // Create mad2Harakat IconButton based on the value of 'icon'
+            IconButton? mad2HarakatIconButton;
+            if (iconMad2Harakat) {
+              mad2HarakatIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.orange,
+                ),
+                onPressed: () {
+                  mad2HarakatBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? mad4or5HarakatIconButton;
+            if (iconMad4or5Harakat) {
+              mad4or5HarakatIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.green,
+                ),
+                onPressed: () {
+                  mad4_5HarakatBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? qalqalahIconButton;
+            if (iconQalqalah) {
+              qalqalahIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.pink,
+                ),
+                onPressed: () {
+                  qalqalahBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? thickRaIconButton;
+            if (iconThickRa) {
+              thickRaIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.blue,
+                ),
+                onPressed: () {
+                  thickRaBottomSheet(context);
+                },
+              );
+            }
+
+            final subtitle = Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${verse['verse']}:${widget.surah['aya']}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Row(
+                  children: [
+                    mad2HarakatIconButton ??
+                        const SizedBox(), // Display the IconButton if not null
+                    mad4or5HarakatIconButton ?? const SizedBox(),
+                    qalqalahIconButton ?? const SizedBox(),
+                    thickRaIconButton ?? const SizedBox(),
+
+                    PopupMenuButton<int>(
+                      icon: const Icon(
+                        Icons
+                            .more_horiz, // Use Icons.more_horiz for a horizontal "more" icon
+                        color: Colors.black,
+                      ),
+                      onSelected: (int choice) {
+                        if (choice == 0) {
+                          toggleBookmark(index, widget.surah['name'], bookmark);
+                        } else if (choice == 1) {
+                          String translationText =
+                              currentTranslationLanguage == 'ms_MY'
+                                  ? translation1![index].text
+                                  : translation2![index].text;
+                          final shareText = 'Surah: ${widget.surah['name']}'
+                              ', Ayat: ${verse['verse']}'
+                              '\n${verse['text']}'
+                              '\n$translationText';
+                          Share.share(shareText);
+                        }
+                      },
+                      itemBuilder: (BuildContext context) {
+                        return [
+                          PopupMenuItem<int>(
+                            value: 0,
+                            child: ListTile(
+                              leading: bookmarkStatus[index]
+                                  ? const Icon(
+                                      Icons.bookmark,
+                                      color: Colors.red,
+                                    )
+                                  : const Icon(
+                                      Icons.bookmark,
+                                      color: Colors.black,
+                                    ),
+                              title: const Text('Bookmark'),
+                            ),
+                          ),
+                          const PopupMenuItem<int>(
+                            value: 1,
+                            child: ListTile(
+                              leading: Icon(
+                                Icons.share,
                                 color: Colors.black,
                               ),
-                              children: [
-                                for (int i = 0; i < verseText.length; i++)
-                                  TextSpan(
-                                    text: verseText[i],
-                                    style: TextStyle(
-                                      color: getCharacterColor(
-                                        verseText[i],
-                                        verse['text'] as String,
-                                        i,
+                              title: Text('Share'),
+                            ),
+                          ),
+                        ];
+                      },
+                    )
+                  ],
+                ),
+              ],
+            );
+
+            return Container(
+              margin: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: primaryColor.withOpacity(
+                        0.5), // Customize the shadow color and opacity
+                    spreadRadius:
+                        5, // Adjust the spread radius to control the shadow size
+                    blurRadius:
+                        7, // Adjust the blur radius to control the blurriness
+                    offset: const Offset(0,
+                        3), // Adjust the offset to control the shadow's position
+                  ),
+                ],
+                borderRadius: BorderRadius.circular(
+                    10), // Adjust the border radius as needed
+              ),
+              child: Card(
+                elevation:
+                    0, // Set elevation to 0 to remove Card's default shadow
+                color: septenaryColor,
+                margin: const EdgeInsets.all(
+                    6.0), // Set margin to control spacing (0 for no padding)
+                child: ListTile(
+                  title: Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: RichText(
+                              textAlign: TextAlign.right,
+                              // Add this line to align the entire RichText to the right
+                              text: TextSpan(
+                                style: const TextStyle(
+                                  fontSize: 25,
+                                  fontFamily: 'MeQuran2',
+                                  color: Colors.black,
+                                ),
+                                children: [
+                                  for (int i = 0; i < verseText.length; i++)
+                                    TextSpan(
+                                      text: verseText[i],
+                                      style: TextStyle(
+                                        color: getCharacterColor(
+                                          verseText[i],
+                                          verse['text'] as String,
+                                          i,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                subtitle: Column(
-                  children: [
-                    Align(
-                      alignment: Alignment.center,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: subtitle,
-                      ),
-                    ),
-                    if (translation1 != null && translation2 != null)
-                      Container(
-                        padding: const EdgeInsets.all(8.0),
-                        margin: const EdgeInsets.all(8.0),
-                        decoration: BoxDecoration(
-                          color: Colors.grey, // Set the background color
-                          borderRadius:
-                              BorderRadius.circular(9), // Set the corner radius
+                    ],
+                  ),
+                  subtitle: Column(
+                    children: [
+                      Align(
+                        alignment: Alignment.center,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: subtitle,
                         ),
-                        child: Column(
-                          children: [
-                            Text(
-                              currentTranslationLanguage == 'Malay'
-                                  ? translation1![index].text
-                                  : translation2![index].text,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                      ),
+                      if (translation1 != null && translation2 != null)
+                        Container(
+                          padding: const EdgeInsets.all(8.0),
+                          margin: const EdgeInsets.all(8.0),
+                          decoration: BoxDecoration(
+                            color: Colors.grey, // Set the background color
+                            borderRadius: BorderRadius.circular(
+                                9), // Set the corner radius
+                          ),
+                          child: Column(
+                            children: [
+                              Text(
+                                currentTranslationLanguage != 'ms_MY'
+                                    ? translation1![index].text
+                                    : translation2![index].text,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -684,4 +793,68 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           .toList();
     });
   }
+}
+
+//bottom Sheet
+void thickRaBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              2, // Set half of the screen height
+          child: thick_Ra(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void qalqalahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: qalqalah(),
+      );
+    },
+  );
+}
+
+void mad4_5HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: mad4_5Harakat(),
+      );
+    },
+  );
+}
+
+void mad2HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return Container(
+        height: MediaQuery.of(context).size.height /
+            2, // Set half of the screen height
+        child: mad2Harakat(),
+      );
+    },
+  );
 }

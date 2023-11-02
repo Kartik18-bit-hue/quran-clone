@@ -1,6 +1,6 @@
 {"@@locale": "ms",
 "skip":"Langkau",
-"bookmark":"Penanda",
+"bookmark":"PENANDA",
 "no_bookmarked_verse":"Tiada Ayat Disimpan",
 "surah_data_not_found":"Data Surah tidak dijumpai untuk",
 "surah_list":"Senarai Surah",
@@ -14,6 +14,22 @@
 "get_started":"Mula",
 
 "tajwid_list_title":"TAJWID LIST",
+"explaination":"Penerangan",
+"close":"Tutup",
+
+"thickRa_title":"THICK RA",
+"explaination":"Penerangan",
+"close":"Tutup",
+
+"qalqalah_title":"QALQALAH",
+"explaination":"Penerangan",
+"close":"Tutup",
+
+"mad2Harakat_title":"MAD 2 HARAKAT",
+"explaination":"Penerangan",
+"close":"Tutup",
+
+"mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
 "explaination":"Penerangan",
 "close":"Tutup",
 

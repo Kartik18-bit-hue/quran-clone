@@ -1,6 +1,6 @@
 {"@@locale": "en",
 "skip":"Skip",
-"bookmark":"Bookmark",
+"bookmark":"BOOKMARK",
 "no_bookmarked_verse":"No Bookmarked Verse",
 "surah_data_not_found":"Surah data not found for",
 "surah_list":"Surah List",
@@ -14,6 +14,22 @@
 "get_started":"Get Started",
 
 "tajwid_list_title":"TAJWEED LIST",
+"explaination":"Explanation",
+"close":"Close",
+
+"thickRa_title":"THICK RA",
+"explaination":"Explanation",
+"close":"Close",
+
+"qalqalah_title":"QALQALAH",
+"explaination":"Explanation",
+"close":"Close",
+
+"mad2Harakat_title":"MAD 2 HARAKAT",
+"explaination":"Explanation",
+"close":"Close",
+
+"mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
 "explaination":"Explanation",
 "close":"Close",
 

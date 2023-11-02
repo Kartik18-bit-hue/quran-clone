@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:share/share.dart';
@@ -51,10 +52,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
         MaterialPageRoute(
           builder: (context) => SurahDetailsScreen(
             surah: matchingSurah, // Pass the entire Surah data
-            verseIndex: bookmarkedVerse.verse, 
+            verseIndex: bookmarkedVerse.verse,
             surahIndex: bookmarkedVerse.suraId,
-            surahId: 1,  // Corrected
-            
+            surahId: 1, // Corrected
           ),
         ),
       );
@@ -62,9 +62,9 @@ class GroupBookmarkState extends State<GroupBookmark> {
       // Handle if the surah data was not found
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.surah_data_not_found
-    .replaceFirst('\$surahName', surahName)),
-
+          content: Text(AppLocalizations.of(context)!
+              .surah_data_not_found
+              .replaceFirst('\$surahName', surahName)),
         ),
       );
     }
@@ -72,92 +72,100 @@ class GroupBookmarkState extends State<GroupBookmark> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        backgroundColor: primaryColor,
-        body: Column(
-          children: [
-            Container(
-              width: double.infinity, // Take up the available width
-              padding: const EdgeInsets.all(24.0),
-              child: Text(
-                AppLocalizations.of(context)!.bookmark,
-                style: TextStyle(
-                  fontSize: 30,
-                  color: septenaryColor,
-                ),
+    return SafeArea(
+      child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: primaryColor,
+            title: Text(
+              AppLocalizations.of(context)!.bookmark,
+              style: TextStyle(
+                color: senaryColor,
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            Expanded(
-              child:
-                  Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
-                return snapshot.allBookmarkedVerses.isEmpty
-                    ?  Center(
-                        child: Text(
-                          AppLocalizations.of(context)!.no_bookmarked_verse,
-                          style: TextStyle(color: Colors.white, fontSize: 18),
-                        ),
-                      )
-                    : ListView.builder(
-                        itemCount: snapshot.allBookmarkedVerses.length,
-                        itemBuilder: (context, index) {
-                          final bookmarkedVerse =
-                              snapshot.allBookmarkedVerses[index];
-                          return Card(
-                            color: secondaryColor,
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 8),
-                            elevation: 4,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            child: ListTile(
-                              title: Text(
-                                bookmarkedVerse.name,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+          ),
+          backgroundColor: primaryColor,
+          body: Column(
+            children: [
+              Container(
+                width: double.infinity, // Take up the available width
+                padding: const EdgeInsets.all(24.0),
+              ),
+              Expanded(
+                child:
+                    Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
+                  return snapshot.allBookmarkedVerses.isEmpty
+                      ? Center(
+                          child: Text(
+                            AppLocalizations.of(context)!.no_bookmarked_verse,
+                            style: TextStyle(color: senaryColor, fontSize: 18),
+                          ),
+                        )
+                      : ListView.builder(
+                          itemCount: snapshot.allBookmarkedVerses.length,
+                          itemBuilder: (context, index) {
+                            final bookmarkedVerse =
+                                snapshot.allBookmarkedVerses[index];
+                            return Card(
+                              color: secondaryColor,
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                              elevation: 4,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(24),
                               ),
-                              subtitle: Text(
-                                'Ayat ${bookmarkedVerse.verse}',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                ),
-                              ),
-                              onTap: () {
-                                handleItemTap(bookmarkedVerse);
-                              },
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: Icon(Icons.bookmark),
-                                    onPressed: () {
-                                      // Handle bookmark button tap
-                                    },
+                              child: ListTile(
+                                title: Text(
+                                  bookmarkedVerse.name,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                  IconButton(
-                                    icon: const Icon(
-                                      Icons.share,
-                                      color: Colors.black,
+                                ),
+                                subtitle: Text(
+                                  'Ayat ${bookmarkedVerse.verse}',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                onTap: () {
+                                  handleItemTap(bookmarkedVerse);
+                                },
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(Icons.bookmark),
+                                      onPressed: () {
+                                        // Handle bookmark button tap
+                                      },
                                     ),
-                                    onPressed: () {
-                                      final customShareText = 'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}\n${bookmarkedVerse.text}';
-                                      Share.share(
-                                        customShareText,
-                                        subject: 'Surah Details', // Optional subject for sharing
-                                      );
-                                    },
-                                  )
-                                ],
+                                    IconButton(
+                                      icon: const Icon(
+                                        Icons.share,
+                                        color: Colors.black,
+                                      ),
+                                      onPressed: () {
+                                        final customShareText =
+                                            'Surah: ${bookmarkedVerse.name}\nAyat: ${bookmarkedVerse.verse}\n${bookmarkedVerse.text}';
+                                        Share.share(
+                                          customShareText,
+                                          subject:
+                                              'Surah Details', // Optional subject for sharing
+                                        );
+                                      },
+                                    )
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                      );
-              }),
-            ),
-          ],
-        ));
+                            );
+                          },
+                        );
+                }),
+              ),
+            ],
+          )),
+    );
   }
 }

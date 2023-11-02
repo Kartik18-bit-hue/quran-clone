@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:quran_tajweed3/test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:string_similarity/string_similarity.dart';
 
@@ -183,11 +184,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
   }
 
   TextEditingController _textEditingController =
-      TextEditingController(); //function
+      TextEditingController(); //function for clear text field
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
-
     return SafeArea(
       child: Scaffold(
         backgroundColor: primaryColor,
@@ -195,12 +195,22 @@ class _SurahListScreenState extends State<SurahListScreen> {
           elevation: 0,
           automaticallyImplyLeading: false,
           backgroundColor: Colors.transparent,
-          title: const Text(
-            "Quran",
-            textAlign: TextAlign.start,
-            style: TextStyle(
-              color: septenaryColor,
-              fontSize: 30,
+          title: GestureDetector(
+            onTap: () {
+              debugPrint;
+              Navigator.push(
+                // kalau guna navigator push die akan auto generate back button
+                context,
+                MaterialPageRoute(builder: (context) => NavRailExample()),
+              );
+            },
+            child: const Text(
+              "QURAN",
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  color: senaryColor,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold),
             ),
           ),
         ),
@@ -214,7 +224,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: septenaryColor,
+                  fillColor: tertiaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(color: Colors.black),
@@ -236,13 +246,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       _textEditingController.clear(); //Clear text function
                     },
                     child: Container(
-                      padding: const EdgeInsets.only(right: 20),
-                      child: const Icon(
-                        color: Colors.black,
-                        size: 40,
-                        Icons.delete,
-                      ),
-                    ),
+                        padding: const EdgeInsets.only(right: 20),
+                        child: Image.asset(
+                            scale: 15, "assets/images/x-button.png")),
                   ),
                 ),
               ),
