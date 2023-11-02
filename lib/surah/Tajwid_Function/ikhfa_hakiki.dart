@@ -104,7 +104,7 @@ bool ikhfaHakiki(String verse, int currentIndex) {
 }
 
 
-bool ikhfaHakiki2(int currentIndex, String verse) {
+bool ikhfaHakiki2(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 2) {
     String thirdFirstChar = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];

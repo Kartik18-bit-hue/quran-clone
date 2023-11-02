@@ -9,6 +9,8 @@ import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -50,8 +52,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
-  bool isHarakat2DetectedInVerse = false; //Tajwid Function
-
+  bool isHarakat2DetectedInVerse = false;
+  bool isIdghamDetectedInVerse = false;
+  bool isIkhfaHakikiDetectedInVerse = false;
   bool isAllSwitchesOn = false; //all Tajwid Function
 
   void toggleAllSwitches(bool value) {
@@ -61,6 +64,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       isQalqalahInVerse = value;
       isMadInVerse = value;
       isHarakat2DetectedInVerse = value;
+      isIdghamDetectedInVerse = value;
+      isIkhfaHakikiDetectedInVerse = value;
     });
   }
 
@@ -209,6 +214,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil5(verse, currentIndex)) {
         return Colors.green;
+      } else if (isIkhfaHakikiDetectedInVerse &&
+          ikhfaHakiki2(verse, currentIndex)) {
+        return Colors.green;
       }
     }
 
@@ -237,6 +245,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       }
     }
 
+    if (currentIndex >= 1 && currentIndex < verse.length - 2) {
+      if (isIkhfaHakikiDetectedInVerse && ikhfaHakiki3(verse, currentIndex)) {
+        return Colors.green;
+      }
+    }
+
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
@@ -260,6 +274,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
       }else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
         return Colors.blue;
+      } else if (isIkhfaHakikiDetectedInVerse &&
+          ikhfaHakiki(verse, currentIndex)) {
+        return Colors.green;
       }
     }
 
@@ -271,6 +288,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isIdghamDetectedInVerse &&
+          idghamBilaghunnah(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isIdghamDetectedInVerse &&
+          idghamMaalghunnah(verse, currentIndex)) {
         return Colors.green;
       }
     }
@@ -407,6 +430,56 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 onChanged: (value) {
                   toggleAllSwitches(!isAllSwitchesOn);
                 },
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.green,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Idgham  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIdghamDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIdghamDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.green,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.green,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Ikhfa Hakiki  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIkhfaHakikiDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIkhfaHakikiDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.green,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
               ),
               ListTile(
                 leading: const Icon(

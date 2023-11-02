@@ -30,7 +30,7 @@ bool idghamBilaghunnah(String verse, int currentIndex) {
         currentCharacter == tanwinBawah ||
         currentCharacter == tanwinDepan) &&
         (nextCharacter ==  " ") &&
-        (nextCharacter2 == "و" || nextCharacter2 == "ي" || nextCharacter2 == "ن" || nextCharacter2 == "ﻡ" ) &&
+        (nextCharacter2 == "ر" || nextCharacter2 ==  "ل" ) &&
         (nextCharacter3 == syaddah) &&
         (nextCharacter4 == fathah ||
             nextCharacter4 == kasrah ||
@@ -86,6 +86,8 @@ bool idghamBilaghunnah(String verse, int currentIndex) {
   }
   return false;
 }
+
+
 
 ////////////////////////////
 /// IDGHAM MAALGHUNNAH ///
