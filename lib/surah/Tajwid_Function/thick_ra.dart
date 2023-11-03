@@ -1,22 +1,4 @@
-////////////////
-/// TANDA @ BARIS
-////////////////
-
-const String sukun = "\u06E1"; //tanda mati @ sukun
-const String syaddah = "\u0651"; //syaddah @ sabdu
-const String wakfu = "\u06D7"; //small qaf lam
-const String wakafJaiz = "\u06DA"; //small jim
-const String harakat = "ٓ"; //harakat
-//small mim = "ۢ" @ "ۭ"
-//small alif = "ٰ"
-
-const String fathah = "\u064E"; //baris atas
-const String kasrah = "\u0650"; //baris bawah
-const String dhammah = "\u064F"; //baris depan
-
-const String tanwinBawah = "\u064D"; //baris bawah (tanwin)
-const String tanwinDepan = "\u064C"; //baris depan (tanwin)
-const String tanwinAtas = "\u064B"; //baris atas (tanwin)
+import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
 
 ////////////////
 /// THICK RA ///

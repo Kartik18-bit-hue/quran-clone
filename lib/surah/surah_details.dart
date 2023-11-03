@@ -226,6 +226,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
+        return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
@@ -243,6 +247,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madSilahTawilah(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && madSilahTawilah2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil2(verse, currentIndex)) {
         return Colors.green;
@@ -811,7 +817,7 @@ void thickRaBottomSheet(BuildContext context) {
         ),
         child: Container(
           height: MediaQuery.of(context).size.height /
-              2, // Set half of the screen height
+              1.5, // Set half of the screen height
           child: thick_Ra(),
         ),
       );
@@ -832,7 +838,7 @@ void qalqalahBottomSheet(BuildContext context) {
         ),
         child: Container(
           height: MediaQuery.of(context).size.height /
-              1.2, // Set half of the screen height
+              1.5, // Set half of the screen height
           child: qalqalah(),
         ),
       );

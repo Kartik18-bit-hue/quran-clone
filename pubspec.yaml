@@ -90,6 +90,13 @@ flutter:
     - assets/images/qalqalahKubra.png
     - assets/images/qalqalahAkhbar.png
 
+    - assets/images/tafkhim.png
+    - assets/images/tarqiq.png
+    - assets/images/madAsli.png
+    - assets/images/madIwad.png
+    - assets/images/madLin.png
+    - assets/images/qasirah.png
+    
   fonts:
     - family: Amiri
       fonts:

@@ -9,6 +9,8 @@ const quaternaryColor = Colors.blue; //
 const quinaryColor = Color(0XFF191919); //
 const senaryColor = Colors.black; //    Text color
 const septenaryColor = Colors.white; //
+const octonary = Color.fromARGB(255, 247, 167, 118); //BackgroundColor: Light Brown
+
 
 // Note Color
 // might change if we add more code

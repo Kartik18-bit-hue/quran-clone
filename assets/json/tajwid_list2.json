@@ -13,7 +13,13 @@
       "name": "Mad Asli",
       "english": "Technically, it means the lengthening of sound in the letters of madd . The letters of mad are alif, waw and ya (ا ، و ،ي) Mad Asli occurs when:\na.  ا is sakin, preceeded by a fathah.\nb.   و is sakin, preceeded by a dhommah\nc.   ي is sakin, preceeded by a kasrah",
      "malay":"Ianya terjadi apabila 3 huruf mad ini tidak didahului oleh hamzah atau sukun.Boleh dikenalpasti apabila huruf alif dan sebelumnya terdapat huruf yang berbaris fathah,huruf wau dan sebelumya terdapat huruf yang berbaris depan,huruf ya dan sebelumnya terdapat huruf berbaris kasrah",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/madAsli.png",
+        "width": 300,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 3"
     },
     {
       "id": 3,
@@ -97,14 +103,26 @@
       "name": "Mad Iwad",
       "english": "Mad Iwad occurs only at the end of a word that has tanween fathah or fatahatan and the reader intents to make waqf.",
       "malay":"Mad Iwad berlaku hanya di hujung perkataan yang mempunyai tanween fathah atau fatahatan dan pembaca berniat untuk membuat waqaf.",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/madIwad.png",
+        "width": 170,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-'AADIYAT (100) : 3"
     },
     {
       "id": 15,
       "name": "Mad Lin",
       "english": "Mad Lin happens when the letters ya (يْ) or waw (وْ) sakin preceded by a fathah and followed by a temporary sukun because of waqf.",
       "malay":"Mad Lin berlaku apabila huruf ya (يْ) atau waw (وْ) sakin yang berbaris oleh fathah dan diikuti oleh sukun sementara disebabkan oleh waqf.",
-      "harakat": "2,4,6 harakat"
+      "harakat": "2,4,6 harakat",
+      "image": {
+        "path": "assets/images/madLin.png",
+        "width": 220,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-QURAISY (106) : 3"
     },
     {
       "id": 16,
@@ -137,9 +155,15 @@
     {
       "id": 20,
       "name": "Mad Silah Qasirah",
-      "english": "To be recited with 2 harakat.",
-      "malay":"Dibaca dengan 2 harakat.",
-      "harakat": "2 harakat"
+      "english": "Qasirah means short. It occurs when after the letter Ha Dhamir (ه), there is a letter other than the hamzah (ء). It is pronounced with only 2 harakat when continuing the recitation.",
+      "malay":"Qasirah bermaksud pendek. Terjadi apabila selepas Ha Dhamir (ه) terdapat huruf selain huruf hamzah (ء). Dibaca dengan kadar 2 harakat sahaja ketika sambungkan bacaan.",
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/qasirah.png",
+        "width": 190,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-'ABASA' (80) : 6"
     },
     {
       "id": 21,
@@ -153,14 +177,28 @@
       "name": "Tafkhim (ر)",
       "english": "Whenever a (ر) has a fathah it will be read thick.",
       "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
-      "harakat": "-"
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/tafkhim.png",
+        "width": 250,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-FATIHAH (1) : 2"
+
     },
     {
       "id": 23,
       "name": " (ر)Tarqiq",
       "english": "Ra sukun, before the letter line up kasrah , after it is not an istila letter.",
       "malay":"Ra sukun, sebelumnya huruf berbaris kasrah, selepasnya bukan huruf isti’la’.",
-      "harakat": "-"
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/tarqiq.png",
+        "width": 300,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 6"
+
     },
 
     {

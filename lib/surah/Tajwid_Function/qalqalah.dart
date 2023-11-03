@@ -1,17 +1,4 @@
-const String sukun = "\u06E1"; //tanda mati @ sukun
-const String syaddah = "\u0651"; //syaddah @ sabdu
-const String alWakfuAula = "\u06D7"; //small qaf lam
-const String wakafJaiz = "\u06DA"; //small jim
-const String alWashluAula = "ۖ"; //small jim
-const String wakafLazim = "ۢ"; //small jim
-const String wakafLazim2 = "ۭ"; //small jim
-
-const String fathah = "\u064E"; //baris atas
-const String kasrah = "\u0650"; //baris bawah
-const String dhammah = "\u064F"; //baris depan
-
-const String tanwinBawah = "\u064D"; //baris bawah (tanwin)
-const String tanwinDepan = "\u064C"; //baris depan (tanwin)
+import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
 
 ////////////////
 /// QALQALAH ///
