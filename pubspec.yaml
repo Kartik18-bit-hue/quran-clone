@@ -89,7 +89,9 @@ flutter:
     - assets/images/qalqalahSughra.png
     - assets/images/qalqalahKubra.png
     - assets/images/qalqalahAkhbar.png
-
+    - assets/images/mutasir.png
+    - assets/images/munfasil.png
+    - assets/images/tawilah.png
   fonts:
     - family: Amiri
       fonts:
