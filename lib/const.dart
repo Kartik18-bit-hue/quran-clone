@@ -9,8 +9,8 @@ const quaternaryColor = Colors.blue; //
 const quinaryColor = Color(0XFF191919); //
 const senaryColor = Colors.black; //    Text color
 const septenaryColor = Colors.white; //
-const octonary = Color.fromARGB(255, 247, 167, 118); //BackgroundColor: Light Brown
-
+const octonary =
+    Color.fromARGB(255, 247, 167, 118); //BackgroundColor: Light Brown
 
 // Note Color
 // might change if we add more code
@@ -27,4 +27,4 @@ const octonary = Color.fromARGB(255, 247, 167, 118); //BackgroundColor: Light Br
 // Half Dark Brown : Color(0xffA47A69);
 // light Brown     : Color(0xffC9A479);
 // List of Surah Background Color(0xffE9E0D8);
-//merge with amira
+//merge with amira2
