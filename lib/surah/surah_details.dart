@@ -13,6 +13,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
@@ -22,6 +23,7 @@ import 'Tajwid_Details/mad2Harakat.dart';
 import 'Tajwid_Details/mad4_5Harakat.dart';
 import 'Tajwid_Details/qalqalah.dart';
 import 'Tajwid_Details/thickRa.dart';
+import 'Tajwid_Details/iqlab.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -51,6 +53,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
   bool isHarakat2DetectedInVerse = false; //Tajwid Function
+  bool isIqlabDetectedInVerse = false;
+
 
   bool isAllSwitchesOn = false; //all Tajwid Function
 
@@ -61,6 +65,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       isQalqalahInVerse = value;
       isMadInVerse = value;
       isHarakat2DetectedInVerse = value;
+      isIqlabDetectedInVerse = value;
     });
   }
 
@@ -265,6 +270,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
         return Colors.blue;
+      } else if (isIqlabDetectedInVerse && iqlabCharacter(verse, currentIndex)) {
+        return Colors.cyan;
       }
     }
 
@@ -517,6 +524,31 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.cyan,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Iqlab',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIqlabDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIqlabDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.cyan,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -533,10 +565,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconMad4or5Harakat = false;
             bool iconQalqalah = false;
             bool iconThickRa = false;
+            bool iconIqlab = false;
+
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
             Color qalqalah = Colors.pink;
             Color thickRa = Colors.blue;
+            Color iqlab = Colors.cyan;
+
             for (int i = 0; i < verseText.length; i++) {
               if (mad2Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
@@ -553,6 +589,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               if (thickRa ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
+              }
+               if (iqlab ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIqlab = true;
               }
             }
 
@@ -609,6 +649,19 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               );
             }
 
+            IconButton? iqlabIconButton;
+            if (iconIqlab) {
+              iqlabIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.cyan,
+                ),
+                onPressed: () {
+                  iqlabBottomSheet(context);
+                },
+              );
+            }
+
             final subtitle = Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -626,6 +679,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     mad4or5HarakatIconButton ?? const SizedBox(),
                     qalqalahIconButton ?? const SizedBox(),
                     thickRaIconButton ?? const SizedBox(),
+                    iqlabIconButton ?? const SizedBox(),
 
                     PopupMenuButton<int>(
                       icon: const Icon(
@@ -881,6 +935,27 @@ void mad2HarakatBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad2Harakat(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void iqlabBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: iqlab(),
         ),
       );
     },
