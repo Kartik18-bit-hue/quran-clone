@@ -97,6 +97,9 @@ flutter:
     - assets/images/madLin.png
     - assets/images/qasirah.png
     
+    - assets/images/mutasir.png
+    - assets/images/munfasil.png
+    - assets/images/tawilah.png
   fonts:
     - family: Amiri
       fonts:

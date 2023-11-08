@@ -15,7 +15,6 @@ class mad4_5Harakat extends StatefulWidget {
 
 class _mad4_5HarakatState extends State<mad4_5Harakat> {
   List<Map<String, dynamic>> surahData = [];
-
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
 
@@ -23,6 +22,7 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
   final TextStyle textStyle = const TextStyle(
     color: Colors.black,
   );
+
   String currentTranslationLanguage = "malay"; // Default language
 
   @override
@@ -31,13 +31,17 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
     loadSurahData();
   }
 
+  String? imagePath; // Change to nullable
+  double imageWidth = 0; // Initialize to 0
+  double imageHeight = 0; // Initialize to 0
+
   Future<void> loadSurahData() async {
     final jsonString =
-        await rootBundle.loadString('assets/json/tajwid_list2.json');
+    await rootBundle.loadString('assets/json/tajwid_list2.json');
     final List<dynamic> jsonData = json.decode(jsonString);
 
-    // Filter the list to include only the desired IDs
-    final desiredIds = [11, 12, 13, 21];
+    // Filter the list to include only the desired IDs (25, 26, 27)
+    final desiredIds = [11, 12,21];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
@@ -48,7 +52,7 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
   String getExplanation(BuildContext context, Map<String, dynamic>? surahData) {
     final lang = AppLocalizations.of(context)!.explanationLang;
     return Intl.message(
-      ':\n\n${surahData?[lang]}',
+      ' :\n\n${surahData?[lang]}',
       args: [lang],
       name: 'getExplanation',
       desc: 'Get explanation text based on the selected language.',
@@ -60,6 +64,11 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
     setState(() {
       isOverlayVisible = true;
       selectedSurahData = data;
+
+      // Set the image properties here based on the selected data
+      imagePath = data['image']['path'];
+      imageWidth = data['image']['width'].toDouble();
+      imageHeight = data['image']['height'].toDouble();
     });
   }
 
@@ -89,13 +98,14 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
           children: [
             // Add Opacity widget here to control background opacity
             Opacity(
-              opacity: isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
+              opacity:
+              isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount:
-                        2, // Change this to control the number of columns
+                    2, // Change this to control the number of columns
                   ),
                   itemCount: surahData.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -134,35 +144,129 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
                       ),
                     ],
                   ),
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(20),
                   margin: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const SizedBox(height: 10),
                       RichText(
                         text: TextSpan(
                           children: [
                             TextSpan(
-                                text:
-                                    AppLocalizations.of(context)!.explaination,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold)),
-                            TextSpan(
-                              text: getExplanation(context, selectedSurahData),
-                            )
+                              text: AppLocalizations.of(context)!.exampleAyat,
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            WidgetSpan(
+                              child: Container(
+                                margin: const EdgeInsets.only(top: 10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.brown.withOpacity(0.5),
+                                      blurRadius: 5,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    Image.asset(
+                                      imagePath!,
+                                      width: imageWidth,
+                                      height: imageHeight,
+                                      fit: BoxFit.contain,
+                                    ),
+                                    Container(
+                                      margin: const EdgeInsets.only(bottom: 4),
+                                      decoration: const BoxDecoration(
+                                        border: Border(
+                                          bottom: BorderSide(
+                                            color: Colors.brown,
+                                            width: 2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Text(
+                                      '${selectedSurahData?['exampleAyat']}',
+                                      style: textStyle,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            WidgetSpan(
+                              child: Container(
+                                margin: const EdgeInsets.only(top: 4),
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: Colors.yellow,
+                                      width: 2,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                           style: textStyle,
                         ),
                         textAlign: TextAlign.justify,
                       ),
                       const SizedBox(height: 10),
-
-                      ///todo harakat same like explanation UI
-                      Text(
-                        'Harakat: ${selectedSurahData?['harakat']}',
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: AppLocalizations.of(context)!.explaination,
+                              style:
+                              const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: getExplanation(context, selectedSurahData),
+                            ),
+                          ],
+                          style: textStyle,
+                        ),
                         textAlign: TextAlign.justify,
-                        style: textStyle,
+                      ),
+                      const SizedBox(height: 10),
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: AppLocalizations.of(context)!.harakat,
+                              style:
+                              const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            WidgetSpan(
+                              child: Text(
+                                ' : ${selectedSurahData?['harakat']}',
+                                style: textStyle,
+                              ),
+                            ),
+                            WidgetSpan(
+                              child: Container(
+                                margin: const EdgeInsets.only(
+                                    top: 4), // Adjust the margin as needed
+                                decoration: const BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: Colors
+                                          .yellow, // You can change this to the desired color
+                                      width:
+                                      2, // You can change this to the desired line width
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                          style: textStyle,
+                        ),
+                        textAlign: TextAlign.justify,
                       ),
                       const SizedBox(height: 10),
                       ElevatedButton(
