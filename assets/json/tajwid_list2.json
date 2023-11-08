@@ -1,3 +1,5 @@
+
+
 [
     {
       "id": 1,
@@ -11,7 +13,13 @@
       "name": "Mad Asli",
       "english": "Technically, it means the lengthening of sound in the letters of madd . The letters of mad are alif, waw and ya (ا ، و ،ي) Mad Asli occurs when:\na.  ا is sakin, preceeded by a fathah.\nb.   و is sakin, preceeded by a dhommah\nc.   ي is sakin, preceeded by a kasrah",
      "malay":"Ianya terjadi apabila 3 huruf mad ini tidak didahului oleh hamzah atau sukun.Boleh dikenalpasti apabila huruf alif dan sebelumnya terdapat huruf yang berbaris fathah,huruf wau dan sebelumya terdapat huruf yang berbaris depan,huruf ya dan sebelumnya terdapat huruf berbaris kasrah",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/madAsli.png",
+        "width": 300,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 3"
     },
     {
       "id": 3,
@@ -74,35 +82,68 @@
       "name": "Mad Wajib Muttasil",
       "english": "When the letter madd(ﺍ,ﻭ,ﻯ) meets a hamzah (ء) in the same word , it becomes Mad Wajib Muttasil.",
       "malay":"Apabila huruf madd (ﺍ,ﻭ,ﻯ) bertemu dengan hamzah (ء) dalam perkataan yang sama, ia menjadi Mad Wajib Muttasil.",
-      "harakat": "4 & 5 harakat"
+      "harakat": "4 & 5 harakat",
+      "image": {
+        "path": "assets/images/mutasir.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 3"
+
     },
+
     {
       "id": 12,
       "name": "Mad Jaiz Munfasil",
       "english": "When the letter madd meets a hamzah (ء) in the separate word ",
       "malay":"Apabila hurud mad bertemu dengan hamzah dalam dua perkataan",
-      "harakat": "2,4,6 harakat"
+      "harakat": "4,5, harakat",
+      "image": {
+        "path": "assets/images/munfasil.png",
+        "width": 100,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 4"
     },
     {
       "id": 13,
       "name": "Mad Aridh lil Sukun",
       "english": "Mad Aridh happens when a Mad Asli meets a temporary sukun due to waqf or stopping.",
       "malay":"Mad Aridh berlaku apabila Mad Asli bertemu dengan sukun sementara disebabkan oleh waqaf atau berhenti.",
-      "harakat": "2,4,6 harakat"
+      "harakat": "2,4,6 harakat",
+      "image": {
+        "path": "assets/images/sukun.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 4"
     },
+
     {
       "id": 14,
       "name": "Mad Iwad",
       "english": "Mad Iwad occurs only at the end of a word that has tanween fathah or fatahatan and the reader intents to make waqf.",
       "malay":"Mad Iwad berlaku hanya di hujung perkataan yang mempunyai tanween fathah atau fatahatan dan pembaca berniat untuk membuat waqaf.",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/madIwad.png",
+        "width": 170,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-'AADIYAT (100) : 3"
     },
     {
       "id": 15,
       "name": "Mad Lin",
       "english": "Mad Lin happens when the letters ya (يْ) or waw (وْ) sakin preceded by a fathah and followed by a temporary sukun because of waqf.",
       "malay":"Mad Lin berlaku apabila huruf ya (يْ) atau waw (وْ) sakin yang berbaris oleh fathah dan diikuti oleh sukun sementara disebabkan oleh waqf.",
-      "harakat": "2,4,6 harakat"
+      "harakat": "2,4,6 harakat",
+      "image": {
+        "path": "assets/images/madLin.png",
+        "width": 220,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-QURAISY (106) : 3"
     },
     {
       "id": 16,
@@ -135,33 +176,104 @@
     {
       "id": 20,
       "name": "Mad Silah Qasirah",
-      "english": "To be recited with 2 harakat.",
-      "malay":"Dibaca dengan 2 harakat.",
-      "harakat": "2 harakat"
+      "english": "Qasirah means short. It occurs when after the letter Ha Dhamir (ه), there is a letter other than the hamzah (ء). It is pronounced with only 2 harakat when continuing the recitation.",
+      "malay":"Qasirah bermaksud pendek. Terjadi apabila selepas Ha Dhamir (ه) terdapat huruf selain huruf hamzah (ء). Dibaca dengan kadar 2 harakat sahaja ketika sambungkan bacaan.",
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/qasirah.png",
+        "width": 190,  
+        "height": 80 
+      },
+      "exampleAyat": "AL-'ABASA' (80) : 6"
     },
     {
       "id": 21,
       "name": "Mad Silah Tawilah",
       "english": "Its occurs on the letter of Ha Dhomir(pronoun) where it is located between 2 letters where it is either fathah,kasrah or dhommah and there is a hamzah after it. It also part of madd jaiz munfasil originally because knotted ha meets hamzah in two words.",
       "malay":"Ia berlaku pada huruf Ha Dhomir (kata ganti) di mana ia terletak di antara 2 huruf di mana ia boleh berupa fathah, kasrah, atau dhommah dan terdapat hamzah selepasnya. Ia juga sebahagian daripada madd jaiz munfasil pada asalnya kerana huruf Ha yang diikat bertemu dengan hamzah dalam dua perkataan.",
-      "harakat": "4,5 harakat"
+      "harakat": "4,5 harakat",
+      "image": {
+        "path": "assets/images/tawilah.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 255"
     },
+
     {
       "id": 22,
-      "name": "Qalqalah",
-      "english": "Qalqalah literally means shaking. The letters of qalqalah are  (ق ط ب ج د).  Whenever these letters are sakin, it will be read with a shaking or a bounce.",
-      "malay":"Qalqalah secara harfiah bermaksud gemetar. Huruf-huruf qalqalah adalah (ق ط ب ج د). Apabila huruf-huruf ini berada dalam keadaan sakin, ia akan dibaca dengan gemetar atau terkejut.",
-      "harakat": "-"
+      "name": "Tafkhim (ر)",
+      "english": "Whenever a (ر) has a fathah it will be read thick.",
+      "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/tafkhim.png",
+        "width": 250,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-FATIHAH (1) : 2"
+
     },
     {
       "id": 23,
-      "name": "Thick Ra (ر)",
-      "english": "Whenever a (ر) has a fathah it will be read thick.",
-      "malay":"Apabila (ر) mempunyai fathah, ia akan dibaca dengan tebal.",
-      "harakat": "-"
+      "name": " (ر)Tarqiq",
+      "english": "Ra sukun, before the letter line up kasrah , after it is not an istila letter.",
+      "malay":"Ra sukun, sebelumnya huruf berbaris kasrah, selepasnya bukan huruf isti’la’.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/tarqiq.png",
+        "width": 300,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 6"
+
+    },
+
+    {
+      "id": 24,
+      "name": "Qalqalah Sughra",
+      "english": "Sughra means small, referring to the smallest or lowest tone. It occurs when a letter with a qalqalah (ق ط ب ج د) sign (a diacritical mark indicating a slight bounce or vibration) is located in the middle of a word or in the middle of a reading.",
+      "malay": "Sughra bermaksud kecil, merujuk kepada lantunan yang paling kecil atau rendah. Ia terjadi apabila huruf qalqalah (ق ط ب ج د) bertanda sukun berada di pertengahan kalimah, atau berada di pertengahan bacaan.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahSughra.png",
+        "width": 140,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-ALAQ (96) : 10"
+
+    },
+    
+    {
+      "id": 25,
+      "name": "Qalqalah Kubra",
+      "english": "The term Kubra means big or large, referring to a powerful but moderate intonation. It occurs when prolonging the recitation on a letter with qalqalah (ق ط ب ج د) at the end of a word, and that letter is not marked with a shaddah. The sukun (pausing) on the letter with qalqalah in this case is a sukun 'aridh (coming sukun) due to stopping (waqf) on it.",
+      "malay":"Kubra bermaksud besar, merujuk kepada lantunan yang sederhana kuat. Ia terjadi apabila mewaqafkan bacaan pada huruf qalqalah (ق ط ب ج د) yang berada dihujung kalimah, dan huruf tersebut tidak bertanda syaddah. Sukun pada huruf qalqalah di sini merupakan sukun yang ‘aridh (mendatang) disebabkan waqaf padanya.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahKubra.png",
+        "width": 200,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-FALAQ (113) : 1"
+
+
+    },
+
+    {
+      "id": 26,
+      "name": "Qalqalah Akhbar",
+      "english": "Akbar means the largest, referring to the most powerful or intense enunciation. It occurs when stopping the recitation on a letter of qalqalah (ق ط ب ج د) at the end of a word, and the letter has a **syaddah** mark. The **sukun** (stop) on the **qalqalah** letter in this case is a **sukun 'aridh** (coming to a stop) due to stopping on it.",
+      "malay":"Akbar bermaksud paling besar, merujuk kepada lantunan yang paling kuat. Ia berlaku apabila mewaqafkan bacaan pada huruf qalqalah (ق ط ب ج د) yang berada di hujung kalimah, dan huruf tersebut bertanda syaddah. Sukun pada huruf qalqalah di sini merupakan sukun yang ‘aridh (mendatang) disebabkan waqaf padanya.",
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/qalqalahAkhbar.png",
+        "width": 230,  
+        "height": 100 
+      },
+      "exampleAyat": "AL-MASAD (111) : 1"
+
     }
-  
-  
-  
-  ]
+
+]
   
