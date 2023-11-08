@@ -23,7 +23,7 @@ import 'Tajwid_Details/mad2Harakat.dart';
 import 'Tajwid_Details/mad4_5Harakat.dart';
 import 'Tajwid_Details/qalqalah.dart';
 import 'Tajwid_Details/thickRa.dart';
-import 'Tajwid_Details/iqlab.dart';
+import 'Tajwid_Details/iqlab_details.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'language_page.dart';
 
@@ -270,9 +270,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
         return Colors.blue;
-      } else if (isIqlabDetectedInVerse && iqlabCharacter(verse, currentIndex)) {
-        return Colors.cyan;
-      }
+      } 
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
@@ -284,6 +282,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
+      } else if (isIqlabDetectedInVerse && iqlabCharacter(verse, currentIndex)) {
+        return Colors.purple;
       }
     }
     return Colors.black;
@@ -429,7 +429,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'HUKUM RA ',
+                      'Hukum Ra ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
@@ -527,7 +527,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ListTile(
                 leading: const Icon(
                   Icons.bookmarks,
-                  color: Colors.cyan,
+                  color: Colors.purple,
                 ),
                 title: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -543,7 +543,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                           isIqlabDetectedInVerse = value;
                         });
                       },
-                      activeColor: Colors.cyan,
+                      activeColor: Colors.purple,
                       inactiveThumbColor: Colors.black,
                     ),
                   ],
@@ -571,7 +571,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             Color mad4or5Harakat = Colors.green;
             Color qalqalah = Colors.pink;
             Color thickRa = Colors.blue;
-            Color iqlab = Colors.cyan;
+            Color iqlab = Colors.purple;
 
             for (int i = 0; i < verseText.length; i++) {
               if (mad2Harakat ==
@@ -654,7 +654,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               iqlabIconButton = IconButton(
                 icon: const Icon(
                   Icons.circle,
-                  color: Colors.cyan,
+                  color: Colors.purple,
                 ),
                 onPressed: () {
                   iqlabBottomSheet(context);
@@ -955,7 +955,7 @@ void iqlabBottomSheet(BuildContext context) {
         child: Container(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
-          child: iqlab(),
+          child: iqlabBottom(),
         ),
       );
     },

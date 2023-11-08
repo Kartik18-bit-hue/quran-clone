@@ -100,6 +100,8 @@ flutter:
     - assets/images/mutasir.png
     - assets/images/munfasil.png
     - assets/images/tawilah.png
+    - assets/images/iqlabb.png
+
   fonts:
     - family: Amiri
       fonts:

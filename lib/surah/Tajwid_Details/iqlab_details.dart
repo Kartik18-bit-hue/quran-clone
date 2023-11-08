@@ -8,12 +8,12 @@ import 'package:intl/intl.dart';
 
 import '../../const.dart';
 
-class iqlab extends StatefulWidget {
+class iqlabBottom extends StatefulWidget {
   @override
-  _iqlabState createState() => _iqlabState();
+  _iqlabBottomState createState() => _iqlabBottomState();
 }
 
-class _iqlabState extends State<iqlab> {
+class _iqlabBottomState extends State<iqlabBottom> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
