@@ -89,6 +89,14 @@ flutter:
     - assets/images/qalqalahSughra.png
     - assets/images/qalqalahKubra.png
     - assets/images/qalqalahAkhbar.png
+
+    - assets/images/tafkhim.png
+    - assets/images/tarqiq.png
+    - assets/images/madAsli.png
+    - assets/images/madIwad.png
+    - assets/images/madLin.png
+    - assets/images/qasirah.png
+    
     - assets/images/mutasir.png
     - assets/images/munfasil.png
     - assets/images/tawilah.png

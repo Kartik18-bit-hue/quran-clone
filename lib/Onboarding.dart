@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 import 'package:lottie/lottie.dart';
-import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/surah_list.dart';
+import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({Key? key}) : super(key: key);
@@ -56,7 +56,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           onFinish: () {
             markOnboardingComplete(); // Mark onboarding as completed for this user.
             Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => const SurahListScreen()));
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const SurahListScreen()));
           },
           skipTextButton: Text(
             AppLocalizations.of(context)!.skip,
@@ -86,7 +88,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     alignment: Alignment.center,
                     child: Text(
                       "Qur'an Tajweed",
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   Text(
@@ -105,7 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     alignment: Alignment.center,
                     child: Text(
                       AppLocalizations.of(context)!.benefit,
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   Align(
