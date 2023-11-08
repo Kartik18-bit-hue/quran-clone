@@ -153,7 +153,7 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: AppLocalizations.of(context)!.exampleAyat,
+                              text: AppLocalizations.of(context)!.example,
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             WidgetSpan(
