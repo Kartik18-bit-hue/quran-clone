@@ -263,8 +263,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madBadal(verse, currentIndex)) {
         return Colors.orange;
-
-      }else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
+      } else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
         return Colors.blue;
       }
     }
@@ -423,7 +422,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Tafkhim & Tarqiq  ',
+                      'HUKUM RA ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
@@ -879,7 +878,7 @@ void mad2HarakatBottomSheet(BuildContext context) {
           topRight: Radius.circular(30),
         ),
         child: Container(
-          height: MediaQuery.of(context).size.height / 
+          height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad2Harakat(),
         ),
