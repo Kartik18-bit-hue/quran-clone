@@ -37,11 +37,11 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
 
   Future<void> loadSurahData() async {
     final jsonString =
-    await rootBundle.loadString('assets/json/tajwid_list2.json');
+        await rootBundle.loadString('assets/json/tajwid_list2.json');
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [11, 12,21];
+    final desiredIds = [11, 12, 21];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
@@ -82,9 +82,9 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: primaryColor,
+        backgroundColor: octonary,
         appBar: AppBar(
-          backgroundColor: primaryColor,
+          backgroundColor: octonary,
           title: Text(
             AppLocalizations.of(context)!.mad4_5Harakat_title,
             textAlign: TextAlign.start,
@@ -99,13 +99,13 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
             // Add Opacity widget here to control background opacity
             Opacity(
               opacity:
-              isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
+                  isOverlayVisible ? 0.5 : 1.0, // Adjust the opacity as needed
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount:
-                    2, // Change this to control the number of columns
+                        2, // Change this to control the number of columns
                   ),
                   itemCount: surahData.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -146,134 +146,143 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
                   ),
                   padding: const EdgeInsets.all(20),
                   margin: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: AppLocalizations.of(context)!.example,
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            WidgetSpan(
-                              child: Container(
-                                margin: const EdgeInsets.only(top: 10),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.brown.withOpacity(0.5),
-                                      blurRadius: 5,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Column(
-                                  children: [
-                                    Image.asset(
-                                      imagePath!,
-                                      width: imageWidth,
-                                      height: imageHeight,
-                                      fit: BoxFit.contain,
-                                    ),
-                                    Container(
-                                      margin: const EdgeInsets.only(bottom: 4),
-                                      decoration: const BoxDecoration(
-                                        border: Border(
-                                          bottom: BorderSide(
-                                            color: Colors.brown,
-                                            width: 2,
+                  child: SingleChildScrollView(
+                    // Wrap your content in a SingleChildScrollView widget
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: AppLocalizations.of(context)!.example,
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              WidgetSpan(
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.brown.withOpacity(0.5),
+                                        blurRadius: 5,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Image.asset(
+                                        imagePath!,
+                                        width: imageWidth,
+                                        height: imageHeight,
+                                        fit: BoxFit.contain,
+                                      ),
+                                      Container(
+                                        margin:
+                                            const EdgeInsets.only(bottom: 4),
+                                        decoration: const BoxDecoration(
+                                          border: Border(
+                                            bottom: BorderSide(
+                                              color: Colors.brown,
+                                              width: 2,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    Text(
-                                      '${selectedSurahData?['exampleAyat']}',
-                                      style: textStyle,
-                                    ),
-                                  ],
+                                      Text(
+                                        '${selectedSurahData?['exampleAyat']}',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.grey,
+                                        ),
+                                      )
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                            WidgetSpan(
-                              child: Container(
-                                margin: const EdgeInsets.only(top: 4),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: Colors.yellow,
-                                      width: 2,
+                              WidgetSpan(
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 4),
+                                  decoration: const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                        color: Colors.yellow,
+                                        width: 2,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                          style: textStyle,
+                            ],
+                            style: textStyle,
+                          ),
+                          textAlign: TextAlign.justify,
                         ),
-                        textAlign: TextAlign.justify,
-                      ),
-                      const SizedBox(height: 10),
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: AppLocalizations.of(context)!.explaination,
-                              style:
-                              const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            TextSpan(
-                              text: getExplanation(context, selectedSurahData),
-                            ),
-                          ],
-                          style: textStyle,
-                        ),
-                        textAlign: TextAlign.justify,
-                      ),
-                      const SizedBox(height: 10),
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: AppLocalizations.of(context)!.harakat,
-                              style:
-                              const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            WidgetSpan(
-                              child: Text(
-                                ' : ${selectedSurahData?['harakat']}',
-                                style: textStyle,
+                        const SizedBox(height: 10),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(context)!.explaination,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
                               ),
-                            ),
-                            WidgetSpan(
-                              child: Container(
-                                margin: const EdgeInsets.only(
-                                    top: 4), // Adjust the margin as needed
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: Colors
-                                          .yellow, // You can change this to the desired color
-                                      width:
-                                      2, // You can change this to the desired line width
+                              TextSpan(
+                                text:
+                                    getExplanation(context, selectedSurahData),
+                              ),
+                            ],
+                            style: textStyle,
+                          ),
+                          textAlign: TextAlign.justify,
+                        ),
+                        const SizedBox(height: 10),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: AppLocalizations.of(context)!.harakat,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              WidgetSpan(
+                                child: Text(
+                                  ' : ${selectedSurahData?['harakat']}',
+                                  style: textStyle,
+                                ),
+                              ),
+                              WidgetSpan(
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      top: 4), // Adjust the margin as needed
+                                  decoration: const BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                        color: Colors
+                                            .yellow, // You can change this to the desired color
+                                        width:
+                                            2, // You can change this to the desired line width
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                          style: textStyle,
+                            ],
+                            style: textStyle,
+                          ),
+                          textAlign: TextAlign.justify,
                         ),
-                        textAlign: TextAlign.justify,
-                      ),
-                      const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: hideOverlay,
-                        child: Text(AppLocalizations.of(context)!.close),
-                      ),
-                    ],
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: hideOverlay,
+                          child: Text(AppLocalizations.of(context)!.close),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
