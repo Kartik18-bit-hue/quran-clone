@@ -51,15 +51,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
+  
+  //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
-  bool isHarakat2DetectedInVerse = false; //Tajwid Function
+  bool isHarakat2DetectedInVerse = false; 
   bool isIqlabDetectedInVerse = false;
-
-
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
+  
   bool isAllSwitchesOn = false; //all Tajwid Function
 
   void toggleAllSwitches(bool value) {
@@ -222,7 +223,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isIkhfaHakikiDetectedInVerse &&
           ikhfaHakiki2(verse, currentIndex)) {
-        return Colors.green;
+        return Colors.indigo;
       }
     }
 
@@ -257,7 +258,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
     if (currentIndex >= 1 && currentIndex < verse.length - 2) {
       if (isIkhfaHakikiDetectedInVerse && ikhfaHakiki3(verse, currentIndex)) {
-        return Colors.green;
+        return Colors.indigo;
       }
     }
 
@@ -287,7 +288,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.blue;
       } else if (isIkhfaHakikiDetectedInVerse &&
           ikhfaHakiki(verse, currentIndex)) {
-        return Colors.green;
+        return Colors.indigo;
       }
     }
 
@@ -304,10 +305,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.purple;
       } else if (isIdghamDetectedInVerse &&
           idghamBilaghunnah(verse, currentIndex)) {
-        return Colors.green;
+        return Colors.yellow;
       } else if (isIdghamDetectedInVerse &&
           idghamMaalghunnah(verse, currentIndex)) {
-        return Colors.green;
+        return Colors.yellow;
       }
     }
     return Colors.black;
@@ -447,56 +448,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               ListTile(
                 leading: const Icon(
                   Icons.bookmarks,
-                  color: Colors.green,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Idgham  ',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    Switch(
-                      value: isIdghamDetectedInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isIdghamDetectedInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.green,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.green,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Ikhfa Hakiki  ',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    Switch(
-                      value: isIkhfaHakikiDetectedInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isIkhfaHakikiDetectedInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.green,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
                   color: Colors.blue,
                 ),
                 title: Row(
@@ -514,6 +465,57 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         });
                       },
                       activeColor: Colors.blue,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.indigo,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Ikhfa Hakiki  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIkhfaHakikiDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIkhfaHakikiDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.indigo,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.purple,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Iqlab',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIqlabDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIqlabDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.purple,
                       inactiveThumbColor: Colors.black,
                     ),
                   ],
@@ -598,26 +600,27 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
+
               ListTile(
                 leading: const Icon(
                   Icons.bookmarks,
-                  color: Colors.purple,
+                  color: Colors.yellow,
                 ),
                 title: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Iqlab',
+                      'Idgham  ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
-                      value: isIqlabDetectedInVerse,
+                      value: isIdghamDetectedInVerse,
                       onChanged: (value) {
                         setState(() {
-                          isIqlabDetectedInVerse = value;
+                          isIdghamDetectedInVerse = value;
                         });
                       },
-                      activeColor: Colors.purple,
+                      activeColor: Colors.yellow,
                       inactiveThumbColor: Colors.black,
                     ),
                   ],
@@ -640,12 +643,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconQalqalah = false;
             bool iconThickRa = false;
             bool iconIqlab = false;
+            bool iconIkhfaq = false;
+            bool iconIdgham = false;            
 
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
             Color qalqalah = Colors.pink;
             Color thickRa = Colors.blue;
             Color iqlab = Colors.purple;
+            Color ikhfaq = Colors.indigo;
+            Color idgham = Colors.yellow;
 
             for (int i = 0; i < verseText.length; i++) {
               if (mad2Harakat ==
@@ -667,6 +674,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                if (iqlab ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIqlab = true;
+              }
+              if (ikhfaq ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIkhfaq = true;
+              }
+              if (idgham ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIdgham = true;
               }
             }
 
@@ -736,6 +751,32 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               );
             }
 
+            IconButton? ikhfaqIconButton;
+            if (iconIkhfaq) {
+              ikhfaqIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.indigo,
+                ),
+                onPressed: () {
+                  // iqlabBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? idghamIconButton;
+            if (iconIdgham) {
+              idghamIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.yellow,
+                ),
+                onPressed: () {
+                  // iqlabBottomSheet(context);
+                },
+              );
+            }
+
             final subtitle = Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -754,6 +795,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     qalqalahIconButton ?? const SizedBox(),
                     thickRaIconButton ?? const SizedBox(),
                     iqlabIconButton ?? const SizedBox(),
+                    ikhfaqIconButton ?? const SizedBox(),
+                    idghamIconButton ?? const SizedBox(),
+
 
                     PopupMenuButton<int>(
                       icon: const Icon(
