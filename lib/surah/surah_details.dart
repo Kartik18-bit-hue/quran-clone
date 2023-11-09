@@ -686,7 +686,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               }
             }
 
-            // Create mad2Harakat IconButton based on the value of 'icon'
+            // Create mad2Harakat IconButton based on the value of 'icon'x
             IconButton? mad2HarakatIconButton;
             if (iconMad2Harakat) {
               mad2HarakatIconButton = IconButton(
