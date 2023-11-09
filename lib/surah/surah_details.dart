@@ -11,22 +11,24 @@ import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
-import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
 import 'package:share/share.dart';
 
 import '../hive_manager.dart';
 import '../main.dart';
 import '../tajwid_list.dart';
+import 'Tajwid_Details/ikhfa.dart';
+import 'Tajwid_Details/iqlab_details.dart';
 import 'Tajwid_Details/mad2Harakat.dart';
 import 'Tajwid_Details/mad4_5Harakat.dart';
 import 'Tajwid_Details/qalqalah.dart';
 import 'Tajwid_Details/thickRa.dart';
-import 'Tajwid_Details/iqlab_details.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
+import 'Tajwid_Details/idgham.dart';
 import 'language_page.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
@@ -51,16 +53,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
-  
+
   //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
-  bool isHarakat2DetectedInVerse = false; 
+  bool isHarakat2DetectedInVerse = false;
   bool isIqlabDetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
-  
+
   bool isAllSwitchesOn = false; //all Tajwid Function
 
   void toggleAllSwitches(bool value) {
@@ -301,7 +303,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
-      } else if (isIqlabDetectedInVerse && iqlabCharacter(verse, currentIndex)) {
+      } else if (isIqlabDetectedInVerse &&
+          iqlabCharacter(verse, currentIndex)) {
         return Colors.purple;
       } else if (isIdghamDetectedInVerse &&
           idghamBilaghunnah(verse, currentIndex)) {
@@ -470,7 +473,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
-              
               ListTile(
                 leading: const Icon(
                   Icons.bookmarks,
@@ -600,7 +602,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
-
               ListTile(
                 leading: const Icon(
                   Icons.bookmarks,
@@ -644,7 +645,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconThickRa = false;
             bool iconIqlab = false;
             bool iconIkhfaq = false;
-            bool iconIdgham = false;            
+            bool iconIdgham = false;
 
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
@@ -671,7 +672,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
               }
-               if (iqlab ==
+              if (iqlab ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIqlab = true;
               }
@@ -759,7 +760,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   color: Colors.indigo,
                 ),
                 onPressed: () {
-                  // iqlabBottomSheet(context);
+                  // ikhfaBottomSheet(context);
+                  ikhfaBottomSheet(context);
                 },
               );
             }
@@ -773,6 +775,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
                 onPressed: () {
                   // iqlabBottomSheet(context);
+                  idghamBottomSheet(context);
                 },
               );
             }
@@ -797,7 +800,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     iqlabIconButton ?? const SizedBox(),
                     ikhfaqIconButton ?? const SizedBox(),
                     idghamIconButton ?? const SizedBox(),
-
 
                     PopupMenuButton<int>(
                       icon: const Icon(
@@ -1074,6 +1076,47 @@ void iqlabBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: iqlabBottom(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void ikhfaBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: ikhfa(),
+        ),
+      );
+    },
+  );
+}
+
+void idghamBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: idgham(),
         ),
       );
     },

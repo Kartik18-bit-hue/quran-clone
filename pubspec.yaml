@@ -101,6 +101,9 @@ flutter:
     - assets/images/munfasil.png
     - assets/images/tawilah.png
     - assets/images/iqlabb.png
+    - assets/images/ikhfahakiki.png
+    - assets/images/idghambilaghunnah.png
+    - assets/images/idghambighunnah.png
 
   fonts:
     - family: Amiri
