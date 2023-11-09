@@ -47,7 +47,14 @@
       "name": "Iqlab",
       "english": "Iqlab literally means to change. If a nun sakin or tanwin is followed by a (ب) iqlab will take place, i.e. the nun sakin or tanwin will be changed into a (م) and read with 2 harakat ghunnah.",
       "malay":"Iqlab secara harfiah bermaksud untuk menukar. Jika nun sakin atau tanwin diikuti oleh (ب), iqlab akan berlaku, iaitu nun sakin atau tanwin akan ditukar kepada (م)",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/iqlabb.png",
+        "width": 240,  
+        "height": 90 
+      },
+      "exampleAyat": "AL-HUMAZAH (104) : 4"
+
     },
     {
       "id": 7,
