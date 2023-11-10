@@ -24,12 +24,16 @@
 "qalqalah_title":"QALQALAH",
 "mad2Harakat_title":"MAD 2 HARAKAT",
 "mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
+"iqlab_title":"IQLAB",
+
+
 
 "tajweed_title":"TAJWID",
 "surah_list_hb":"SENARAI SURAH",
 "bookmark_page_hb":"PENANDA",
 "verse":"Ayat",
 
-"explanationLang": "malay"
-
+"explanationLang": "malay",
+"ikhfa_hakiki_title": "IKHFA HAKIKI",
+"idgham_title": "IDGHAM"
 }

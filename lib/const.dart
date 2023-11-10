@@ -27,5 +27,6 @@ const octonary =
 // Half Dark Brown : Color(0xffA47A69);
 // light Brown     : Color(0xffC9A479);
 // List of Surah Background Color(0xffE9E0D8);
+//merge with amira2345
 //merge with amira2
 //Merge and pull test

@@ -9,6 +9,9 @@ import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
@@ -18,11 +21,14 @@ import 'package:share/share.dart';
 import '../hive_manager.dart';
 import '../main.dart';
 import '../tajwid_list.dart';
+import 'Tajwid_Details/ikhfa.dart';
+import 'Tajwid_Details/iqlab_details.dart';
 import 'Tajwid_Details/mad2Harakat.dart';
 import 'Tajwid_Details/mad4_5Harakat.dart';
 import 'Tajwid_Details/qalqalah.dart';
 import 'Tajwid_Details/thickRa.dart';
 import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
+import 'Tajwid_Details/idgham.dart';
 import 'language_page.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
@@ -47,10 +53,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
+
+  //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
   bool isMadInVerse = false;
-  bool isHarakat2DetectedInVerse = false; //Tajwid Function
+  bool isHarakat2DetectedInVerse = false;
+  bool isIqlabDetectedInVerse = false;
+  bool isIdghamDetectedInVerse = false;
+  bool isIkhfaHakikiDetectedInVerse = false;
 
   bool isAllSwitchesOn = false; //all Tajwid Function
 
@@ -61,6 +72,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       isQalqalahInVerse = value;
       isMadInVerse = value;
       isHarakat2DetectedInVerse = value;
+      isIqlabDetectedInVerse = value;
+      isIdghamDetectedInVerse = value;
+      isIkhfaHakikiDetectedInVerse = value;
     });
   }
 
@@ -209,6 +223,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil5(verse, currentIndex)) {
         return Colors.green;
+      } else if (isIkhfaHakikiDetectedInVerse &&
+          ikhfaHakiki2(verse, currentIndex)) {
+        return Colors.indigo;
       }
     }
 
@@ -241,6 +258,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       }
     }
 
+    if (currentIndex >= 1 && currentIndex < verse.length - 2) {
+      if (isIkhfaHakikiDetectedInVerse && ikhfaHakiki3(verse, currentIndex)) {
+        return Colors.indigo;
+      }
+    }
+
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
       if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
@@ -265,6 +288,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isThickRaDetectedInVerse && nipisRa(verse, currentIndex)) {
         return Colors.blue;
+      } else if (isIkhfaHakikiDetectedInVerse &&
+          ikhfaHakiki(verse, currentIndex)) {
+        return Colors.indigo;
       }
     }
 
@@ -277,6 +303,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
+      } else if (isIqlabDetectedInVerse &&
+          iqlabCharacter(verse, currentIndex)) {
+        return Colors.purple;
+      } else if (isIdghamDetectedInVerse &&
+          idghamBilaghunnah(verse, currentIndex)) {
+        return Colors.yellow;
+      } else if (isIdghamDetectedInVerse &&
+          idghamMaalghunnah(verse, currentIndex)) {
+        return Colors.yellow;
       }
     }
     return Colors.black;
@@ -422,7 +457,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'HUKUM RA ',
+                      'Hukum Ra ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
@@ -433,6 +468,56 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         });
                       },
                       activeColor: Colors.blue,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.indigo,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Ikhfa Hakiki  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIkhfaHakikiDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIkhfaHakikiDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.indigo,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.purple,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Iqlab',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIqlabDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIqlabDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.purple,
                       inactiveThumbColor: Colors.black,
                     ),
                   ],
@@ -517,6 +602,31 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.yellow,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Idgham  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIdghamDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIdghamDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.yellow,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -533,10 +643,18 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconMad4or5Harakat = false;
             bool iconQalqalah = false;
             bool iconThickRa = false;
+            bool iconIqlab = false;
+            bool iconIkhfaq = false;
+            bool iconIdgham = false;
+
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
             Color qalqalah = Colors.pink;
             Color thickRa = Colors.blue;
+            Color iqlab = Colors.purple;
+            Color ikhfaq = Colors.indigo;
+            Color idgham = Colors.yellow;
+
             for (int i = 0; i < verseText.length; i++) {
               if (mad2Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
@@ -554,9 +672,21 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
               }
+              if (iqlab ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIqlab = true;
+              }
+              if (ikhfaq ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIkhfaq = true;
+              }
+              if (idgham ==
+                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
+                iconIdgham = true;
+              }
             }
 
-            // Create mad2Harakat IconButton based on the value of 'icon'
+            // Create mad2Harakat IconButton based on the value of 'icon'x
             IconButton? mad2HarakatIconButton;
             if (iconMad2Harakat) {
               mad2HarakatIconButton = IconButton(
@@ -609,6 +739,47 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               );
             }
 
+            IconButton? iqlabIconButton;
+            if (iconIqlab) {
+              iqlabIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.purple,
+                ),
+                onPressed: () {
+                  iqlabBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? ikhfaqIconButton;
+            if (iconIkhfaq) {
+              ikhfaqIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.indigo,
+                ),
+                onPressed: () {
+                  // ikhfaBottomSheet(context);
+                  ikhfaBottomSheet(context);
+                },
+              );
+            }
+
+            IconButton? idghamIconButton;
+            if (iconIdgham) {
+              idghamIconButton = IconButton(
+                icon: const Icon(
+                  Icons.circle,
+                  color: Colors.yellow,
+                ),
+                onPressed: () {
+                  // iqlabBottomSheet(context);
+                  idghamBottomSheet(context);
+                },
+              );
+            }
+
             final subtitle = Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -626,6 +797,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     mad4or5HarakatIconButton ?? const SizedBox(),
                     qalqalahIconButton ?? const SizedBox(),
                     thickRaIconButton ?? const SizedBox(),
+                    iqlabIconButton ?? const SizedBox(),
+                    ikhfaqIconButton ?? const SizedBox(),
+                    idghamIconButton ?? const SizedBox(),
 
                     PopupMenuButton<int>(
                       icon: const Icon(
@@ -881,6 +1055,68 @@ void mad2HarakatBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad2Harakat(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void iqlabBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: iqlabBottom(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void ikhfaBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: ikhfa(),
+        ),
+      );
+    },
+  );
+}
+
+void idghamBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: Container(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: idgham(),
         ),
       );
     },

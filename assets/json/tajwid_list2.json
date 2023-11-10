@@ -33,35 +33,67 @@
       "name": "Idgham bi Ghunnah",
       "english": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ي و م ن) then Idhgam bi Ghunnah will take place. Idgham bi Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter with a 2 harakat ghunnah\n\nNote: If a ya or waw appears after a nun sakin in the same word, then idgham will not take place. It will become Izhar Mutlaq and be read clearly without any merging or ghunnah",
       "malay":"Idgham bermaksud untuk menggabungkan. Jika nun sakin atau tanwin diikuti oleh mana-mana huruf (ي و م ن), maka Idhgam bi Ghunnah akan berlaku. Idgham bi Ghunnah dibaca dengan menggabungkan bunyi nun sakin atau tanwin dengan huruf seterusnya dengan 2 harakat ghunnah.",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/idghambighunnah.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 123"
+
     },
     {
       "id": 5,
       "name": "Idgham bila Ghunnah",
       "english": "Idgham means to merge. If a nun sakin or tanwin is followed by any of the letters of (ل ر) then Idgham bila Ghunnah will take place. Idgham bila Ghunnah is read by merging the sound of nun sakin or tanwin with the next letter without any ghunnah",
       "malay":"Idgham bermaksud untuk menggabungkan. Jika nun sakin atau tanwin diikuti oleh mana-mana huruf (ل ر), maka Idgham bila Ghunnah akan berlaku. Idgham bila Ghunnah dibaca dengan menggabungkan bunyi nun sakin atau tanwin dengan huruf seterusnya tanpa ghunnah.",
-      "harakat": "-"
+      "harakat": "-",
+      "image": {
+        "path": "assets/images/idghambilaghunnah.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 5"
+
     },
     {
       "id": 6,
       "name": "Iqlab",
       "english": "Iqlab literally means to change. If a nun sakin or tanwin is followed by a (ب) iqlab will take place, i.e. the nun sakin or tanwin will be changed into a (م) and read with 2 harakat ghunnah.",
       "malay":"Iqlab secara harfiah bermaksud untuk menukar. Jika nun sakin atau tanwin diikuti oleh (ب), iqlab akan berlaku, iaitu nun sakin atau tanwin akan ditukar kepada (م)",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/iqlabb.png",
+        "width": 240,  
+        "height": 90 
+      },
+      "exampleAyat": "AL-HUMAZAH (104) : 4"
+
     },
     {
       "id": 7,
       "name": "Ikhfa’ Haqiqi",
       "english": "Ikhfa’ literally means to conceal or hide. If a nun sakin or tanwin is followed by letters other than the letters of Izhar, Idgham or Iqlab, then Ikhfa’ will take place and it will be read with 2 harakat ghunnah.",
       "malay":"Ikhfa’ secara harfiah bermaksud untuk menyembunyikan. Jika nun sakin atau tanwin diikuti oleh huruf selain huruf-huruf Izhar, Idgham, atau Iqlab, maka Ikhfa’ akan berlaku",
-      "harakat": "2 harakat"
+      "harakat": "2 harakat",
+      "image": {
+        "path": "assets/images/ikhfahakiki.png",
+        "width": 140,
+        "height": 100
+      },
+      "exampleAyat": "AL-BAQARAH (2) : 3"
+
     },
+
+
     {
       "id": 8,
       "name": "Idgham Mithlain",
       "english": "Idgham means to assimilate or merge. If the mim sakin (مْ) is followed by another م Idgham will take place. The first mim will be assimilated into the second mim and it will be read with a 2 harakat ghunnah.",
       "malay":" Idgham bermaksud untuk menggabungkan atau menyatukan. Jika mim sakin (مْ) diikuti oleh mim lain, maka Idgham akan berlaku. Mim pertama akan digabungkan dengan mim kedua",
       "harakat": "2 harakat"
+
+
     },
     {
       "id": 9,
