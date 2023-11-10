@@ -686,100 +686,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               }
             }
 
-            // Create mad2Harakat IconButton based on the value of 'icon'x
-            IconButton? mad2HarakatIconButton;
-            if (iconMad2Harakat) {
-              mad2HarakatIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.orange,
-                ),
-                onPressed: () {
-                  mad2HarakatBottomSheet(context);
-                },
-              );
-            }
-
-            IconButton? mad4or5HarakatIconButton;
-            if (iconMad4or5Harakat) {
-              mad4or5HarakatIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.green,
-                ),
-                onPressed: () {
-                  mad4_5HarakatBottomSheet(context);
-                },
-              );
-            }
-
-            IconButton? qalqalahIconButton;
-            if (iconQalqalah) {
-              qalqalahIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.pink,
-                ),
-                onPressed: () {
-                  qalqalahBottomSheet(context);
-                },
-              );
-            }
-
-            IconButton? thickRaIconButton;
-            if (iconThickRa) {
-              thickRaIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.blue,
-                ),
-                onPressed: () {
-                  thickRaBottomSheet(context);
-                },
-              );
-            }
-
-            // IconButton? iqlabIconButton;
-            // if (iconIqlab) {
-            //   iqlabIconButton = IconButton(
-            //     icon: const Icon(
-            //       Icons.circle,
-            //       color: Colors.purple,
-            //     ),
-            //     onPressed: () {
-            //       iqlabBottomSheet(context);
-            //     },
-            //   );
-            // }
-
-            IconButton? ikhfaqIconButton;
-            if (iconIkhfaq) {
-              ikhfaqIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.indigo,
-                ),
-                onPressed: () {
-                  // ikhfaBottomSheet(context);
-                  ikhfaBottomSheet(context);
-                },
-              );
-            }
-
-            IconButton? idghamIconButton;
-            if (iconIdgham) {
-              idghamIconButton = IconButton(
-                icon: const Icon(
-                  Icons.circle,
-                  color: Colors.yellow,
-                ),
-                onPressed: () {
-                  // iqlabBottomSheet(context);
-                  idghamBottomSheet(context);
-                },
-              );
-            }
-
             final subtitle = Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -894,6 +800,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                               ),
                             ),
                         ]
+                            // ignore: unnecessary_null_comparison
                             .where((item) => item != null)
                             .toList(); // Exclude null items
                       },
@@ -1063,7 +970,7 @@ void thickRaBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: thick_Ra(),
@@ -1084,7 +991,7 @@ void qalqalahBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: qalqalah(),
@@ -1105,7 +1012,7 @@ void mad4_5HarakatBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad4_5Harakat(),
@@ -1126,7 +1033,7 @@ void mad2HarakatBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad2Harakat(),
@@ -1147,7 +1054,7 @@ void iqlabBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: iqlabBottom(),
@@ -1168,7 +1075,7 @@ void ikhfaBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: ikhfa(),
@@ -1188,7 +1095,7 @@ void idghamBottomSheet(BuildContext context) {
           topLeft: Radius.circular(30), // Adjust the radius as needed
           topRight: Radius.circular(30),
         ),
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: idgham(),
