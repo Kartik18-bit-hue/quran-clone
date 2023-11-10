@@ -9,7 +9,7 @@ import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:share/share.dart';
 
 import '../const.dart';
-import '../surah/surah_details.dart';
+import '../surah_details.dart';
 import 'bookmarked_verse_model.dart';
 
 class GroupBookmark extends StatefulWidget {

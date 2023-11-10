@@ -3,7 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 import 'package:lottie/lottie.dart';
 import 'package:quran_tajweed3/const.dart';
-import 'package:quran_tajweed3/surah/surah_list.dart';
+import 'package:quran_tajweed3/surah_list.dart';
 import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
 
 class OnboardingScreen extends StatefulWidget {

@@ -18,18 +18,18 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 
-import '../hive_manager.dart';
-import '../main.dart';
-import '../tajwid_list.dart';
-import 'Tajwid_Details/ikhfa.dart';
-import 'Tajwid_Details/iqlab_details.dart';
-import 'Tajwid_Details/mad2Harakat.dart';
-import 'Tajwid_Details/mad4_5Harakat.dart';
-import 'Tajwid_Details/qalqalah.dart';
-import 'Tajwid_Details/thickRa.dart';
-import 'arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
-import 'Tajwid_Details/idgham.dart';
-import 'language_page.dart';
+import 'hive_manager.dart';
+import 'main.dart';
+import 'surah/Tajwid_Details/idgham.dart';
+import 'surah/Tajwid_Details/ikhfa.dart';
+import 'surah/Tajwid_Details/iqlab_details.dart';
+import 'surah/Tajwid_Details/mad2Harakat.dart';
+import 'surah/Tajwid_Details/mad4_5Harakat.dart';
+import 'surah/Tajwid_Details/qalqalah.dart';
+import 'surah/Tajwid_Details/thickRa.dart';
+import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
+import 'surah/language_page.dart';
+import 'tajwid_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -791,37 +791,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                 ),
                 Row(
-                  children: [const SizedBox(),
-                    GestureDetector(
-                      onTap: () {
-                        toggleBookmark(index, widget.surah['name'], bookmark);
-                      },
-                      child: Icon(
-                        Icons.bookmark,
-                        color:
-                        bookmarkStatus[index] ? Colors.red : Colors.black,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    GestureDetector(
-                      onTap: () {
-                        String translationText =
-                        currentTranslationLanguage == 'ms_MY'
-                            ? translation1![index].text
-                            : translation2![index].text;
-                        final shareText = 'Surah: ${widget.surah['name']}'
-                            ', Ayat: ${verse['verse']}'
-                            '\n${verse['text']}'
-                            '\n$translationText';
-                        Share.share(shareText);
-                      },
-                      child: const Icon(
-                        Icons.share,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const SizedBox(),
-
+                  children: [
                     PopupMenuButton<int>(
                       icon: const Icon(
                         Icons.more_vert,
@@ -927,7 +897,36 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                             .where((item) => item != null)
                             .toList(); // Exclude null items
                       },
-                    )
+                    ),
+                    const SizedBox(),
+                    GestureDetector(
+                      onTap: () {
+                        toggleBookmark(index, widget.surah['name'], bookmark);
+                      },
+                      child: Icon(
+                        Icons.bookmark,
+                        color:
+                            bookmarkStatus[index] ? Colors.red : Colors.black,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () {
+                        String translationText =
+                            currentTranslationLanguage == 'ms_MY'
+                                ? translation1![index].text
+                                : translation2![index].text;
+                        final shareText = 'Surah: ${widget.surah['name']}'
+                            ', Ayat: ${verse['verse']}'
+                            '\n${verse['text']}'
+                            '\n$translationText';
+                        Share.share(shareText);
+                      },
+                      child: const Icon(
+                        Icons.share,
+                        color: Colors.black,
+                      ),
+                    ),
                   ],
                 ),
               ],

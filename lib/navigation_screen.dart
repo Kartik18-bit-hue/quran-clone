@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:quran_tajweed3/bookmark/group.dart';
-import 'package:quran_tajweed3/surah/surah_list.dart';
+import 'package:quran_tajweed3/surah_list.dart';
 import 'package:quran_tajweed3/tajwid_list.dart';
 
 import 'const.dart';
