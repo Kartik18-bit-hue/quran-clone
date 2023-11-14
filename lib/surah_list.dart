@@ -182,8 +182,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
     return suggestions;
   }
 
-  TextEditingController _textEditingController =
-      TextEditingController(); //function for clear text field
+  TextEditingController _textEditingController = TextEditingController();
+
+  void resetSurahList() {
+    _textEditingController.clear(); // Clear text field
+    setState(() {
+      filteredSurahData = surahData.toList(); // Reset filtered list to initial state
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
@@ -230,7 +237,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ),
                   suffixIcon: GestureDetector(
                     onTap: () {
-                      _textEditingController.clear(); //Clear text function
+                      resetSurahList(); // Call the method to reset the SurahListScreen
                     },
                     child: Container(
                         padding: const EdgeInsets.only(right: 20),
