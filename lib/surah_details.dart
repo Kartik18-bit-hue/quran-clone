@@ -81,6 +81,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   // Add a variable to track the current translation language
   late String currentTranslationLanguage;
   late String currentFlagAsset;
+  late String currentLanguageText;
 
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
@@ -129,9 +130,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentTranslationLanguage == "ms_MY") {
       setState(() {});
       currentFlagAsset = 'assets/images/malaysia.png';
+      currentLanguageText = 'MY';
     } else {
       setState(() {});
       currentFlagAsset = 'assets/images/british.png';
+      currentLanguageText = 'ENG';
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -343,24 +346,35 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         // Toggle between Malay and English translations
                         if (currentTranslationLanguage == "ms_MY") {
                           currentTranslationLanguage = 'en';
-                          MyApp.of(context)!.setLocaleV1(const Locale
-                              .fromSubtags(
-                              languageCode:
-                                  'en')); // Toggle between Malaysian and US flags
-                          currentFlagAsset =
-                              currentFlagAsset = 'assets/images/british.png';
+                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'en'));
+                          currentFlagAsset = 'assets/images/british.png';
+                          currentLanguageText = 'ENG'; // Text to display when 'british.png' is clicked
                         } else {
                           currentTranslationLanguage = 'ms_MY';
-                          MyApp.of(context)!.setLocaleV1(
-                              const Locale.fromSubtags(languageCode: 'ms_MY'));
+                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'ms_MY'));
                           currentFlagAsset = 'assets/images/malaysia.png';
+                          currentLanguageText = 'MY'; // Text to display when 'malaysia.png' is clicked
                         }
                       });
                     },
-                    child: Image.asset(
-                      currentFlagAsset,
-                      width: 25, // Adjust the width as needed
-                      height: 25, // Adjust the height as needed
+                    child: Row(
+                      children: [
+                        Text(
+                          currentLanguageText,
+                          style: const TextStyle(
+                            fontSize: 16, // Adjust the font size
+                            fontWeight: FontWeight.bold, // Adjust the font weight
+                            color: Colors.white, // Change text color
+                            // Add more styling properties as needed
+                          ),
+                        ),
+                        const SizedBox(width: 8), // Add space between the image and text
+                        Image.asset(
+                          currentFlagAsset,
+                          width: 25, // Adjust the width as needed
+                          height: 25, // Adjust the height as needed
+                        ),
+                      ],
                     ),
                   ),
                 ],
