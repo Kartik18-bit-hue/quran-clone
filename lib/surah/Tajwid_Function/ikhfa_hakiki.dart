@@ -1,11 +1,4 @@
-const String fathah = "\u064E"; //baris atas
-const String kasrah = "\u0650"; //baris bawah
-const String dhammah = "\u064F"; //baris depan
-const String syaddah = "\u0651"; //syaddah @ sabdu
-const String tanwinBawah = "\u064D"; //baris bawah (tanwin)
-const String tanwinDepan = "\u064C"; //baris depan (tanwin)
-const String tanwinAtas = "\u064B"; //baris atas (tanwin)
-
+import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
 
 bool ikhfaHakiki(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {
@@ -19,51 +12,72 @@ bool ikhfaHakiki(String verse, int currentIndex) {
     String beforeChar3 = verse[currentIndex - 3];
     // String beforeChar4 = verse[currentIndex - 4];
 
-
     if ((currentCharacter == "ن" ||
-        currentCharacter == tanwinAtas ||
-        currentCharacter == tanwinBawah ||
-        currentCharacter == tanwinDepan) &&
+            currentCharacter == tanwinAtas ||
+            currentCharacter == tanwinBawah ||
+            currentCharacter == tanwinDepan) &&
         (nextCharacter == " ") &&
-        (nextCharacter2 == "ت" || nextCharacter2 == "ث" ||
-            nextCharacter2 == "ج" || nextCharacter2 == "د" ||
-            nextCharacter2== "ذ" || nextCharacter2 == "ز" ||
-            nextCharacter2 == "س" || nextCharacter2 == "ش" ||
-            nextCharacter2 == "ص" || nextCharacter2 == "ض" ||
-            nextCharacter2 == "ط" || nextCharacter2 == "ظ" ||
-            nextCharacter2 == "ف" || nextCharacter2 == "ق" ||
+        (nextCharacter2 == "ت" ||
+            nextCharacter2 == "ث" ||
+            nextCharacter2 == "ج" ||
+            nextCharacter2 == "د" ||
+            nextCharacter2 == "ذ" ||
+            nextCharacter2 == "ز" ||
+            nextCharacter2 == "س" ||
+            nextCharacter2 == "ش" ||
+            nextCharacter2 == "ص" ||
+            nextCharacter2 == "ض" ||
+            nextCharacter2 == "ط" ||
+            nextCharacter2 == "ظ" ||
+            nextCharacter2 == "ف" ||
+            nextCharacter2 == "ق" ||
             nextCharacter2 == "ك") &&
         (nextCharacter3 == fathah ||
             nextCharacter3 == kasrah ||
-            nextCharacter3 == dhammah)
-    ) {
+            nextCharacter3 == dhammah)) {
       return true;
     }
-      if ((currentCharacter == fathah || currentCharacter == kasrah ||
-        currentCharacter == dhammah) &&
-        (beforeChar == "ت" || beforeChar == "ث" || beforeChar == "ج" ||
-            beforeChar == "د" || beforeChar == "ذ" || beforeChar == "ز" ||
-            beforeChar == "س" || beforeChar == "ش" || beforeChar == "ص" ||
-            beforeChar == "ض" || beforeChar == "ط" || beforeChar == "ظ" ||
-            beforeChar == "ف" || beforeChar == "ق" || beforeChar == "ك") &&
+    if ((currentCharacter == fathah ||
+            currentCharacter == kasrah ||
+            currentCharacter == dhammah) &&
+        (beforeChar == "ت" ||
+            beforeChar == "ث" ||
+            beforeChar == "ج" ||
+            beforeChar == "د" ||
+            beforeChar == "ذ" ||
+            beforeChar == "ز" ||
+            beforeChar == "س" ||
+            beforeChar == "ش" ||
+            beforeChar == "ص" ||
+            beforeChar == "ض" ||
+            beforeChar == "ط" ||
+            beforeChar == "ظ" ||
+            beforeChar == "ف" ||
+            beforeChar == "ق" ||
+            beforeChar == "ك") &&
         (beforeChar2 == " ") &&
         (beforeChar3 == "ن" ||
             beforeChar3 == tanwinAtas ||
             beforeChar3 == tanwinBawah ||
-            beforeChar3 == tanwinDepan)
-    ) {
+            beforeChar3 == tanwinDepan)) {
       return true;
     }
 
-
     if ((currentCharacter == " ") &&
-        (nextCharacter == "ت" || nextCharacter == "ث" || nextCharacter == "ج" ||
+        (nextCharacter == "ت" ||
+            nextCharacter == "ث" ||
+            nextCharacter == "ج" ||
             nextCharacter == "د" ||
-            nextCharacter == "ذ" || nextCharacter == "ز" ||
-            nextCharacter == "س" || nextCharacter == "ش" ||
-            nextCharacter == "ص" || nextCharacter == "ض" ||
-            nextCharacter == "ط" || nextCharacter == "ظ" ||
-            nextCharacter == "ف" || nextCharacter == "ق" ||
+            nextCharacter == "ذ" ||
+            nextCharacter == "ز" ||
+            nextCharacter == "س" ||
+            nextCharacter == "ش" ||
+            nextCharacter == "ص" ||
+            nextCharacter == "ض" ||
+            nextCharacter == "ط" ||
+            nextCharacter == "ظ" ||
+            nextCharacter == "ف" ||
+            nextCharacter == "ق" ||
             nextCharacter == "ك") &&
         (nextCharacter2 == fathah ||
             nextCharacter2 == kasrah ||
@@ -71,19 +85,25 @@ bool ikhfaHakiki(String verse, int currentIndex) {
         (beforeChar == "ن" ||
             beforeChar == tanwinAtas ||
             beforeChar == tanwinBawah ||
-            beforeChar == tanwinDepan)
-    ) {
+            beforeChar == tanwinDepan)) {
       return true;
     }
 
-    if ((currentCharacter == "ت" || currentCharacter == "ث" ||
-        currentCharacter == "ج" || currentCharacter == "د" ||
-        currentCharacter == "ذ" || currentCharacter == "ز" ||
-        currentCharacter == "س" || currentCharacter == "ش" ||
-        currentCharacter == "ص" || currentCharacter == "ض" ||
-        currentCharacter == "ط" || currentCharacter == "ظ" ||
-        currentCharacter == "ف" || currentCharacter == "ق" ||
-        currentCharacter == "ك") &&
+    if ((currentCharacter == "ت" ||
+            currentCharacter == "ث" ||
+            currentCharacter == "ج" ||
+            currentCharacter == "د" ||
+            currentCharacter == "ذ" ||
+            currentCharacter == "ز" ||
+            currentCharacter == "س" ||
+            currentCharacter == "ش" ||
+            currentCharacter == "ص" ||
+            currentCharacter == "ض" ||
+            currentCharacter == "ط" ||
+            currentCharacter == "ظ" ||
+            currentCharacter == "ف" ||
+            currentCharacter == "ق" ||
+            currentCharacter == "ك") &&
         (nextCharacter == fathah ||
             nextCharacter == kasrah ||
             nextCharacter == dhammah) &&
@@ -91,38 +111,30 @@ bool ikhfaHakiki(String verse, int currentIndex) {
         (beforeChar2 == "ن" ||
             beforeChar2 == tanwinAtas ||
             beforeChar2 == tanwinBawah ||
-            beforeChar2 == tanwinDepan)
-
-
-    ) {
+            beforeChar2 == tanwinDepan)) {
       return true;
-
-
     }
   }
   return false;
 }
-
 
 bool ikhfaHakiki2(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 2) {
     String thirdFirstChar = verse[currentIndex];
-    String nextCharacter = verse[currentIndex + 1];
-    String nextCharacter2 = verse[currentIndex + 2];
 
-    if ((thirdFirstChar == "ن") &&
-        (nextCharacter == " ") &&
-        (nextCharacter2 == "ش" )
-    )
-    {
-      return true;
+    if (currentIndex + 3 < verse.length) {
+      String nextCharacter = verse[currentIndex + 1];
+      String nextCharacter2 = verse[currentIndex + 2];
+
+      if ((thirdFirstChar == "ن") &&
+          (nextCharacter == " ") &&
+          (nextCharacter2 == "ش")) {
+        return true;
+      }
     }
-
   }
   return false;
 }
-
-
 
 bool ikhfaHakiki3(String verse, int currentIndex) {
   if (currentIndex >= 2 && currentIndex < verse.length) {
@@ -136,67 +148,78 @@ bool ikhfaHakiki3(String verse, int currentIndex) {
     //String beforeChar3 = verse[currentIndex - 3];
     //String beforeChar4 = verse[currentIndex - 4];
 
-
     if ((currentCharacter == "ن" ||
-        currentCharacter == tanwinAtas ||
-        currentCharacter == tanwinBawah ||
-        currentCharacter == tanwinDepan) &&
-
-        (nextCharacter == "ت" || nextCharacter == "ث" ||
-            nextCharacter == "ج" || nextCharacter == "د" ||
-            nextCharacter== "ذ" || nextCharacter == "ز" ||
-            nextCharacter == "س" || nextCharacter == "ش" ||
-            nextCharacter == "ص" || nextCharacter == "ض" ||
-            nextCharacter == "ط" || nextCharacter == "ظ" ||
-            nextCharacter == "ف" || nextCharacter == "ق" ||
+            currentCharacter == tanwinAtas ||
+            currentCharacter == tanwinBawah ||
+            currentCharacter == tanwinDepan) &&
+        (nextCharacter == "ت" ||
+            nextCharacter == "ث" ||
+            nextCharacter == "ج" ||
+            nextCharacter == "د" ||
+            nextCharacter == "ذ" ||
+            nextCharacter == "ز" ||
+            nextCharacter == "س" ||
+            nextCharacter == "ش" ||
+            nextCharacter == "ص" ||
+            nextCharacter == "ض" ||
+            nextCharacter == "ط" ||
+            nextCharacter == "ظ" ||
+            nextCharacter == "ف" ||
+            nextCharacter == "ق" ||
             nextCharacter == "ك") &&
         (nextCharacter2 == fathah ||
             nextCharacter2 == kasrah ||
-            nextCharacter2 == dhammah)
-    ) {
+            nextCharacter2 == dhammah)) {
       return true;
     }
-      if ((currentCharacter == fathah || currentCharacter == kasrah ||
-        currentCharacter == dhammah) &&
-        (beforeChar == "ت" || beforeChar == "ث" || beforeChar == "ج" ||
-            beforeChar == "د" || beforeChar == "ذ" || beforeChar == "ز" ||
-            beforeChar == "س" || beforeChar == "ش" || beforeChar == "ص" ||
-            beforeChar == "ض" || beforeChar == "ط" || beforeChar == "ظ" ||
-            beforeChar == "ف" || beforeChar == "ق" || beforeChar == "ك") &&
-
+    if ((currentCharacter == fathah ||
+            currentCharacter == kasrah ||
+            currentCharacter == dhammah) &&
+        (beforeChar == "ت" ||
+            beforeChar == "ث" ||
+            beforeChar == "ج" ||
+            beforeChar == "د" ||
+            beforeChar == "ذ" ||
+            beforeChar == "ز" ||
+            beforeChar == "س" ||
+            beforeChar == "ش" ||
+            beforeChar == "ص" ||
+            beforeChar == "ض" ||
+            beforeChar == "ط" ||
+            beforeChar == "ظ" ||
+            beforeChar == "ف" ||
+            beforeChar == "ق" ||
+            beforeChar == "ك") &&
         (beforeChar2 == "ن" ||
             beforeChar2 == tanwinAtas ||
             beforeChar2 == tanwinBawah ||
-            beforeChar2 == tanwinDepan)
-    ) {
+            beforeChar2 == tanwinDepan)) {
       return true;
     }
 
-
-
-
-    if ((currentCharacter == "ت" || currentCharacter == "ث" ||
-        currentCharacter == "ج" || currentCharacter == "د" ||
-        currentCharacter == "ذ" || currentCharacter == "ز" ||
-        currentCharacter == "س" || currentCharacter == "ش" ||
-        currentCharacter == "ص" || currentCharacter == "ض" ||
-        currentCharacter == "ط" || currentCharacter == "ظ" ||
-        currentCharacter == "ف" || currentCharacter == "ق" ||
-        currentCharacter == "ك") &&
+    if ((currentCharacter == "ت" ||
+            currentCharacter == "ث" ||
+            currentCharacter == "ج" ||
+            currentCharacter == "د" ||
+            currentCharacter == "ذ" ||
+            currentCharacter == "ز" ||
+            currentCharacter == "س" ||
+            currentCharacter == "ش" ||
+            currentCharacter == "ص" ||
+            currentCharacter == "ض" ||
+            currentCharacter == "ط" ||
+            currentCharacter == "ظ" ||
+            currentCharacter == "ف" ||
+            currentCharacter == "ق" ||
+            currentCharacter == "ك") &&
         (nextCharacter == fathah ||
             nextCharacter == kasrah ||
             nextCharacter == dhammah) &&
-
         (beforeChar == "ن" ||
             beforeChar == tanwinAtas ||
             beforeChar == tanwinBawah ||
-            beforeChar == tanwinDepan)
-
-
-    ) {
+            beforeChar == tanwinDepan)) {
       return true;
-
-
     }
   }
   return false;

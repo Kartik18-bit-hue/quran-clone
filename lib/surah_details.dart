@@ -337,6 +337,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       color: septenaryColor, // Set the font color to black
                       fontWeight:
                           FontWeight.bold, // Set the font weight to bold
+                          fontSize: 18,
                     ),
                   ),
                   const Spacer(),
