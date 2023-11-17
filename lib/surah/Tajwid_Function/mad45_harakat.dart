@@ -301,14 +301,16 @@ bool madWajibMuttasil4(String verse, int currentIndex) {
 }
 
 bool madWajibMuttasil5(String verse, int currentIndex) {
-  if (currentIndex < verse.length && currentIndex == 2) {
-    String thirdFirstChar = verse[currentIndex];
+  if (verse.length != 3) {
+    if (currentIndex < verse.length && currentIndex == 2) {
+      String thirdFirstChar = verse[currentIndex];
 
-    if (currentIndex + 3 < verse.length) {
-      String nextCharacter = verse[currentIndex + 1];
+      if (currentIndex + 2 < verse.length) {
+        String nextCharacter = verse[currentIndex + 1];
 
-      if ((thirdFirstChar == harakat) && (nextCharacter == "ء")) {
-        return true;
+        if ((thirdFirstChar == harakat) && (nextCharacter == "ء")) {
+          return true;
+        }
       }
     }
   }

@@ -119,17 +119,19 @@ bool ikhfaHakiki(String verse, int currentIndex) {
 }
 
 bool ikhfaHakiki2(String verse, int currentIndex) {
-  if (currentIndex < verse.length && currentIndex == 2) {
-    String thirdFirstChar = verse[currentIndex];
+  if (verse.length != 3) {
+    if (currentIndex < verse.length && currentIndex == 2) {
+      String thirdFirstChar = verse[currentIndex];
 
-    if (currentIndex + 3 < verse.length) {
-      String nextCharacter = verse[currentIndex + 1];
-      String nextCharacter2 = verse[currentIndex + 2];
+      if (currentIndex + 2 < verse.length) {
+        String nextCharacter = verse[currentIndex + 1];
+        String nextCharacter2 = verse[currentIndex + 2];
 
-      if ((thirdFirstChar == "ن") &&
-          (nextCharacter == " ") &&
-          (nextCharacter2 == "ش")) {
-        return true;
+        if ((thirdFirstChar == "ن") &&
+            (nextCharacter == " ") &&
+            (nextCharacter2 == "ش")) {
+          return true;
+        }
       }
     }
   }
