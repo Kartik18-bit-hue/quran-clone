@@ -36,7 +36,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
     if (isFirstTimeUser) {
       _showFirstTimeUserAlertDialog(context);
-      prefs.setBool('isFirstTimeUser', false);
+      prefs.setBool('isFirstTimeUser', true);
     }
   }
 
@@ -111,7 +111,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 12),
-                        Text("Advanced"),
+                        Text("Expert"),
                       ],
                     ),
                   ),
