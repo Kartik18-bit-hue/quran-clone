@@ -497,7 +497,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Ikhfa Hakiki  ',
+                      'Ikhfa Haqiqi ',
                       style: TextStyle(color: Colors.black),
                     ),
                     Switch(
