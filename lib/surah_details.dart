@@ -358,7 +358,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
           builder: (context, setState) {
             return AlertDialog(
               title: const Text(
-                "Select Your Tajweed Level.",
+                "Select Your Tajweed Level",
                 style: TextStyle(fontSize: 14),
               ),
               content: Column(
@@ -368,11 +368,11 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Beginner' ? Colors.green : Colors.blue,
+                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Beginner';
+                        selectedLevel = 'BEGINNER';
                       });
                     },
                     child: const Row(
@@ -387,11 +387,11 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Intermediate' ? Colors.green : Colors.blue,
+                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Intermediate';
+                        selectedLevel = 'INTERMEDIATE';
                       });
                     },
                     child: const Row(
@@ -406,11 +406,11 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Expert' ? Colors.green : Colors.blue,
+                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Expert';
+                        selectedLevel = 'EXPERT';
                       });
                     },
                     child: const Row(
@@ -474,23 +474,24 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                         }
                       });
                     },
-                    child: Row(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          currentLanguageText,
-                          style: const TextStyle(
-                            fontSize: 16, // Adjust the font size
-                            fontWeight: FontWeight.bold, // Adjust the font weight
-                            color: Colors.white, // Change text color
-                            // Add more styling properties as needed
-                          ),
-                        ),
-                        const SizedBox(width: 8), // Add space between the image and text
                         Image.asset(
                           currentFlagAsset,
                           width: 25, // Adjust the width as needed
                           height: 25, // Adjust the height as needed
                         ),
+                        Text(
+                          currentLanguageText,
+                          style: const TextStyle(
+                            fontSize: 12, // Adjust the font size
+                            // fontWeight: FontWeight.bold, // Adjust the font weight
+                            color: Colors.white, // Change text color
+                          ),
+                        ),
+                        const SizedBox(width: 8),
                       ],
                     ),
                   ),
@@ -503,10 +504,10 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.settings,
                           color: Colors.white,
-                          size: 30,
+                          size: 25,
                         ),
                         Text(
                           selectedLevel.isNotEmpty ? selectedLevel : 'Select Level',

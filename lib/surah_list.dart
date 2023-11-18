@@ -65,7 +65,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           builder: (context, setState) {
             return AlertDialog(
               title: const Text(
-                "Select Your Tajweed Level.",
+                "Select Your Tajweed Level",
                 style: TextStyle(fontSize: 14),
               ),
               content: Column(
@@ -75,11 +75,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Beginner' ? Colors.green : Colors.blue,
+                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Beginner';
+                        selectedLevel = 'BEGINNER';
                       });
                     },
                     child: const Row(
@@ -94,11 +94,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Intermediate' ? Colors.green : Colors.blue,
+                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Intermediate';
+                        selectedLevel = 'INTERMEDIATE';
                       });
                     },
                     child: const Row(
@@ -113,11 +113,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor:
-                          selectedLevel == 'Expert' ? Colors.green : Colors.blue,
+                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'Expert';
+                        selectedLevel = 'EXPERT';
                       });
                     },
                     child: const Row(
