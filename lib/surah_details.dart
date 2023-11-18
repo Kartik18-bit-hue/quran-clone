@@ -765,6 +765,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconIqlab = false;
             bool iconIkhfaq = false;
             bool iconIdgham = false;
+            bool iconPopupMenu = false;
 
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
@@ -778,30 +779,37 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               if (mad2Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad2Harakat = true;
+                iconPopupMenu = true;
               }
               if (mad4or5Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad4or5Harakat = true;
+                iconPopupMenu = true;
               }
               if (qalqalah ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconQalqalah = true;
+                iconPopupMenu = true;
               }
               if (thickRa ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
+                iconPopupMenu = true;
               }
               if (iqlab ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIqlab = true;
+                iconPopupMenu = true;
               }
               if (ikhfaq ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIkhfaq = true;
+                iconPopupMenu = true;
               }
               if (idgham ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIdgham = true;
+                iconPopupMenu = true;
               }
             }
 
@@ -817,116 +825,121 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
                 Row(
                   children: [
-                    PopupMenuButton<int>(
-                      icon: const Icon(
-                        Icons.more_vert,
-                        color: Colors.black,
+                    Visibility(
+                      visible: iconPopupMenu ,
+                      child: PopupMenuButton<int>(
+                        icon: const Icon(
+                          Icons.more_vert,
+                          color: Colors.black,
+                        ),
+                        onSelected: (int choice) {
+                          if (choice == 1) {
+                            mad2HarakatBottomSheet(context);
+                          } else if (choice == 2) {
+                            mad4_5HarakatBottomSheet(context);
+                          } else if (choice == 3) {
+                            iqlabBottomSheet(context);
+                          } else if (choice == 4) {
+                            qalqalahBottomSheet(context);
+                          } else if (choice == 5) {
+                            thickRaBottomSheet(context);
+                          } else if (choice == 6) {
+                            idghamBottomSheet(context);
+                          } else if (choice == 7) {
+                            ikhfaBottomSheet(context);
+                          }
+                        },
+                        itemBuilder: (BuildContext context) {
+                          return [
+                            if (iconMad2Harakat)
+                              const PopupMenuItem<int>(
+                                value: 1,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.orange,
+                                  ),
+                                  title: Text('Mad 2 Harakat'),
+                                ),
+                              ),
+                            if (iconMad4or5Harakat)
+                              const PopupMenuItem<int>(
+                                value: 2,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.green,
+                                  ),
+                                  title: Text('Mad 4/5 Harakat'),
+                                ),
+                              ),
+                            if (iconIqlab)
+                              const PopupMenuItem<int>(
+                                value: 3,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.purple,
+                                  ),
+                                  title: Text('Iqlab'),
+                                ),
+                              ),
+                            if (iconQalqalah)
+                              const PopupMenuItem<int>(
+                                value: 4,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.red,
+                                  ),
+                                  title: Text('Qalqalah'),
+                                ),
+                              ),
+                            if (iconThickRa)
+                              const PopupMenuItem<int>(
+                                value: 5,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.blue,
+                                  ),
+                                  title: Text('Hukum Ra'),
+                                ),
+                              ),
+                            if (iconIdgham)
+                              const PopupMenuItem<int>(
+                                value: 6,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.yellow,
+                                  ),
+                                  title: Text('Idgham'),
+                                ),
+                              ),
+                            if (iconIkhfaq)
+                              const PopupMenuItem<int>(
+                                value: 7,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.indigo,
+                                  ),
+                                  title: Text('Ikhfa Hakiki'),
+                                ),
+                              ),
+                          ]
+                              // ignore: unnecessary_null_comparison
+                              .where((item) => item != null)
+                              .toList(); // Exclude null items
+                        },
                       ),
-                      onSelected: (int choice) {
-                        if (choice == 1) {
-                          mad2HarakatBottomSheet(context);
-                        } else if (choice == 2) {
-                          mad4_5HarakatBottomSheet(context);
-                        } else if (choice == 3) {
-                          iqlabBottomSheet(context);
-                        } else if (choice == 4) {
-                          qalqalahBottomSheet(context);
-                        } else if (choice == 5) {
-                          thickRaBottomSheet(context);
-                        } else if (choice == 6) {
-                          idghamBottomSheet(context);
-                        } else if (choice == 7) {
-                          ikhfaBottomSheet(context);
-                        }
-                      },
-                      itemBuilder: (BuildContext context) {
-                        return [
-                          if (iconMad2Harakat)
-                            const PopupMenuItem<int>(
-                              value: 1,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.orange,
-                                ),
-                                title: Text('Mad 2 Harakat'),
-                              ),
-                            ),
-                          if (iconMad4or5Harakat)
-                            const PopupMenuItem<int>(
-                              value: 2,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.green,
-                                ),
-                                title: Text('Mad 4/5 Harakat'),
-                              ),
-                            ),
-                          if (iconIqlab)
-                            const PopupMenuItem<int>(
-                              value: 3,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.purple,
-                                ),
-                                title: Text('Iqlab'),
-                              ),
-                            ),
-                          if (iconQalqalah)
-                            const PopupMenuItem<int>(
-                              value: 4,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.red,
-                                ),
-                                title: Text('Qalqalah'),
-                              ),
-                            ),
-                          if (iconThickRa)
-                            const PopupMenuItem<int>(
-                              value: 5,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.blue,
-                                ),
-                                title: Text('Hukum Ra'),
-                              ),
-                            ),
-                          if (iconIdgham)
-                            const PopupMenuItem<int>(
-                              value: 6,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.yellow,
-                                ),
-                                title: Text('Idgham'),
-                              ),
-                            ),
-                          if (iconIkhfaq)
-                            const PopupMenuItem<int>(
-                              value: 7,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.indigo,
-                                ),
-                                title: Text('Ikhfa Hakiki'),
-                              ),
-                            ),
-                        ]
-                            // ignore: unnecessary_null_comparison
-                            .where((item) => item != null)
-                            .toList(); // Exclude null items
-                      },
                     ),
                     const SizedBox(),
                     GestureDetector(
                       onTap: () {
+                        // detectIconButton(
+                        //     true); // Call the function to detect the icon button press
                         toggleBookmark(index, widget.surah['name'], bookmark);
                       },
                       child: Icon(

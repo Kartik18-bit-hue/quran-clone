@@ -601,8 +601,8 @@ bool madLin2(String verse, int currentIndex) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
-    String beforeChar3 = verse[currentIndex - 3];
-    String beforeChar4 = verse[currentIndex - 4];
+    // String beforeChar3 = verse[currentIndex - 3];
+    // String beforeChar4 = verse[currentIndex - 4];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter3 = verse[currentIndex + 3];
     String nextCharacter4 = verse[currentIndex + 4];
