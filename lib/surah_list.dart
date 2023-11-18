@@ -23,12 +23,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
   List<Map<String, dynamic>> surahId = [];
+  late SharedPreferences _prefs;
+  String selectedLevel = ''; // Track the selected level
 
   @override
   void initState() {
     super.initState();
     checkFirstTimeUser();
     loadSurahData();
+    _loadSelectedLevel();
   }
 
   Future<void> checkFirstTimeUser() async {
@@ -40,36 +43,44 @@ class _SurahListScreenState extends State<SurahListScreen> {
     }
   }
 
-  Future<void> _showFirstTimeUserAlertDialog(BuildContext context) async {
-    return showDialog(
+  Future<void> _loadSelectedLevel() async {
+    _prefs = await SharedPreferences.getInstance();
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
+  }
+    Future<void> _saveSelectedLevel(String level) async {
+    setState(() {
+      selectedLevel = level;
+    });
+    await _prefs.setString('selectedLevel', level);
+  }
+
+ void _showFirstTimeUserAlertDialog(BuildContext context) async {
+    showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return Stack(
-          children: [
-            // Blurred background
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-              child: Container(
-                color: Colors.black.withOpacity(0.5),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text(
+                "Select Your Tajweed Level.",
+                style: TextStyle(fontSize: 14),
               ),
-            ),
-
-            // Centered dialog
-            AlertDialog(
-              title: const Text("Select Your Tajweed Level.",
-                  style: TextStyle(fontSize: 14)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Beginner' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Beginner level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Beginner';
+                      });
                     },
                     child: const Row(
                       children: [
@@ -79,46 +90,55 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Intermediate' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Intermediate level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Intermediate';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 10),
+                        SizedBox(width: 8),
                         Text("Intermediate"),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Expert' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Advanced level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Expert';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 12),
+                        SizedBox(width: 8),
                         Text("Expert"),
                       ],
                     ),
                   ),
+                   ElevatedButton(
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Confirm'),
+                  ),
                 ],
               ),
-            ),
-          ],
+            );
+          },
         );
       },
     );

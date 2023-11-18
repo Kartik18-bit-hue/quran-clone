@@ -55,6 +55,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
+  late SharedPreferences _prefs;
+  String selectedLevel = ''; // Track the selected level
 
   //Tajwid Function
   bool isQalqalahInVerse = false;
@@ -127,6 +129,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    _loadSelectedLevel();
     currentTranslationLanguage = MyApp.of(context)!.getLocale().languageCode;
     print(currentTranslationLanguage);
     if (currentTranslationLanguage == "ms_MY") {
@@ -202,6 +205,29 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         curve: Curves.easeInOut,
       );
     }
+  }
+
+    Future<void> checkFirstTimeUser() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
+    if (isFirstTimeUser) {
+      _showFirstTimeUserAlertDialog(context);
+      prefs.setBool('isFirstTimeUser', true);
+    }
+  }
+
+    Future<void> _loadSelectedLevel() async {
+    _prefs = await SharedPreferences.getInstance();
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
+  }
+
+  Future<void> _saveSelectedLevel(String level) async {
+    setState(() {
+      selectedLevel = level;
+    });
+    await _prefs.setString('selectedLevel', level);
   }
 
   Color getCharacterColor(
@@ -321,45 +347,33 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
     return Colors.black;
   }
-  Future<void> checkFirstTimeUser() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
-    if (isFirstTimeUser) {
-      _showFirstTimeUserAlertDialog(context);
-      prefs.setBool('isFirstTimeUser', true);
-    }
-  }
 
-  Future<void> _showFirstTimeUserAlertDialog(BuildContext context) async {
-    return showDialog(
+
+void _showFirstTimeUserAlertDialog(BuildContext context) async {
+    showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return Stack(
-          children: [
-            // Blurred background
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-              child: Container(
-                color: Colors.black.withOpacity(0.5),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text(
+                "Select Your Tajweed Level.",
+                style: TextStyle(fontSize: 14),
               ),
-            ),
-
-            // Centered dialog
-            AlertDialog(
-              title: const Text("Select Your Tajweed Level.",
-                  style: TextStyle(fontSize: 14)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Beginner' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Beginner level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Beginner';
+                      });
                     },
                     child: const Row(
                       children: [
@@ -369,46 +383,55 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Intermediate' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Intermediate level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Intermediate';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 10),
+                        SizedBox(width: 8),
                         Text("Intermediate"),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'Expert' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Advanced level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'Expert';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 12),
+                        SizedBox(width: 8),
                         Text("Expert"),
                       ],
                     ),
                   ),
+                   ElevatedButton(
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Confirm'),
+                  ),
                 ],
               ),
-            ),
-          ],
+            );
+          },
         );
       },
     );
@@ -476,12 +499,25 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     onTap: () {
                       _showFirstTimeUserAlertDialog(context);
                     },
-                    child: Icon(
-                      Icons.settings,
-                      color: Colors.white,
-                      size: 30,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.settings,
+                          color: Colors.white,
+                          size: 30,
+                        ),
+                        Text(
+                          selectedLevel.isNotEmpty ? selectedLevel : 'Select Level',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
