@@ -383,6 +383,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
@@ -402,6 +403,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
@@ -421,6 +423,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       ],
                     ),
                   ),
+                   const SizedBox(height: 5),
                    ElevatedButton(
                     onPressed: () {
                       _saveSelectedLevel(selectedLevel);
