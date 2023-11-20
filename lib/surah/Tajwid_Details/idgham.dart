@@ -110,6 +110,7 @@ class _idghamState extends State<idgham> {
             style: const TextStyle(
               color: Colors.black,
               fontSize: 23,
+              fontWeight: FontWeight.bold, // Set font weight to bold
             ),
           ),
         ),

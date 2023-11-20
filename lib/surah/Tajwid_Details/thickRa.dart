@@ -110,6 +110,7 @@ class _thick_RaState extends State<thick_Ra> {
             style: const TextStyle(
               color: Colors.black,
               fontSize: 23,
+              fontWeight: FontWeight.bold, // Set font weight to bold
             ),
           ),
         ),

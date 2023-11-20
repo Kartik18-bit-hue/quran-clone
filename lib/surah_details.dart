@@ -965,7 +965,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                                     Icons.circle,
                                     color: Colors.indigo,
                                   ),
-                                  title: Text('Ikhfa Hakiki'),
+                                  title: Text('Ikhfa Haqiqi'),
                                 ),
                               ),
                           ]

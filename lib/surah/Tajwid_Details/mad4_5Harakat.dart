@@ -109,7 +109,8 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 23,
+              fontSize: 21,
+              fontWeight: FontWeight.bold, // Set font weight to bold
             ),
           ),
         ),
