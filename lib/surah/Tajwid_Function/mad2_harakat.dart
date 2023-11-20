@@ -555,44 +555,44 @@ bool madLin(String verse, int currentIndex) {
         }
       }
     }
-
-    if (currentIndex == verse.length - 4) {
-      String forthLastChar = verse[currentIndex];
-
-      if (currentIndex + 2 < verse.length) {
-        String beforeChar = verse[currentIndex - 1];
-        String nextChar = verse[currentIndex + 1];
-
-        if ((forthLastChar == "ي" || forthLastChar == "و") &&
-            (nextChar == sukun) &&
-            (beforeChar == fathah)) {
-          return true;
-        }
-
-        if ((forthLastChar == sukun) &&
-            (nextChar == "ي" || nextChar == "و") &&
-            (beforeChar == fathah)) {
-          return true;
-        }
-      }
-    }
-
-        if (currentIndex == verse.length - 5) {
-      String fifthLastChar = verse[currentIndex];
-
-      if (currentIndex + 2 < verse.length) {
-        String beforeChar = verse[currentIndex - 1];
-        String nextChar = verse[currentIndex + 1];
-
-        if ((fifthLastChar == "ي" || fifthLastChar == "و") &&
-            (nextChar == sukun) &&
-            (beforeChar == fathah)) {
-          return true;
-        }
-
-      }
-    }
   }
+
+  // if (currentIndex == verse.length - 4) {
+  //   String forthLastChar = verse[currentIndex];
+
+  //   if (currentIndex + 2 < verse.length) {
+  //     String beforeChar = verse[currentIndex - 1];
+  //     String nextChar = verse[currentIndex + 1];
+
+  //     if ((forthLastChar == "ي" || forthLastChar == "و") &&
+  //         (nextChar == sukun) &&
+  //         (beforeChar == fathah)) {
+  //       return true;
+  //     }
+
+  //     if ((forthLastChar == sukun) &&
+  //         (nextChar == "ي" || nextChar == "و") &&
+  //         (beforeChar == fathah)) {
+  //       return true;
+  //     }
+  //   }
+  // }
+
+  // if (currentIndex == verse.length - 5) {
+  //   String fifthLastChar = verse[currentIndex];
+
+  //   if (currentIndex + 2 < verse.length) {
+  //     String beforeChar = verse[currentIndex - 1];
+  //     String nextChar = verse[currentIndex + 1];
+
+  //     if ((fifthLastChar == "ي" || fifthLastChar == "و") &&
+  //         (nextChar == sukun) &&
+  //         (beforeChar == fathah)) {
+  //       return true;
+  //     }
+  //   }
+  // }
+
   return false;
 }
 
