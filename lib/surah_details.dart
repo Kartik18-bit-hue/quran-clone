@@ -273,10 +273,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
-        return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
-        return Colors.orange;
+      // } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
+      //   return Colors.orange;
+      // } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
+      //   return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
