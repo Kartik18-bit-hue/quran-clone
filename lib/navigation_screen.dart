@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/surah_list.dart';
 import 'package:quran_tajweed3/tajwid_list.dart';
-
 import 'const.dart';
 
 class NavigationScreen extends StatefulWidget {
@@ -43,13 +42,9 @@ class NavigationScreenState extends State<NavigationScreen>
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color(0XFF495057),
+        backgroundColor: Color(0xff9c6644),
         body: list.elementAt(_index),
         bottomNavigationBar: ClipRRect(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(30),
-            topRight: Radius.circular(30),
-          ),
           child: SizedBox(
             height: 70,
             child: BottomNavigationBar(
@@ -62,31 +57,34 @@ class NavigationScreenState extends State<NavigationScreen>
               items: [
                 BottomNavigationBarItem(
                   backgroundColor: tertiaryColor,
-                  icon: Icon(
-                    Icons.list,
-                    color: _index == 0 ? primaryColor : Colors.black,
+                icon: const Image(
+                  image: AssetImage('assets/images/quran.png'),
+                  width: 30, // Customize the width of the image
+                  height: 30, // Customize the height of the image
                   ),
-                  label: AppLocalizations.of(context)!.surah_list,
+                     label: AppLocalizations.of(context)!.surah_list,
                 ),
+
                 BottomNavigationBarItem(
                   backgroundColor: tertiaryColor,
-                  icon: Icon(
-                    Icons.bookmark,
-                    color: _index == 1 ? primaryColor : Colors.black,
+                icon: const Image(
+                  image: AssetImage('assets/images/bookmark.png'),
+                  width: 30, // Customize the width of the image
+                  height: 30, // Customize the height of the image
                   ),
-                  label: AppLocalizations.of(context)!.bookmark,
+                     label: AppLocalizations.of(context)!.bookmark,
                 ),
+
                 BottomNavigationBarItem(
                   backgroundColor: tertiaryColor,
-                  icon: Icon(
-                    Icons.book,
-                    color: _index == 2 ? primaryColor : Colors.black,
+                icon: const Image(
+                  image: AssetImage('assets/images/sticky-note.png'),
+                  width: 30, // Customize the width of the image
+                  height: 30, // Customize the height of the image
                   ),
-                  label: AppLocalizations.of(context)!.tajweed_list,
+                     label: AppLocalizations.of(context)!.tajweed_list,
                 ),
               ],
-              selectedItemColor: primaryColor, // Selected label color
-              unselectedItemColor: Colors.black, // Unselected label color
             ),
           ),
         ),

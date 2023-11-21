@@ -8,8 +8,8 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
-import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
+import 'package:quran_tajweed3/navigation_screen.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
@@ -31,7 +31,6 @@ import 'surah/Tajwid_Details/qalqalah.dart';
 import 'surah/Tajwid_Details/thickRa.dart';
 import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'surah/language_page.dart';
-import 'tajwid_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -556,7 +555,9 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => TajwidList()),
+                        MaterialPageRoute(
+                          builder: (_) => const NavigationScreen(index: 2),
+                        ),
                       );
                     },
                     style: ButtonStyle(
@@ -579,7 +580,8 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const GroupBookmark()),
+                            builder: (_) => const NavigationScreen(index: 1),
+                        ),
                       );
                     },
                     style: ButtonStyle(
