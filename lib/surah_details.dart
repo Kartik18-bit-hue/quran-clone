@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +18,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/mad45_harakat.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'hive_manager.dart';
 import 'main.dart';
@@ -30,6 +32,7 @@ import 'surah/Tajwid_Details/thickRa.dart';
 import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'surah/language_page.dart';
 import 'tajwid_list.dart';
+
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -53,6 +56,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   final ScrollController _scrollController = ScrollController();
   late List<Map<String, dynamic>> verses;
   late List<bool> bookmarkStatus;
+  late SharedPreferences _prefs;
+  String selectedLevel = ''; // Track the selected level
 
   //Tajwid Function
   bool isQalqalahInVerse = false;
@@ -81,6 +86,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   // Add a variable to track the current translation language
   late String currentTranslationLanguage;
   late String currentFlagAsset;
+  late String currentLanguageText;
 
   //quran_translation
   Future<String> _loadQuranTranslationAsset() async {
@@ -124,14 +130,17 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    _loadSelectedLevel();
     currentTranslationLanguage = MyApp.of(context)!.getLocale().languageCode;
     print(currentTranslationLanguage);
     if (currentTranslationLanguage == "ms_MY") {
       setState(() {});
       currentFlagAsset = 'assets/images/malaysia.png';
+      currentLanguageText = 'MY';
     } else {
       setState(() {});
       currentFlagAsset = 'assets/images/british.png';
+      currentLanguageText = 'ENG';
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -199,6 +208,29 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
+    Future<void> checkFirstTimeUser() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
+    if (isFirstTimeUser) {
+      _showFirstTimeUserAlertDialog(context);
+      prefs.setBool('isFirstTimeUser', true);
+    }
+  }
+
+    Future<void> _loadSelectedLevel() async {
+    _prefs = await SharedPreferences.getInstance();
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
+  }
+
+  Future<void> _saveSelectedLevel(String level) async {
+    setState(() {
+      selectedLevel = level;
+    });
+    await _prefs.setString('selectedLevel', level);
+  }
+
   Color getCharacterColor(
       String currentCharacter, String verse, int currentIndex) {
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
@@ -243,10 +275,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
-        return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
-        return Colors.orange;
+      // } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
+      //   return Colors.orange;
+      // } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
+      //   return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
@@ -317,6 +349,97 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return Colors.black;
   }
 
+
+void _showFirstTimeUserAlertDialog(BuildContext context) async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text(
+                "Select Your Tajweed Level",
+                style: TextStyle(fontSize: 14),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor:
+                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        selectedLevel = 'BEGINNER';
+                      });
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 8),
+                        Text("Beginner"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor:
+                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        selectedLevel = 'INTERMEDIATE';
+                      });
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 8),
+                        Text("Intermediate"),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor:
+                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        selectedLevel = 'EXPERT';
+                      });
+                    },
+                    child: const Row(
+                      children: [
+                        Icon(Icons.check),
+                        SizedBox(width: 8),
+                        Text("Expert"),
+                      ],
+                    ),
+                  ),
+                   const SizedBox(height: 5),
+                   ElevatedButton(
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Confirm'),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
@@ -334,33 +457,70 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       color: septenaryColor, // Set the font color to black
                       fontWeight:
                           FontWeight.bold, // Set the font weight to bold
+                          fontSize: 18,
                     ),
                   ),
-                  const Spacer(),
+                  const Spacer(flex:5),
                   GestureDetector(
                     onTap: () {
                       setState(() {
                         // Toggle between Malay and English translations
                         if (currentTranslationLanguage == "ms_MY") {
                           currentTranslationLanguage = 'en';
-                          MyApp.of(context)!.setLocaleV1(const Locale
-                              .fromSubtags(
-                              languageCode:
-                                  'en')); // Toggle between Malaysian and US flags
-                          currentFlagAsset =
-                              currentFlagAsset = 'assets/images/british.png';
+                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'en'));
+                          currentFlagAsset = 'assets/images/british.png';
+                          currentLanguageText = 'ENG'; // Text to display when 'british.png' is clicked
                         } else {
                           currentTranslationLanguage = 'ms_MY';
-                          MyApp.of(context)!.setLocaleV1(
-                              const Locale.fromSubtags(languageCode: 'ms_MY'));
+                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'ms_MY'));
                           currentFlagAsset = 'assets/images/malaysia.png';
+                          currentLanguageText = 'MY'; // Text to display when 'malaysia.png' is clicked
                         }
                       });
                     },
-                    child: Image.asset(
-                      currentFlagAsset,
-                      width: 25, // Adjust the width as needed
-                      height: 25, // Adjust the height as needed
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          currentFlagAsset,
+                          width: 25, // Adjust the width as needed
+                          height: 25, // Adjust the height as needed
+                        ),
+                        Text(
+                          currentLanguageText,
+                          style: const TextStyle(
+                            fontSize: 12, // Adjust the font size
+                            // fontWeight: FontWeight.bold, // Adjust the font weight
+                            color: Colors.white, // Change text color
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () {
+                      _showFirstTimeUserAlertDialog(context);
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.settings,
+                          color: Colors.white,
+                          size: 25,
+                        ),
+                        Text(
+                          selectedLevel.isNotEmpty ? selectedLevel : 'Select Level',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -373,7 +533,264 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 septenaryColor, // Set the color for the icons (back icon and list icon)
           ),
         ),
-        endDrawer: buildEndDrawer(context),
+        endDrawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              DrawerHeader(
+                decoration: const BoxDecoration(color: primaryColor),
+                child: Center(
+                  child: Text(
+                    AppLocalizations.of(context)!.tajweed_title,
+                    style: const TextStyle(
+                      color: senaryColor,
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TajwidList()),
+                      );
+                    },
+                    style: ButtonStyle(
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0.0),
+                          side: const BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
+                    ),
+                    child: const Text(
+                      'NOTA TAJWID',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const GroupBookmark()),
+                      );
+                    },
+                    style: ButtonStyle(
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0.0),
+                          side: const BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
+                    ),
+                    child: const Text(
+                      'Bookmark page',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
+                ],
+              ),
+              SwitchListTile(
+                title:
+                    Text(isAllSwitchesOn ? 'Tajwid Button' : 'Tajwid Button'),
+                value: isAllSwitchesOn,
+                onChanged: (value) {
+                  toggleAllSwitches(!isAllSwitchesOn);
+                },
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.blue,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Hukum Ra ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isThickRaDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isThickRaDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.blue,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.indigo,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Ikhfa Haqiqi ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIkhfaHakikiDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIkhfaHakikiDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.indigo,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.purple,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Iqlab',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIqlabDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIqlabDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.purple,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.pink,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Qalqalah',
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                    Switch(
+                      value: isQalqalahInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isQalqalahInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.pinkAccent,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.green,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Mad 4/5 Harakat',
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
+                    ),
+                    Switch(
+                      value: isMadInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isMadInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.green,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.orange,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Mad 2 Harakat',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isHarakat2DetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isHarakat2DetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.orange,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.bookmarks,
+                  color: Colors.yellow,
+                ),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Idgham  ',
+                      style: TextStyle(color: Colors.black),
+                    ),
+                    Switch(
+                      value: isIdghamDetectedInVerse,
+                      onChanged: (value) {
+                        setState(() {
+                          isIdghamDetectedInVerse = value;
+                        });
+                      },
+                      activeColor: Colors.yellow,
+                      inactiveThumbColor: Colors.black,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         body: ListView.builder(
           controller: _scrollController,
           itemCount: verses.length,
@@ -390,6 +807,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             bool iconIqlab = false;
             bool iconIkhfaq = false;
             bool iconIdgham = false;
+            bool iconPopupMenu = false;
 
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
@@ -403,30 +821,37 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               if (mad2Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad2Harakat = true;
+                iconPopupMenu = true;
               }
               if (mad4or5Harakat ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconMad4or5Harakat = true;
+                iconPopupMenu = true;
               }
               if (qalqalah ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconQalqalah = true;
+                iconPopupMenu = true;
               }
               if (thickRa ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconThickRa = true;
+                iconPopupMenu = true;
               }
               if (iqlab ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIqlab = true;
+                iconPopupMenu = true;
               }
               if (ikhfaq ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIkhfaq = true;
+                iconPopupMenu = true;
               }
               if (idgham ==
                   getCharacterColor(verseText[i], verse['text'] as String, i)) {
                 iconIdgham = true;
+                iconPopupMenu = true;
               }
             }
 
@@ -442,116 +867,121 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 ),
                 Row(
                   children: [
-                    PopupMenuButton<int>(
-                      icon: const Icon(
-                        Icons.more_vert,
-                        color: Colors.black,
+                    Visibility(
+                      visible: iconPopupMenu ,
+                      child: PopupMenuButton<int>(
+                        icon: const Icon(
+                          Icons.more_vert,
+                          color: Colors.black,
+                        ),
+                        onSelected: (int choice) {
+                          if (choice == 1) {
+                            mad2HarakatBottomSheet(context);
+                          } else if (choice == 2) {
+                            mad4_5HarakatBottomSheet(context);
+                          } else if (choice == 3) {
+                            iqlabBottomSheet(context);
+                          } else if (choice == 4) {
+                            qalqalahBottomSheet(context);
+                          } else if (choice == 5) {
+                            thickRaBottomSheet(context);
+                          } else if (choice == 6) {
+                            idghamBottomSheet(context);
+                          } else if (choice == 7) {
+                            ikhfaBottomSheet(context);
+                          }
+                        },
+                        itemBuilder: (BuildContext context) {
+                          return [
+                            if (iconMad2Harakat)
+                              const PopupMenuItem<int>(
+                                value: 1,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.orange,
+                                  ),
+                                  title: Text('Mad 2 Harakat'),
+                                ),
+                              ),
+                            if (iconMad4or5Harakat)
+                              const PopupMenuItem<int>(
+                                value: 2,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.green,
+                                  ),
+                                  title: Text('Mad 4/5 Harakat'),
+                                ),
+                              ),
+                            if (iconIqlab)
+                              const PopupMenuItem<int>(
+                                value: 3,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.purple,
+                                  ),
+                                  title: Text('Iqlab'),
+                                ),
+                              ),
+                            if (iconQalqalah)
+                              const PopupMenuItem<int>(
+                                value: 4,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.red,
+                                  ),
+                                  title: Text('Qalqalah'),
+                                ),
+                              ),
+                            if (iconThickRa)
+                              const PopupMenuItem<int>(
+                                value: 5,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.blue,
+                                  ),
+                                  title: Text('Hukum Ra'),
+                                ),
+                              ),
+                            if (iconIdgham)
+                              const PopupMenuItem<int>(
+                                value: 6,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.yellow,
+                                  ),
+                                  title: Text('Idgham'),
+                                ),
+                              ),
+                            if (iconIkhfaq)
+                              const PopupMenuItem<int>(
+                                value: 7,
+                                child: ListTile(
+                                  leading: Icon(
+                                    Icons.circle,
+                                    color: Colors.indigo,
+                                  ),
+                                  title: Text('Ikhfa Haqiqi'),
+                                ),
+                              ),
+                          ]
+                              // ignore: unnecessary_null_comparison
+                              .where((item) => item != null)
+                              .toList(); // Exclude null items
+                        },
                       ),
-                      onSelected: (int choice) {
-                        if (choice == 1) {
-                          mad2HarakatBottomSheet(context);
-                        } else if (choice == 2) {
-                          mad4_5HarakatBottomSheet(context);
-                        } else if (choice == 3) {
-                          iqlabBottomSheet(context);
-                        } else if (choice == 4) {
-                          qalqalahBottomSheet(context);
-                        } else if (choice == 5) {
-                          thickRaBottomSheet(context);
-                        } else if (choice == 6) {
-                          idghamBottomSheet(context);
-                        } else if (choice == 7) {
-                          ikhfaBottomSheet(context);
-                        }
-                      },
-                      itemBuilder: (BuildContext context) {
-                        return [
-                          if (iconMad2Harakat)
-                            const PopupMenuItem<int>(
-                              value: 1,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.orange,
-                                ),
-                                title: Text('Mad 2 Harakat'),
-                              ),
-                            ),
-                          if (iconMad4or5Harakat)
-                            const PopupMenuItem<int>(
-                              value: 2,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.green,
-                                ),
-                                title: Text('Mad 4/5 Harakat'),
-                              ),
-                            ),
-                          if (iconIqlab)
-                            const PopupMenuItem<int>(
-                              value: 3,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.purple,
-                                ),
-                                title: Text('Iqlab'),
-                              ),
-                            ),
-                          if (iconQalqalah)
-                            const PopupMenuItem<int>(
-                              value: 4,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.red,
-                                ),
-                                title: Text('Qalqalah'),
-                              ),
-                            ),
-                          if (iconThickRa)
-                            const PopupMenuItem<int>(
-                              value: 5,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.blue,
-                                ),
-                                title: Text('Hukum Ra'),
-                              ),
-                            ),
-                          if (iconIdgham)
-                            const PopupMenuItem<int>(
-                              value: 6,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.yellow,
-                                ),
-                                title: Text('Idgham'),
-                              ),
-                            ),
-                          if (iconIkhfaq)
-                            const PopupMenuItem<int>(
-                              value: 7,
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.circle,
-                                  color: Colors.indigo,
-                                ),
-                                title: Text('Ikhfa Hakiki'),
-                              ),
-                            ),
-                        ]
-                            // ignore: unnecessary_null_comparison
-                            .where((item) => item != null)
-                            .toList(); // Exclude null items
-                      },
                     ),
                     const SizedBox(),
                     GestureDetector(
                       onTap: () {
+                        // detectIconButton(
+                        //     true); // Call the function to detect the icon button press
                         toggleBookmark(index, widget.surah['name'], bookmark);
                       },
                       child: Icon(
@@ -683,265 +1113,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             );
           },
         ),
-      ),
-    );
-  }
-
-  Drawer buildEndDrawer(BuildContext context) {
-    return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          DrawerHeader(
-            decoration: const BoxDecoration(color: primaryColor),
-            child: Center(
-              child: Text(
-                AppLocalizations.of(context)!.tajweed_title,
-                style: const TextStyle(
-                  color: senaryColor,
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => TajwidList()),
-                  );
-                },
-                style: ButtonStyle(
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(0.0),
-                      side: const BorderSide(color: Colors.black),
-                    ),
-                  ),
-                  backgroundColor:
-                      MaterialStateProperty.all<Color>(Colors.white),
-                ),
-                child: const Text(
-                  'NOTA TAJWID',
-                  style: TextStyle(color: Colors.black),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const GroupBookmark()),
-                  );
-                },
-                style: ButtonStyle(
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(0.0),
-                      side: const BorderSide(color: Colors.black),
-                    ),
-                  ),
-                  backgroundColor:
-                      MaterialStateProperty.all<Color>(Colors.white),
-                ),
-                child: const Text(
-                  'Bookmark page',
-                  style: TextStyle(color: Colors.black),
-                ),
-              ),
-            ],
-          ),
-          SwitchListTile(
-            title: Text(isAllSwitchesOn ? 'Tajwid Button' : 'Tajwid Button'),
-            value: isAllSwitchesOn,
-            onChanged: (value) {
-              toggleAllSwitches(!isAllSwitchesOn);
-            },
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.blue,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Hukum Ra ',
-                  style: TextStyle(color: Colors.black),
-                ),
-                Switch(
-                  value: isThickRaDetectedInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isThickRaDetectedInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.blue,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.indigo,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Ikhfa Hakiki  ',
-                  style: TextStyle(color: Colors.black),
-                ),
-                Switch(
-                  value: isIkhfaHakikiDetectedInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isIkhfaHakikiDetectedInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.indigo,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.purple,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Iqlab',
-                  style: TextStyle(color: Colors.black),
-                ),
-                Switch(
-                  value: isIqlabDetectedInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isIqlabDetectedInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.purple,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.pink,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Qalqalah',
-                  style: TextStyle(
-                    color: Colors.black,
-                  ),
-                ),
-                Switch(
-                  value: isQalqalahInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isQalqalahInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.pinkAccent,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.green,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Mad 4/5 Harakat',
-                  style: TextStyle(
-                    color: Colors.black,
-                  ),
-                ),
-                Switch(
-                  value: isMadInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isMadInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.green,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.orange,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Mad 2 Harakat',
-                  style: TextStyle(color: Colors.black),
-                ),
-                Switch(
-                  value: isHarakat2DetectedInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isHarakat2DetectedInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.orange,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(
-              Icons.bookmarks,
-              color: Colors.yellow,
-            ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Idgham  ',
-                  style: TextStyle(color: Colors.black),
-                ),
-                Switch(
-                  value: isIdghamDetectedInVerse,
-                  onChanged: (value) {
-                    setState(() {
-                      isIdghamDetectedInVerse = value;
-                    });
-                  },
-                  activeColor: Colors.yellow,
-                  inactiveThumbColor: Colors.black,
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

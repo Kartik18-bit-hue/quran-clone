@@ -8,8 +8,8 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:string_similarity/string_similarity.dart';
 
-import 'const.dart';
-import 'main.dart';
+import '../const.dart';
+import '../main.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {
@@ -23,12 +23,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahData = [];
   List<Map<String, dynamic>> filteredSurahData = [];
   List<Map<String, dynamic>> surahId = [];
+  late SharedPreferences _prefs;
+  String selectedLevel = ''; // Track the selected level
 
   @override
   void initState() {
     super.initState();
     checkFirstTimeUser();
     loadSurahData();
+    _loadSelectedLevel();
   }
 
   Future<void> checkFirstTimeUser() async {
@@ -36,40 +39,48 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
     if (isFirstTimeUser) {
       _showFirstTimeUserAlertDialog(context);
-      prefs.setBool('isFirstTimeUser', false);
+      prefs.setBool('isFirstTimeUser', true);
     }
   }
 
-  Future<void> _showFirstTimeUserAlertDialog(BuildContext context) async {
-    return showDialog(
+  Future<void> _loadSelectedLevel() async {
+    _prefs = await SharedPreferences.getInstance();
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
+  }
+    Future<void> _saveSelectedLevel(String level) async {
+    setState(() {
+      selectedLevel = level;
+    });
+    await _prefs.setString('selectedLevel', level);
+  }
+
+ void _showFirstTimeUserAlertDialog(BuildContext context) async {
+    showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return Stack(
-          children: [
-            // Blurred background
-            BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-              child: Container(
-                color: Colors.black.withOpacity(0.5),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text(
+                "Select Your Tajweed Level",
+                style: TextStyle(fontSize: 14),
               ),
-            ),
-
-            // Centered dialog
-            AlertDialog(
-              title: const Text("Select Your Tajweed Level.",
-                  style: TextStyle(fontSize: 14)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Beginner level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'BEGINNER';
+                      });
                     },
                     child: const Row(
                       children: [
@@ -79,46 +90,55 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Intermediate level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'INTERMEDIATE';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 10),
+                        SizedBox(width: 8),
                         Text("Intermediate"),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.blue, // Change the text color
+                      backgroundColor:
+                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
                     ),
                     onPressed: () {
-                      // Handle Advanced level action
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = 'EXPERT';
+                      });
                     },
                     child: const Row(
                       children: [
                         Icon(Icons.check),
-                        SizedBox(width: 12),
-                        Text("Advanced"),
+                        SizedBox(width: 8),
+                        Text("Expert"),
                       ],
                     ),
                   ),
+                   ElevatedButton(
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Confirm'),
+                  ),
                 ],
               ),
-            ),
-          ],
+            );
+          },
         );
       },
     );
@@ -182,8 +202,15 @@ class _SurahListScreenState extends State<SurahListScreen> {
     return suggestions;
   }
 
-  TextEditingController _textEditingController =
-      TextEditingController(); //function for clear text field
+  TextEditingController _textEditingController = TextEditingController();
+
+  void resetSurahList() {
+    _textEditingController.clear(); // Clear text field
+    setState(() {
+      filteredSurahData = surahData.toList(); // Reset filtered list to initial state
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     var locale = MyApp.of(context)!.getLocale().languageCode;
@@ -230,7 +257,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ),
                   suffixIcon: GestureDetector(
                     onTap: () {
-                      _textEditingController.clear(); //Clear text function
+                      resetSurahList(); // Call the method to reset the SurahListScreen
                     },
                     child: Container(
                         padding: const EdgeInsets.only(right: 20),

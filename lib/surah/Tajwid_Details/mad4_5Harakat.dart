@@ -85,12 +85,32 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
         backgroundColor: octonary,
         appBar: AppBar(
           backgroundColor: octonary,
+                    leading: IconButton(
+            icon: Icon(Icons.arrow_back_rounded),
+            onPressed: () {
+              hideOverlay(); // Call the hideOverlay function here
+            },
+          ),
+ 
+              actions: [
+                Container(
+                  padding: EdgeInsets.all(8),
+                  child: IconButton(
+                    icon: Icon(Icons.close, color: Colors.black), // Icon on the right side
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+              ],
+
           title: Text(
             AppLocalizations.of(context)!.mad4_5Harakat_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 30,
+              fontSize: 21,
+              fontWeight: FontWeight.bold, // Set font weight to bold
             ),
           ),
         ),
@@ -275,11 +295,6 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
                             style: textStyle,
                           ),
                           textAlign: TextAlign.justify,
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: hideOverlay,
-                          child: Text(AppLocalizations.of(context)!.close),
                         ),
                       ],
                     ),

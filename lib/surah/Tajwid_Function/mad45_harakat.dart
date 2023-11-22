@@ -226,22 +226,16 @@ bool madWajibMuttasil2(String verse, int currentIndex) {
     }
 
     if ((currentCharacter == "ا") &&
-            (nextCharacter == harakat) &&
-            (nextCharacter2 == "ئ") 
-
-        ) {
+        (nextCharacter == harakat) &&
+        (nextCharacter2 == "ئ")) {
       return true;
     }
 
     if ((currentCharacter == harakat) &&
-            (beforeChar == "ا") &&
-            (nextCharacter == "ئ") 
-
-        ) {
+        (beforeChar == "ا") &&
+        (nextCharacter == "ئ")) {
       return true;
     }
-
-
   }
   return false;
 }
@@ -297,25 +291,28 @@ bool madWajibMuttasil4(String verse, int currentIndex) {
   if (currentIndex < verse.length && currentIndex == 1) {
     String secondFirstChar = verse[currentIndex];
 
-      // Check for the small alif at the first verse
-      if (secondFirstChar == "ٰ") {
-        return true;
-      }
+    // Check for the small alif at the first verse
+    if (secondFirstChar == "ٰ") {
+      return true;
+    }
   }
 
   return false;
 }
 
 bool madWajibMuttasil5(String verse, int currentIndex) {
-  if (currentIndex < verse.length && currentIndex == 2) {
-    String thirdFirstChar = verse[currentIndex];
-    String nextCharacter = verse[currentIndex + 1];
+  if (verse.length != 3) {
+    if (currentIndex < verse.length && currentIndex == 2) {
+      String thirdFirstChar = verse[currentIndex];
 
+      if (currentIndex + 2 < verse.length) {
+        String nextCharacter = verse[currentIndex + 1];
 
-      if (thirdFirstChar == harakat && 
-      (nextCharacter == "ء")) {
-        return true;
+        if ((thirdFirstChar == harakat) && (nextCharacter == "ء")) {
+          return true;
+        }
       }
+    }
   }
 
   return false;
@@ -333,14 +330,11 @@ bool madSilahTawilah(String verse, int currentIndex) {
 // ya kecil = "ۦ"
     if ((currentCharacter == "ۦ") // ya kecil
         &&
-        nextCharacter == harakat) 
-    {
+        nextCharacter == harakat) {
       return true;
     }
 
-    if ((currentCharacter == harakat) 
-        &&
-        beforeChar == "ۦ") // ya kecil
+    if ((currentCharacter == harakat) && beforeChar == "ۦ") // ya kecil
     {
       return true;
     }
