@@ -19,12 +19,13 @@
 "harakat":"Harakat",
 "example":"Example",
 
-
 "thickRa_title":"Thick & Thin (ر)",
 "qalqalah_title":"QALQALAH",
 "mad2Harakat_title":"MAD 2 HARAKAT",
 "mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
 "iqlab_title":"IQLAB",
+"ikhfa_hakiki_title": "IKHFA HAQIQI",
+"idgham_title": "IDGHAM",
 
 "tajweed_title":"TAJWEED",
 "surah_list_hb":"SURAH LIST",
@@ -32,7 +33,15 @@
 "verse":"Verse",
 
 "explanationLang": "english",
-  "ikhfa_hakiki_title": "IKHFA HAQIQI",
 
-  "idgham_title": "IDGHAM"
+"bookmarkAdded" : "Bookmark added!",
+"bookmarkRemoved" : "Bookmark removed!",
+
+"selectTajweedLevel" : "Select Your Tajweed Level",
+"beginnerLevel" : "Beginner",
+"intermediateLevel" : "Intermediate",
+"expertLevel" : "Expert"
+
+
+
 }

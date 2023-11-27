@@ -176,11 +176,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (isBookmarked && indexToRemove >= 0) {
       removeBookmark(indexToRemove);
       bookmarkProvider.update(box.values.toList()[indexToRemove], false);
-      showSnackbar('Bookmark removed!', Colors.red);
+      showSnackbar(AppLocalizations.of(context)!.bookmarkRemoved, Colors.red); // Bookmark removed localized string
     } else {
       addBookmark(bookmark);
       bookmarkProvider.update(bookmark, true);
-      showSnackbar('Bookmark added!', Colors.green);
+      showSnackbar(AppLocalizations.of(context)!.bookmarkAdded, Colors.green); // Bookmark added localized string
     }
 
     setState(() {

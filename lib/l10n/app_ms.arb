@@ -19,14 +19,13 @@
 "harakat":"Harakat",
 "example":"Contoh",
 
-
 "thickRa_title":" (ر) Tebal & Nipis",
 "qalqalah_title":"QALQALAH",
 "mad2Harakat_title":"MAD 2 HARAKAT",
 "mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
 "iqlab_title":"IQLAB",
-
-
+"ikhfa_hakiki_title": "IKHFA HAQIQI",
+"idgham_title": "IDGHAM",
 
 "tajweed_title":"TAJWID",
 "surah_list_hb":"SENARAI SURAH",
@@ -34,6 +33,13 @@
 "verse":"Ayat",
 
 "explanationLang": "malay",
-"ikhfa_hakiki_title": "IKHFA HAQIQI",
-"idgham_title": "IDGHAM"
+
+"bookmarkAdded" : "Penanda ditambah!",
+"bookmarkRemoved" : "Penanda dikeluarkan!",
+
+"selectTajweedLevel" : "Pilih Tahap Tajwid Anda",
+"beginnerLevel" : "Pemula",
+"intermediateLevel" : "Pertengahan",
+"expertLevel" : "Pakar"
+
 }
