@@ -85,13 +85,14 @@ class _mad2HarakatState extends State<mad2Harakat> {
         backgroundColor: octonary,
         appBar: AppBar(
           backgroundColor: octonary,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back_rounded),
-            onPressed: () {
-              hideOverlay(); // Call the hideOverlay function here
-            },
-          ),
- 
+          leading: isOverlayVisible
+              ? IconButton(
+                  icon: Icon(Icons.arrow_back_rounded),
+                  onPressed: () {
+                    hideOverlay();
+                  },
+                )
+              : null,
               actions: [
                 Container(
                   padding: EdgeInsets.all(8),

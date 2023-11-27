@@ -56,7 +56,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     await _prefs.setString('selectedLevel', level);
   }
 
- void _showFirstTimeUserAlertDialog(BuildContext context) async {
+  void _showFirstTimeUserAlertDialog(BuildContext context) async {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -64,9 +64,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text(
-                "Select Your Tajweed Level",
-                style: TextStyle(fontSize: 14),
+              title: Text(
+                AppLocalizations.of(context)!.selectTajweedLevel,
+                style: const TextStyle(fontSize: 14),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -74,66 +74,82 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.beginnerLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'BEGINNER';
+                        selectedLevel = AppLocalizations.of(context)!.beginnerLevel;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Beginner"),
+                        Text(
+                          AppLocalizations.of(context)!.beginnerLevel,
+                        ),
                       ],
                     ),
                   ),
+
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.intermediateLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'INTERMEDIATE';
+                        selectedLevel = AppLocalizations.of(context)!.intermediateLevel;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Intermediate"),
+                        Text(
+                          AppLocalizations.of(context)!.intermediateLevel,
+                        ),
                       ],
                     ),
                   ),
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.expertLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
-                    onPressed: () {
+
+                   onPressed: () {
                       setState(() {
-                        selectedLevel = 'EXPERT';
+                        selectedLevel = AppLocalizations.of(context)!.expertLevel;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Expert"),
+                        Text(
+                          AppLocalizations.of(context)!.expertLevel,
+                        ),
                       ],
                     ),
                   ),
+                   const SizedBox(height: 5),
                    ElevatedButton(
                     onPressed: () {
                       _saveSelectedLevel(selectedLevel);
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Confirm'),
+                   child: Text(
+                      AppLocalizations.of(context)!.confirm,
+                    ),
                   ),
                 ],
               ),

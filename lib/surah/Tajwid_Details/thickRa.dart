@@ -85,12 +85,14 @@ class _thick_RaState extends State<thick_Ra> {
         backgroundColor: octonary,
         appBar: AppBar(
           backgroundColor: octonary,
-                    leading: IconButton(
-            icon: Icon(Icons.arrow_back_rounded),
-            onPressed: () {
-              hideOverlay(); // Call the hideOverlay function here
-            },
-          ),
+          leading: isOverlayVisible
+              ? IconButton(
+                  icon: Icon(Icons.arrow_back_rounded),
+                  onPressed: () {
+                    hideOverlay();
+                  },
+                )
+              : null,
  
               actions: [
                 Container(
