@@ -33,6 +33,7 @@
 "verse":"Verse",
 
 "explanationLang": "english",
+"confirm" : "Confirm",
 
 "bookmarkAdded" : "Bookmark added!",
 "bookmarkRemoved" : "Bookmark removed!",

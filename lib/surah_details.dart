@@ -358,9 +358,9 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text(
-                "Select Your Tajweed Level",
-                style: TextStyle(fontSize: 14),
+              title: Text(
+                AppLocalizations.of(context)!.selectTajweedLevel,
+                style: const TextStyle(fontSize: 14),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -376,14 +376,17 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                         selectedLevel = 'BEGINNER';
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Beginner"),
+                        Text(
+                          AppLocalizations.of(context)!.beginnerLevel,
+                        ),
                       ],
                     ),
                   ),
+
                   const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -396,11 +399,13 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                         selectedLevel = 'INTERMEDIATE';
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Intermediate"),
+                        Text(
+                          AppLocalizations.of(context)!.intermediateLevel,
+                        ),
                       ],
                     ),
                   ),
@@ -416,11 +421,13 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                         selectedLevel = 'EXPERT';
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Expert"),
+                        Text(
+                          AppLocalizations.of(context)!.expertLevel,
+                        ),
                       ],
                     ),
                   ),
@@ -430,7 +437,9 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                       _saveSelectedLevel(selectedLevel);
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Confirm'),
+                   child: Text(
+                      AppLocalizations.of(context)!.confirm,
+                    ),
                   ),
                 ],
               ),
