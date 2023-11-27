@@ -350,6 +350,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return Colors.black;
   }
 
+  String selectedLevel2(String level) {
+    if (level == "Beginner" || level == "Pemula") {
+      return AppLocalizations.of(context)!.beginnerLevel;
+    } else if (level == "Intermediate" || level == "Sederhana") {
+      return AppLocalizations.of(context)!.intermediateLevel;
+    } else {
+      return AppLocalizations.of(context)!.expertLevel;
+    }
+  }
+  
   void _showFirstTimeUserAlertDialog(BuildContext context) async {
     showDialog(
       context: context,
@@ -525,7 +535,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   GestureDetector(
                     onTap: () {
                       _showFirstTimeUserAlertDialog(context);
-                      
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -537,9 +546,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                           size: 25,
                         ),
                         Text(
-                          selectedLevel.isNotEmpty
-                              ? selectedLevel
-                              : 'Select Level',
+                              selectedLevel2(selectedLevel),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
