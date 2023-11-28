@@ -3,8 +3,8 @@
 "bookmark":"BOOKMARK",
 "no_bookmarked_verse":"No Bookmarked Verse",
 "surah_data_not_found":"Surah data not found for",
-"surah_list":"Surah List",
-"tajweed_list":"Tajweed List",
+"surah_list":"SURAH LIST",
+"tajweed_list":"TAJWEED LIST",
 
 "first_message":"Learn Tajweed to launch the recitation of the Quran",
 "significance_message":"Avoid mistakes in reciting verses of the Quran and fix our tajweed",
@@ -31,9 +31,13 @@
 "surah_list_hb":"SURAH LIST",
 "bookmark_page_hb":"BOOKMARK PAGE",
 "verse":"Verse",
+"tajweedNote" : "Tajweed Note",
+"bookmarkList":"Bookmark List",
+"allTajweed":"ALL TAJWEED",
 
 "explanationLang": "english",
 "confirm" : "Confirm",
+"search" : "    Search",
 
 "bookmarkAdded" : "Bookmark added!",
 "bookmarkRemoved" : "Bookmark removed!",

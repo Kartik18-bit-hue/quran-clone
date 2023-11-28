@@ -254,20 +254,24 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: tertiaryColor,
+                  fillColor: secondaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(color: Colors.black),
                     borderRadius: BorderRadius.circular(27),
                   ),
-                  hintText: 'Search',
+                  hintText: AppLocalizations.of(context)!.search,
                   hintStyle:
-                      const TextStyle(fontSize: 20.0, color: Colors.black),
+                    const TextStyle(
+                    fontSize: 19.0,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w400, // Adjust the font weight for a thinner text
+                  ),
                   prefixIcon: Container(
                     padding: const EdgeInsets.only(left: 20),
                     child: const Icon(
-                      color: Colors.black,
-                      size: 40,
+                      color: Colors.grey,
+                      size: 25,
                       Icons.search,
                     ),
                   ),

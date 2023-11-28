@@ -82,9 +82,9 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: octonary,
+        backgroundColor: septenaryColor,
         appBar: AppBar(
-          backgroundColor: octonary,
+          backgroundColor: septenaryColor,
           leading: isOverlayVisible
               ? IconButton(
                   icon: Icon(Icons.arrow_back_rounded),

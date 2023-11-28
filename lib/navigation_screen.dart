@@ -56,7 +56,7 @@ class NavigationScreenState extends State<NavigationScreen>
               },
               items: [
                 BottomNavigationBarItem(
-                  backgroundColor: tertiaryColor,
+                  backgroundColor: secondaryColor,
                 icon: const Image(
                   image: AssetImage('assets/images/quran.png'),
                   width: 30, // Customize the width of the image
@@ -66,7 +66,7 @@ class NavigationScreenState extends State<NavigationScreen>
                 ),
 
                 BottomNavigationBarItem(
-                  backgroundColor: tertiaryColor,
+                  backgroundColor: secondaryColor,
                 icon: const Image(
                   image: AssetImage('assets/images/bookmark.png'),
                   width: 30, // Customize the width of the image
@@ -76,7 +76,7 @@ class NavigationScreenState extends State<NavigationScreen>
                 ),
 
                 BottomNavigationBarItem(
-                  backgroundColor: tertiaryColor,
+                  backgroundColor: secondaryColor,
                 icon: const Image(
                   image: AssetImage('assets/images/sticky-note.png'),
                   width: 30, // Customize the width of the image

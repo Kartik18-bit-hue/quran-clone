@@ -8,7 +8,7 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
-import 'package:quran_tajweed3/bookmark/group.dart';
+//import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
@@ -31,7 +31,7 @@ import 'surah/Tajwid_Details/qalqalah.dart';
 import 'surah/Tajwid_Details/thickRa.dart';
 import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'surah/language_page.dart';
-import 'tajwid_list.dart';
+//import 'tajwid_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -135,11 +135,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentTranslationLanguage == "ms_MY") {
       setState(() {});
       currentFlagAsset = 'assets/images/malaysia.png';
-      currentLanguageText = 'MY';
+      currentLanguageText = 'Melayu';
     } else {
       setState(() {});
       currentFlagAsset = 'assets/images/british.png';
-      currentLanguageText = 'ENG';
+      currentLanguageText = 'English';
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -482,7 +482,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   Text(
                     widget.surah['name'],
                     style: const TextStyle(
-                      color: septenaryColor, // Set the font color to black
+                      color: secondaryColor, // Set the font color to black
                       fontWeight:
                           FontWeight.bold, // Set the font weight to bold
                       fontSize: 18,
@@ -499,14 +499,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                               const Locale.fromSubtags(languageCode: 'en'));
                           currentFlagAsset = 'assets/images/british.png';
                           currentLanguageText =
-                              'ENG'; // Text to display when 'british.png' is clicked\
+                              'English'; // Text to display when 'british.png' is clicked\
                         } else {
                           currentTranslationLanguage = 'ms_MY';
                           MyApp.of(context)!.setLocaleV1(
                               const Locale.fromSubtags(languageCode: 'ms_MY'));
                           currentFlagAsset = 'assets/images/malaysia.png';
                           currentLanguageText =
-                              'MY'; // Text to display when 'malaysia.png' is clicked
+                              'Melayu'; // Text to display when 'malaysia.png' is clicked
                         }
                       });
                     },
@@ -562,7 +562,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           backgroundColor: primaryColor,
           iconTheme: const IconThemeData(
             color:
-                septenaryColor, // Set the color for the icons (back icon and list icon)
+                secondaryColor, // Set the color for the icons (back icon and list icon)
           ),
         ),
         endDrawer: Drawer(
@@ -582,59 +582,66 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                 ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => TajwidList()),
-                      );
-                    },
-                    style: ButtonStyle(
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(0.0),
-                          side: const BorderSide(color: Colors.black),
-                        ),
-                      ),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                    ),
-                    child: const Text(
-                      'NOTA TAJWID',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const GroupBookmark()),
-                      );
-                    },
-                    style: ButtonStyle(
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(0.0),
-                          side: const BorderSide(color: Colors.black),
-                        ),
-                      ),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                    ),
-                    child: const Text(
-                      'Bookmark page',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              //   children: [
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         Navigator.push(
+              //           context,
+              //           MaterialPageRoute(builder: (_) => TajwidList()),
+              //         );
+              //       },
+              //       style: ButtonStyle(
+              //         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              //           RoundedRectangleBorder(
+              //             borderRadius: BorderRadius.circular(0.0),
+              //             side: const BorderSide(color: Colors.black),
+              //           ),
+              //         ),
+              //         backgroundColor:
+              //             MaterialStateProperty.all<Color>(Colors.white),
+              //       ),
+              //       child: Text(
+              //         AppLocalizations.of(context)!.tajweedNote,
+              //         style: TextStyle(color: Colors.black),
+              //       ),
+              //     ),
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         Navigator.push(
+              //           context,
+              //           MaterialPageRoute(
+              //               builder: (_) => const GroupBookmark()),
+              //         );
+              //       },
+              //       style: ButtonStyle(
+              //         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              //           RoundedRectangleBorder(
+              //             borderRadius: BorderRadius.circular(0.0),
+              //             side: const BorderSide(color: Colors.black),
+              //           ),
+              //         ),
+              //         backgroundColor:
+              //             MaterialStateProperty.all<Color>(Colors.white),
+              //       ),
+              //       child: Text(
+              //         AppLocalizations.of(context)!.bookmarkList,
+              //         style: TextStyle(color: Colors.black),
+              //       ),
+              //     ),
+              //   ],
+              // ),
               SwitchListTile(
                 title:
-                    Text(isAllSwitchesOn ? 'Tajwid Button' : 'Tajwid Button'),
+                Text(
+                  isAllSwitchesOn
+                      ? AppLocalizations.of(context)!.allTajweed
+                      : AppLocalizations.of(context)!.allTajweed,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 value: isAllSwitchesOn,
                 onChanged: (value) {
                   toggleAllSwitches(!isAllSwitchesOn);
@@ -1021,7 +1028,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                             bookmarkStatus[index] ? Colors.red : Colors.black,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 15),
                     GestureDetector(
                       onTap: () {
                         String translationText =
@@ -1065,7 +1072,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               child: Card(
                 elevation:
                     0, // Set elevation to 0 to remove Card's default shadow
-                color: septenaryColor,
+                color: secondaryColor,
                 margin: const EdgeInsets.all(
                     6.0), // Set margin to control spacing (0 for no padding)
                 child: ListTile(
@@ -1115,28 +1122,36 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         ),
                       ),
                       if (translation1 != null && translation2 != null)
-                        Container(
-                          padding: const EdgeInsets.all(8.0),
-                          margin: const EdgeInsets.all(8.0),
-                          decoration: BoxDecoration(
-                            color: Colors.grey, // Set the background color
-                            borderRadius: BorderRadius.circular(
-                                9), // Set the corner radius
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                currentTranslationLanguage != 'ms_MY'
-                                    ? translation1![index].text
-                                    : translation2![index].text,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
+                      Container(
+                        padding: const EdgeInsets.all(8.0),
+                        margin: const EdgeInsets.all(8.0),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10), // Adjust the radius as needed
+                          boxShadow: [
+                            BoxShadow(
+                              color: septenaryColor.withOpacity(0.6),
+                              spreadRadius: 4.5,
+                              blurRadius: 3,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                         ),
+                        child: Column(
+                          children: [
+                            Text(
+                              currentTranslationLanguage != 'ms_MY'
+                                  ? translation1![index].text
+                                  : translation2![index].text,
+                              textAlign: TextAlign.center, // Align the text at the center
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: senaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),

@@ -82,9 +82,9 @@ class _qalqalahState extends State<qalqalah> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: octonary,
+        backgroundColor: septenaryColor,
         appBar: AppBar(
-          backgroundColor: octonary,
+          backgroundColor: septenaryColor,
           leading: isOverlayVisible
               ? IconButton(
                   icon: Icon(Icons.arrow_back_rounded),

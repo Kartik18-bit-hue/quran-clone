@@ -115,7 +115,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   horizontal: 16, vertical: 8),
                               elevation: 4,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(24),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: ListTile(
                                 title: Text(
@@ -126,7 +126,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  'Ayat ${bookmarkedVerse.verse}',
+                                  '${AppLocalizations.of(context)!.verse} ${bookmarkedVerse.verse}',
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),
