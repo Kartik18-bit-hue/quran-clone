@@ -2,7 +2,7 @@
     <application
         android:label="Quran Tajweed"
         android:name="${applicationName}"
-        android:icon="@mipmap/logoQuranTajweed">
+        android:icon="@mipmap/logo">
         <activity
             android:name=".MainActivity"
             android:exported="true"
