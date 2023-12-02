@@ -107,6 +107,8 @@ flutter:
     - assets/images/quran.png
     - assets/images/bookmark.png
     - assets/images/sticky-note.png
+    - assets/images/playstore.png
+
 
   fonts:
     - family: Amiri

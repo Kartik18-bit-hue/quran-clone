@@ -4,6 +4,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/Onboarding.dart';
+import 'package:quran_tajweed3/splash_screen.dart';
+
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 
 import 'bookmark/bookmarked_verse_adapter.dart'; // Import the adapter
@@ -73,7 +75,7 @@ class _MyAppState extends State<MyApp> {
           useMaterial3: true,
           primarySwatch: Colors.blue,
         ),
-        home: OnboardingScreen(),
+        home: SplashScreen(),
       ),
     );
   }
