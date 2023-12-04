@@ -391,7 +391,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.beginnerLevel,
@@ -416,7 +415,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.intermediateLevel,
@@ -441,7 +439,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.expertLevel,

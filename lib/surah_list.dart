@@ -36,7 +36,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
 
   Future<void> checkFirstTimeUser() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? false;
     if (isFirstTimeUser) {
       _showFirstTimeUserAlertDialog(context);
       prefs.setBool('isFirstTimeUser', true);
@@ -85,7 +85,6 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.beginnerLevel,
@@ -109,7 +108,6 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.intermediateLevel,
@@ -126,14 +124,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                           : Colors.blue,
                     ),
 
-                   onPressed: () {
+                    onPressed: () {
                       setState(() {
                         selectedLevel = AppLocalizations.of(context)!.expertLevel;
                       });
                     },
                     child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
                         Text(
                           AppLocalizations.of(context)!.expertLevel,
