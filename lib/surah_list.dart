@@ -66,7 +66,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           builder: (context, setState) {
             return AlertDialog(
               title: Text(
-                "Select Tajweed Level",
+                AppLocalizations.of(context)!.selectTajweedLevel,
                 style: const TextStyle(fontSize: 14),
               ),
               content: Column(
@@ -76,13 +76,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              "Beginner"
+                              AppLocalizations.of(context)!.beginnerLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = "Beginner";
+                        selectedLevel = AppLocalizations.of(context)!.beginnerLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -90,7 +90,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          "Beginner",
+                          AppLocalizations.of(context)!.beginnerLevel,
                         ),
                       ],
                     ),
@@ -100,13 +100,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              "Intermediate"
+                              AppLocalizations.of(context)!.intermediateLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = "Intermediate";
+                        selectedLevel = AppLocalizations.of(context)!.intermediateLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -114,7 +114,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          "Intermediate",
+                          AppLocalizations.of(context)!.intermediateLevel,
                         ),
                       ],
                     ),
@@ -124,13 +124,13 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              "Expert"
+                              AppLocalizations.of(context)!.expertLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = "Expert";
+                        selectedLevel = AppLocalizations.of(context)!.expertLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -138,7 +138,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          "Expert",
+                          AppLocalizations.of(context)!.expertLevel,
                         ),
                       ],
                     ),
@@ -152,7 +152,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                           }
                         : null,
                     child: Text(
-                      "Confirm",
+                      AppLocalizations.of(context)!.confirm,
                     ),
                   ),
                 ],
