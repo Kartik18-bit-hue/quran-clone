@@ -37,10 +37,10 @@ class _SurahListScreenState extends State<SurahListScreen> {
 
   Future<void> checkFirstTimeUser() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? false;
+    final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
     if (isFirstTimeUser) {
       _showFirstTimeUserAlertDialog(context);
-      prefs.setBool('isFirstTimeUser', true);
+      prefs.setBool('isFirstTimeUser', false);
     }
   }
 
