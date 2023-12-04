@@ -25,6 +25,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahId = [];
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
+  bool isConfirmButtonEnabled = false; // Track button status
 
   @override
   void initState() {
@@ -65,7 +66,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
           builder: (context, setState) {
             return AlertDialog(
               title: Text(
-                AppLocalizations.of(context)!.selectTajweedLevel,
+                "Select Tajweed Level",
                 style: const TextStyle(fontSize: 14),
               ),
               content: Column(
@@ -74,43 +75,22 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.beginnerLevel
+                      backgroundColor: selectedLevel ==
+                              "Beginner"
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.beginnerLevel;
+                        selectedLevel = "Beginner";
+                        isConfirmButtonEnabled = true;
                       });
                     },
                     child: Row(
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          AppLocalizations.of(context)!.beginnerLevel,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 5),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.intermediateLevel
-                          ? Colors.green
-                          : Colors.blue,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.intermediateLevel;
-                      });
-                    },
-                    child: Row(
-                      children: [
-                        SizedBox(width: 8),
-                        Text(
-                          AppLocalizations.of(context)!.intermediateLevel,
+                          "Beginner",
                         ),
                       ],
                     ),
@@ -119,33 +99,60 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel == AppLocalizations.of(context)!.expertLevel
+                      backgroundColor: selectedLevel ==
+                              "Intermediate"
                           ? Colors.green
                           : Colors.blue,
                     ),
-
                     onPressed: () {
                       setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.expertLevel;
+                        selectedLevel = "Intermediate";
+                        isConfirmButtonEnabled = true;
                       });
                     },
                     child: Row(
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          AppLocalizations.of(context)!.expertLevel,
+                          "Intermediate",
                         ),
                       ],
                     ),
                   ),
-                   const SizedBox(height: 5),
-                   ElevatedButton(
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: selectedLevel ==
+                              "Expert"
+                          ? Colors.green
+                          : Colors.blue,
+                    ),
                     onPressed: () {
-                      _saveSelectedLevel(selectedLevel);
-                      Navigator.of(context).pop();
+                      setState(() {
+                        selectedLevel = "Expert";
+                        isConfirmButtonEnabled = true;
+                      });
                     },
-                   child: Text(
-                      AppLocalizations.of(context)!.confirm,
+                    child: Row(
+                      children: [
+                        SizedBox(width: 8),
+                        Text(
+                          "Expert",
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    onPressed: isConfirmButtonEnabled
+                        ? () {
+                            _saveSelectedLevel(selectedLevel);
+                            Navigator.of(context).pop();
+                          }
+                        : null,
+                    child: Text(
+                      "Confirm",
                     ),
                   ),
                 ],

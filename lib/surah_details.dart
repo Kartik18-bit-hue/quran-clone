@@ -57,6 +57,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   late List<bool> bookmarkStatus;
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
+  bool isConfirmButtonEnabled = false; // Track button status
 
   //Tajwid Function
   bool isQalqalahInVerse = false;
@@ -369,7 +370,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           builder: (context, setState) {
             return AlertDialog(
               title: Text(
-                AppLocalizations.of(context)!.selectTajweedLevel,
+                "Select Tajweed Level",
                 style: const TextStyle(fontSize: 14),
               ),
               content: Column(
@@ -379,21 +380,21 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              AppLocalizations.of(context)!.beginnerLevel
+                              "Beginner"
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel =
-                            AppLocalizations.of(context)!.beginnerLevel;
+                        selectedLevel = "Beginner";
+                        isConfirmButtonEnabled = true;
                       });
                     },
                     child: Row(
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          AppLocalizations.of(context)!.beginnerLevel,
+                          "Beginner",
                         ),
                       ],
                     ),
@@ -403,21 +404,21 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              AppLocalizations.of(context)!.intermediateLevel
+                              "Intermediate"
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel =
-                            AppLocalizations.of(context)!.intermediateLevel;
+                        selectedLevel = "Intermediate";
+                        isConfirmButtonEnabled = true;
                       });
                     },
                     child: Row(
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          AppLocalizations.of(context)!.intermediateLevel,
+                          "Intermediate",
                         ),
                       ],
                     ),
@@ -427,33 +428,35 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: selectedLevel ==
-                              AppLocalizations.of(context)!.expertLevel
+                              "Expert"
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel =
-                            AppLocalizations.of(context)!.expertLevel;
+                        selectedLevel = "Expert";
+                        isConfirmButtonEnabled = true;
                       });
                     },
                     child: Row(
                       children: [
                         SizedBox(width: 8),
                         Text(
-                          AppLocalizations.of(context)!.expertLevel,
+                          "Expert",
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 5),
                   ElevatedButton(
-                    onPressed: () {
-                      _saveSelectedLevel(selectedLevel);
-                      Navigator.of(context).pop();
-                    },
+                    onPressed: isConfirmButtonEnabled
+                        ? () {
+                            _saveSelectedLevel(selectedLevel);
+                            Navigator.of(context).pop();
+                          }
+                        : null,
                     child: Text(
-                      AppLocalizations.of(context)!.confirm,
+                      "Confirm",
                     ),
                   ),
                 ],
@@ -464,7 +467,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       },
     );
   }
-
+  
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
