@@ -221,9 +221,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
   Future<void> _loadSelectedLevel() async {
     _prefs = await SharedPreferences.getInstance();
-    setState(() {
-      selectedLevel = _prefs.getString('selectedLevel') ?? '';
-    });
+        setState(() {
+          selectedLevel = _prefs.getString('selectedLevel') ?? '';
+        });
   }
 
   Future<void> _saveSelectedLevel(String level) async {
@@ -360,7 +360,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       return AppLocalizations.of(context)!.expertLevel;
     }
   }
-  
+
   void _showFirstTimeUserAlertDialog(BuildContext context) async {
     showDialog(
       context: context,
@@ -379,14 +379,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel ==
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.beginnerLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.beginnerLevel;
+                         selectedLevel =
+                            AppLocalizations.of(context)!.beginnerLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -403,14 +404,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel ==
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.intermediateLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.intermediateLevel;
+                        selectedLevel =
+                            AppLocalizations.of(context)!.intermediateLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -427,14 +429,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: selectedLevel ==
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.expertLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = AppLocalizations.of(context)!.expertLevel;
+                       selectedLevel =
+                            AppLocalizations.of(context)!.expertLevel;
                         isConfirmButtonEnabled = true;
                       });
                     },
@@ -449,12 +452,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                   const SizedBox(height: 5),
                   ElevatedButton(
-                    onPressed: isConfirmButtonEnabled
-                        ? () {
+                    onPressed:  () {
                             _saveSelectedLevel(selectedLevel);
                             Navigator.of(context).pop();
                           }
-                        : null,
+                        ,
                     child: Text(
                       AppLocalizations.of(context)!.confirm,
                     ),
@@ -467,7 +469,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       },
     );
   }
-  
+
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
@@ -546,7 +548,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                           size: 25,
                         ),
                         Text(
-                              selectedLevel2(selectedLevel),
+                          selectedLevel2(selectedLevel),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -633,8 +635,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               //   ],
               // ),
               SwitchListTile(
-                title:
-                Text(
+                title: Text(
                   isAllSwitchesOn
                       ? AppLocalizations.of(context)!.allTajweed
                       : AppLocalizations.of(context)!.allTajweed,
@@ -1122,36 +1123,38 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         ),
                       ),
                       if (translation1 != null && translation2 != null)
-                      Container(
-                        padding: const EdgeInsets.all(8.0),
-                        margin: const EdgeInsets.all(8.0),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10), // Adjust the radius as needed
-                          boxShadow: [
-                            BoxShadow(
-                              color: septenaryColor.withOpacity(0.6),
-                              spreadRadius: 4.5,
-                              blurRadius: 3,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              currentTranslationLanguage != 'ms_MY'
-                                  ? translation1![index].text
-                                  : translation2![index].text,
-                              textAlign: TextAlign.center, // Align the text at the center
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: senaryColor,
+                        Container(
+                          padding: const EdgeInsets.all(8.0),
+                          margin: const EdgeInsets.all(8.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                                10), // Adjust the radius as needed
+                            boxShadow: [
+                              BoxShadow(
+                                color: septenaryColor.withOpacity(0.6),
+                                spreadRadius: 4.5,
+                                blurRadius: 3,
+                                offset: const Offset(0, 3),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              Text(
+                                currentTranslationLanguage != 'ms_MY'
+                                    ? translation1![index].text
+                                    : translation2![index].text,
+                                textAlign: TextAlign
+                                    .center, // Align the text at the center
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: senaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
