@@ -140,39 +140,15 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                     IconButton(
                                       icon: Image.asset(
                                         'assets/images/trash.png',
-                                        width: 24,
-                                        height: 24,
+                                        width: 27,
+                                        height: 27,
                                       ),
-                                      onPressed: () {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text('Delete Bookmark'),
-        content: Text('Are you sure you want to delete this bookmark?'),
-        actions: <Widget>[
-          TextButton(
-            child: Text('Cancel'),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          TextButton(
-            child: Text('Delete'),
-            onPressed: () {
-              // Find the index of the bookmarked verse
-              int index = snapshot.allBookmarkedVerses.indexOf(bookmarkedVerse);
-              // Use the BookmarkProvider to delete the bookmarked verse
-              Provider.of<BookmarkProvider>(context, listen: false).deleteBookmark(index);
-              Navigator.of(context).pop(); // Close the dialog
-            },
-          ),
-        ],
-      );
-    },
-  );
-},
-
+                                       onPressed: () {
+                                        // Find the index of the bookmarked verse
+                                        int index = snapshot.allBookmarkedVerses.indexOf(bookmarkedVerse);
+                                        // Use the BookmarkProvider to delete the bookmarked verse
+                                        Provider.of<BookmarkProvider>(context, listen: false).deleteBookmark(index);
+                                      },
                                     ),
                                     IconButton(
                                       icon: Image.asset(
