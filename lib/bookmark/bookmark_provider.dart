@@ -32,11 +32,14 @@ class BookmarkProvider extends ChangeNotifier {
   }
 
   // Method to delete bookmarked verse by index
-  void deleteBookmark(int index) {
-    if (index >= 0 && index < _allBookmarkedVerses.length) {
-      _allBookmarkedVerses.removeAt(index);
-      notifyListeners(); // Notify listeners to update the UI
-    }
-  }
+void deleteBookmark(int index) {
+  if (index >= 0 && index < _allBookmarkedVerses.length) {
+    final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
+    box.deleteAt(index);
+
+    _allBookmarkedVerses.removeAt(index);
+    notifyListeners(); // Notify listeners to update the UI
+ }
+}
   
 }
