@@ -138,15 +138,47 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     IconButton(
-                                      icon: Icon(Icons.bookmark),
+                                      icon: Image.asset(
+                                        'assets/images/trash.png',
+                                        width: 24,
+                                        height: 24,
+                                      ),
                                       onPressed: () {
-                                        // Handle bookmark button tap
-                                      },
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text('Delete Bookmark'),
+        content: Text('Are you sure you want to delete this bookmark?'),
+        actions: <Widget>[
+          TextButton(
+            child: Text('Cancel'),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          TextButton(
+            child: Text('Delete'),
+            onPressed: () {
+              // Find the index of the bookmarked verse
+              int index = snapshot.allBookmarkedVerses.indexOf(bookmarkedVerse);
+              // Use the BookmarkProvider to delete the bookmarked verse
+              Provider.of<BookmarkProvider>(context, listen: false).deleteBookmark(index);
+              Navigator.of(context).pop(); // Close the dialog
+            },
+          ),
+        ],
+      );
+    },
+  );
+},
+
                                     ),
                                     IconButton(
-                                      icon: const Icon(
-                                        Icons.share,
-                                        color: Colors.black,
+                                      icon: Image.asset(
+                                        'assets/images/share.png', // Replace with your image asset path
+                                        width: 24, // Adjust width as needed
+                                        height: 24, // Adjust height as needed
                                       ),
                                       onPressed: () {
                                         final customShareText =

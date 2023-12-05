@@ -108,6 +108,9 @@ flutter:
     - assets/images/bookmark.png
     - assets/images/sticky-note.png
     - assets/images/logoQuranTajweed.png
+    - assets/images/clear_icon.png
+    - assets/images/trash.png
+    - assets/images/share.png
 
 
   fonts:

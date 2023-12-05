@@ -265,29 +265,34 @@ class _SurahListScreenState extends State<SurahListScreen> {
                     borderRadius: BorderRadius.circular(27),
                   ),
                   hintText: AppLocalizations.of(context)!.search,
-                  hintStyle:
-                    const TextStyle(
+                  hintStyle: const TextStyle(
                     fontSize: 19.0,
                     color: Colors.grey,
-                    fontWeight: FontWeight.w400, // Adjust the font weight for a thinner text
+                    fontWeight: FontWeight.w400,
                   ),
-                  prefixIcon: Container(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: const Icon(
+                  prefixIcon: const Padding(
+                    padding: EdgeInsets.only(left: 20),
+                    child: Icon(
+                      Icons.search,
                       color: Colors.grey,
                       size: 25,
-                      Icons.search,
                     ),
                   ),
-                  suffixIcon: GestureDetector(
-                    onTap: () {
-                      resetSurahList(); // Call the method to reset the SurahListScreen
-                    },
-                    child: Container(
-                        padding: const EdgeInsets.only(right: 20),
-                        child: Image.asset(
-                            scale: 15, "assets/images/x-button.png")),
-                  ),
+                  suffixIcon: _textEditingController.text.isNotEmpty
+                      ? GestureDetector(
+                          onTap: () {
+                            _textEditingController.clear();
+                            resetSurahList(); // Call the method to reset the SurahListScreen
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.only(right: 20),
+                            child: Image.asset(
+                              "assets/images/clear_icon.png",
+                              scale: 13.0, // Specify the scale here (adjust as needed)
+                            ),
+                          ),
+                        )
+                      : null, // Set suffixIcon to null when no text is present
                 ),
               ),
             ),
