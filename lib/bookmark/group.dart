@@ -99,11 +99,21 @@ class GroupBookmarkState extends State<GroupBookmark> {
                     Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
                   return snapshot.allBookmarkedVerses.isEmpty
                       ? Center(
-                          child: Text(
-                            AppLocalizations.of(context)!.no_bookmarked_verse,
-                            style: TextStyle(color: senaryColor, fontSize: 18),
-                          ),
-                        )
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset('assets/images/yellow_bookmark.png',
+                            width: 70, // Set the desired width
+                            height: 70, // Set the desired height
+                            ), // Replace 'your_image.png' with your image file
+                            SizedBox(height: 10), // Adjust the height between the image and text as needed
+                            Text(
+                              AppLocalizations.of(context)!.no_bookmarked_verse,
+                              style: TextStyle(color: senaryColor, fontSize: 18),
+                            ),
+                          ],
+                        ),
+                      )
                       : ListView.builder(
                           itemCount: snapshot.allBookmarkedVerses.length,
                           itemBuilder: (context, index) {

@@ -85,17 +85,16 @@ flutter:
     - assets/images/malaysia.png
     - assets/images/british.png
     - assets/images/PlainBackground.png
+    
     - assets/images/qalqalahSughra.png
     - assets/images/qalqalahKubra.png
     - assets/images/qalqalahAkhbar.png
-
     - assets/images/tafkhim.png
     - assets/images/tarqiq.png
     - assets/images/madAsli.png
     - assets/images/madIwad.png
     - assets/images/madLin.png
     - assets/images/qasirah.png
-    
     - assets/images/mutasir.png
     - assets/images/munfasil.png
     - assets/images/tawilah.png
@@ -103,6 +102,7 @@ flutter:
     - assets/images/ikhfahakiki.png
     - assets/images/idghambilaghunnah.png
     - assets/images/idghambighunnah.png
+
     - assets/images/quran.png
     - assets/images/bookmark.png
     - assets/images/sticky-note.png
@@ -110,6 +110,7 @@ flutter:
     - assets/images/clear_icon.png
     - assets/images/trash.png
     - assets/images/share.png
+    - assets/images/yellow_bookmark.png
 
 
   fonts:
@@ -121,6 +122,9 @@ flutter:
       fonts:
         - asset: assets/fonts/me_quran2.ttf
 
+    - family: arabic2
+      fonts:
+        - asset: assets/fonts/arabic2.ttf
 
 
   # The following line ensures that the Material Icons font is

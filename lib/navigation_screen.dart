@@ -39,12 +39,24 @@ class NavigationScreenState extends State<NavigationScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Color(0xff9c6644),
-        body: list.elementAt(_index),
-        bottomNavigationBar: ClipRRect(
+Widget build(BuildContext context) {
+  return SafeArea(
+    child: Scaffold(
+      backgroundColor: primaryColor,
+      body: list.elementAt(_index),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15.0), // Adjust radius as needed
+            topRight: Radius.circular(15.0), // Adjust radius as needed
+          ),
+          color: Colors.white, // Adjust the background color of the box
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20.0), // Adjust radius as needed
+            topRight: Radius.circular(20.0), // Adjust radius as needed
+          ),
           child: SizedBox(
             height: 70,
             child: BottomNavigationBar(
@@ -89,6 +101,8 @@ class NavigationScreenState extends State<NavigationScreen>
           ),
         ),
       ),
+    ),
     );
   }
+
 }
