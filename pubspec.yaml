@@ -122,6 +122,10 @@ flutter:
       fonts:
         - asset: assets/fonts/me_quran2.ttf
 
+    - family: MeQuran
+      fonts:
+        - asset: assets/fonts/me_quran.ttf
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

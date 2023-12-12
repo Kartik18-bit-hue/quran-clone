@@ -355,6 +355,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     child: Text(
                                       filteredSurahData[index]['arabic'],
                                       style: const TextStyle(
+                                        fontFamily: 'MeQuran',
                                         fontWeight: FontWeight.bold,
                                         fontSize: 30,
                                         color: Colors.black,
