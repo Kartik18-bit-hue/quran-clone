@@ -3,7 +3,8 @@ import 'package:hive/hive.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart';
 
 class BookmarkProvider extends ChangeNotifier {
-  List<BookmarkedVerse> allBookmarkedVerses = [];
+  List<BookmarkedVerse> _allBookmarkedVerses = [];
+  List<BookmarkedVerse> get allBookmarkedVerses => _allBookmarkedVerses;
 
   BookmarkProvider() {
     getList();
@@ -11,22 +12,34 @@ class BookmarkProvider extends ChangeNotifier {
 
   void getList() {
     final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
-    allBookmarkedVerses = box.values.toList();
+    _allBookmarkedVerses = box.values.toList();
     // Sort the bookmarked verses based on reference ID
-    allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
-    allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
+    _allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
+    _allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
 
     notifyListeners();
   }
 
   void update(BookmarkedVerse data, bool add) {
     if (add) {
-      allBookmarkedVerses.add(data);
+      _allBookmarkedVerses.add(data);
     } else {
-      allBookmarkedVerses.remove(data);
+      _allBookmarkedVerses.remove(data);
     }
-    allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
-    allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
+    _allBookmarkedVerses.sort((a, b) => a.verse.compareTo(b.verse));
+    _allBookmarkedVerses.sort((a, b) => a.suraId.compareTo(b.suraId));
     notifyListeners();
   }
+
+  // Method to delete bookmarked verse by index
+void deleteBookmark(int index) {
+  if (index >= 0 && index < _allBookmarkedVerses.length) {
+    final box = Hive.box<BookmarkedVerse>('bookmarked_verses');
+    box.deleteAt(index);
+
+    _allBookmarkedVerses.removeAt(index);
+    notifyListeners(); // Notify listeners to update the UI
+ }
+}
+  
 }

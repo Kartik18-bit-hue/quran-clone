@@ -8,7 +8,7 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
-import 'package:quran_tajweed3/bookmark/group.dart';
+//import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
@@ -31,8 +31,7 @@ import 'surah/Tajwid_Details/qalqalah.dart';
 import 'surah/Tajwid_Details/thickRa.dart';
 import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'surah/language_page.dart';
-import 'tajwid_list.dart';
-
+//import 'tajwid_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -58,6 +57,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   late List<bool> bookmarkStatus;
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
+  bool isConfirmButtonEnabled = false; // Track button status
 
   //Tajwid Function
   bool isQalqalahInVerse = false;
@@ -136,11 +136,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentTranslationLanguage == "ms_MY") {
       setState(() {});
       currentFlagAsset = 'assets/images/malaysia.png';
-      currentLanguageText = 'MY';
+      currentLanguageText = 'Melayu';
     } else {
       setState(() {});
       currentFlagAsset = 'assets/images/british.png';
-      currentLanguageText = 'ENG';
+      currentLanguageText = 'English';
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -176,11 +176,13 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (isBookmarked && indexToRemove >= 0) {
       removeBookmark(indexToRemove);
       bookmarkProvider.update(box.values.toList()[indexToRemove], false);
-      showSnackbar('Bookmark removed!', Colors.red);
+      showSnackbar(AppLocalizations.of(context)!.bookmarkRemoved,
+          Colors.red); // Bookmark removed localized string
     } else {
       addBookmark(bookmark);
       bookmarkProvider.update(bookmark, true);
-      showSnackbar('Bookmark added!', Colors.green);
+      showSnackbar(AppLocalizations.of(context)!.bookmarkAdded,
+          Colors.green); // Bookmark added localized string
     }
 
     setState(() {
@@ -208,7 +210,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-    Future<void> checkFirstTimeUser() async {
+  Future<void> checkFirstTimeUser() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
     if (isFirstTimeUser) {
@@ -217,11 +219,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
   }
 
-    Future<void> _loadSelectedLevel() async {
+  Future<void> _loadSelectedLevel() async {
     _prefs = await SharedPreferences.getInstance();
-    setState(() {
-      selectedLevel = _prefs.getString('selectedLevel') ?? '';
-    });
+        setState(() {
+          selectedLevel = _prefs.getString('selectedLevel') ?? '';
+        });
   }
 
   Future<void> _saveSelectedLevel(String level) async {
@@ -275,10 +277,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      // } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
-      //   return Colors.orange;
-      // } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
-      //   return Colors.orange;
+        // } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
+        //   return Colors.orange;
+        // } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
+        //   return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
@@ -349,8 +351,17 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     return Colors.black;
   }
 
+  String selectedLevel2(String level) {
+    if (level == "Beginner" || level == "Pemula") {
+      return AppLocalizations.of(context)!.beginnerLevel;
+    } else if (level == "Intermediate" || level == "Sederhana") {
+      return AppLocalizations.of(context)!.intermediateLevel;
+    } else {
+      return AppLocalizations.of(context)!.expertLevel;
+    }
+  }
 
-void _showFirstTimeUserAlertDialog(BuildContext context) async {
+  void _showFirstTimeUserAlertDialog(BuildContext context) async {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -358,9 +369,9 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text(
-                "Select Your Tajweed Level",
-                style: TextStyle(fontSize: 14),
+              title: Text(
+                AppLocalizations.of(context)!.selectTajweedLevel,
+                style: const TextStyle(fontSize: 14),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -368,19 +379,24 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                              AppLocalizations.of(context)!.beginnerLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'BEGINNER';
+                         selectedLevel =
+                            AppLocalizations.of(context)!.beginnerLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Beginner"),
+                        Text(
+                          AppLocalizations.of(context)!.beginnerLevel,
+                        ),
                       ],
                     ),
                   ),
@@ -388,19 +404,24 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                              AppLocalizations.of(context)!.intermediateLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'INTERMEDIATE';
+                        selectedLevel =
+                            AppLocalizations.of(context)!.intermediateLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Intermediate"),
+                        Text(
+                          AppLocalizations.of(context)!.intermediateLevel,
+                        ),
                       ],
                     ),
                   ),
@@ -408,29 +429,37 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
+                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                              AppLocalizations.of(context)!.expertLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'EXPERT';
+                       selectedLevel =
+                            AppLocalizations.of(context)!.expertLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Expert"),
+                        Text(
+                          AppLocalizations.of(context)!.expertLevel,
+                        ),
                       ],
                     ),
                   ),
-                   const SizedBox(height: 5),
-                   ElevatedButton(
-                    onPressed: () {
-                      _saveSelectedLevel(selectedLevel);
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text('Confirm'),
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    onPressed:  () {
+                            _saveSelectedLevel(selectedLevel);
+                            Navigator.of(context).pop();
+                          }
+                        ,
+                    child: Text(
+                      AppLocalizations.of(context)!.confirm,
+                    ),
                   ),
                 ],
               ),
@@ -440,6 +469,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
       },
     );
   }
+
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
@@ -454,27 +484,31 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                   Text(
                     widget.surah['name'],
                     style: const TextStyle(
-                      color: septenaryColor, // Set the font color to black
+                      color: secondaryColor, // Set the font color to black
                       fontWeight:
                           FontWeight.bold, // Set the font weight to bold
-                          fontSize: 18,
+                      fontSize: 18,
                     ),
                   ),
-                  const Spacer(flex:5),
+                  const Spacer(flex: 5),
                   GestureDetector(
                     onTap: () {
                       setState(() {
                         // Toggle between Malay and English translations
                         if (currentTranslationLanguage == "ms_MY") {
                           currentTranslationLanguage = 'en';
-                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'en'));
+                          MyApp.of(context)!.setLocaleV1(
+                              const Locale.fromSubtags(languageCode: 'en'));
                           currentFlagAsset = 'assets/images/british.png';
-                          currentLanguageText = 'ENG'; // Text to display when 'british.png' is clicked
+                          currentLanguageText =
+                              'English'; // Text to display when 'british.png' is clicked\
                         } else {
                           currentTranslationLanguage = 'ms_MY';
-                          MyApp.of(context)!.setLocaleV1(const Locale.fromSubtags(languageCode: 'ms_MY'));
+                          MyApp.of(context)!.setLocaleV1(
+                              const Locale.fromSubtags(languageCode: 'ms_MY'));
                           currentFlagAsset = 'assets/images/malaysia.png';
-                          currentLanguageText = 'MY'; // Text to display when 'malaysia.png' is clicked
+                          currentLanguageText =
+                              'Melayu'; // Text to display when 'malaysia.png' is clicked
                         }
                       });
                     },
@@ -514,7 +548,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                           size: 25,
                         ),
                         Text(
-                          selectedLevel.isNotEmpty ? selectedLevel : 'Select Level',
+                          selectedLevel2(selectedLevel),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -530,7 +564,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
           backgroundColor: primaryColor,
           iconTheme: const IconThemeData(
             color:
-                septenaryColor, // Set the color for the icons (back icon and list icon)
+                secondaryColor, // Set the color for the icons (back icon and list icon)
           ),
         ),
         endDrawer: Drawer(
@@ -550,60 +584,65 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                   ),
                 ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => TajwidList()),
-                      );
-                    },
-                    style: ButtonStyle(
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(0.0),
-                          side: const BorderSide(color: Colors.black),
-                        ),
-                      ),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                    ),
-                    child: const Text(
-                      'NOTA TAJWID',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const GroupBookmark()),
-                      );
-                    },
-                    style: ButtonStyle(
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(0.0),
-                          side: const BorderSide(color: Colors.black),
-                        ),
-                      ),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                    ),
-                    child: const Text(
-                      'Bookmark page',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              //   children: [
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         Navigator.push(
+              //           context,
+              //           MaterialPageRoute(builder: (_) => TajwidList()),
+              //         );
+              //       },
+              //       style: ButtonStyle(
+              //         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              //           RoundedRectangleBorder(
+              //             borderRadius: BorderRadius.circular(0.0),
+              //             side: const BorderSide(color: Colors.black),
+              //           ),
+              //         ),
+              //         backgroundColor:
+              //             MaterialStateProperty.all<Color>(Colors.white),
+              //       ),
+              //       child: Text(
+              //         AppLocalizations.of(context)!.tajweedNote,
+              //         style: TextStyle(color: Colors.black),
+              //       ),
+              //     ),
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         Navigator.push(
+              //           context,
+              //           MaterialPageRoute(
+              //               builder: (_) => const GroupBookmark()),
+              //         );
+              //       },
+              //       style: ButtonStyle(
+              //         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              //           RoundedRectangleBorder(
+              //             borderRadius: BorderRadius.circular(0.0),
+              //             side: const BorderSide(color: Colors.black),
+              //           ),
+              //         ),
+              //         backgroundColor:
+              //             MaterialStateProperty.all<Color>(Colors.white),
+              //       ),
+              //       child: Text(
+              //         AppLocalizations.of(context)!.bookmarkList,
+              //         style: TextStyle(color: Colors.black),
+              //       ),
+              //     ),
+              //   ],
+              // ),
               SwitchListTile(
-                title:
-                    Text(isAllSwitchesOn ? 'Tajwid Button' : 'Tajwid Button'),
+                title: Text(
+                  isAllSwitchesOn
+                      ? AppLocalizations.of(context)!.allTajweed
+                      : AppLocalizations.of(context)!.allTajweed,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 value: isAllSwitchesOn,
                 onChanged: (value) {
                   toggleAllSwitches(!isAllSwitchesOn);
@@ -868,7 +907,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                 Row(
                   children: [
                     Visibility(
-                      visible: iconPopupMenu ,
+                      visible: iconPopupMenu,
                       child: PopupMenuButton<int>(
                         icon: const Icon(
                           Icons.more_vert,
@@ -990,7 +1029,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                             bookmarkStatus[index] ? Colors.red : Colors.black,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 15),
                     GestureDetector(
                       onTap: () {
                         String translationText =
@@ -1034,7 +1073,7 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
               child: Card(
                 elevation:
                     0, // Set elevation to 0 to remove Card's default shadow
-                color: septenaryColor,
+                color: secondaryColor,
                 margin: const EdgeInsets.all(
                     6.0), // Set margin to control spacing (0 for no padding)
                 child: ListTile(
@@ -1088,9 +1127,16 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                           padding: const EdgeInsets.all(8.0),
                           margin: const EdgeInsets.all(8.0),
                           decoration: BoxDecoration(
-                            color: Colors.grey, // Set the background color
                             borderRadius: BorderRadius.circular(
-                                9), // Set the corner radius
+                                10), // Adjust the radius as needed
+                            boxShadow: [
+                              BoxShadow(
+                                color: septenaryColor.withOpacity(0.6),
+                                spreadRadius: 4.5,
+                                blurRadius: 3,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
                           ),
                           child: Column(
                             children: [
@@ -1098,9 +1144,12 @@ void _showFirstTimeUserAlertDialog(BuildContext context) async {
                                 currentTranslationLanguage != 'ms_MY'
                                     ? translation1![index].text
                                     : translation2![index].text,
+                                textAlign: TextAlign
+                                    .center, // Align the text at the center
                                 style: const TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
+                                  color: senaryColor,
                                 ),
                               ),
                             ],

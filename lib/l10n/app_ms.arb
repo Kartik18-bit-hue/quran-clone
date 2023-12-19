@@ -3,8 +3,8 @@
 "bookmark":"PENANDA",
 "no_bookmarked_verse":"Tiada Ayat Disimpan",
 "surah_data_not_found":"Data Surah tidak dijumpai untuk",
-"surah_list":"Senarai Surah",
-"tajweed_list":"Senarai Tajwid",
+"surah_list":"SURAH",
+"tajweed_list":"TAJWID",
 
 "first_message": "Pelajari Tajwid untuk memulakan bacaan Al-Quran",
 "significance_message": "Elakkan kesilapan dalam membaca ayat-ayat Al-Quran",
@@ -19,21 +19,32 @@
 "harakat":"Harakat",
 "example":"Contoh",
 
-
 "thickRa_title":" (ر) Tebal & Nipis",
 "qalqalah_title":"QALQALAH",
 "mad2Harakat_title":"MAD 2 HARAKAT",
 "mad4_5Harakat_title":"MAD 4 & 5 HARAKAT",
 "iqlab_title":"IQLAB",
-
-
+"ikhfa_hakiki_title": "IKHFA HAQIQI",
+"idgham_title": "IDGHAM",
 
 "tajweed_title":"TAJWID",
 "surah_list_hb":"SENARAI SURAH",
 "bookmark_page_hb":"PENANDA",
 "verse":"Ayat",
+"tajweedNote" : "Nota Tajwid",
+"bookmarkList":"Senarai Penanda",
+"allTajweed":"SEMUA TAJWID",
 
 "explanationLang": "malay",
-"ikhfa_hakiki_title": "IKHFA HAQIQI",
-"idgham_title": "IDGHAM"
+"confirm" : "Sahkan",
+"search" : "    Carian",
+
+"bookmarkAdded" : "Penanda ditambah!",
+"bookmarkRemoved" : "Penanda dipadam!",
+
+"selectTajweedLevel" : "Pilih Tahap Tajwid Anda",
+"beginnerLevel" : "Pemula",
+"intermediateLevel" : "Sederhana",
+"expertLevel" : "Pakar"
+
 }

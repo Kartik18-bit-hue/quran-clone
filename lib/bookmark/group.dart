@@ -99,11 +99,21 @@ class GroupBookmarkState extends State<GroupBookmark> {
                     Consumer<BookmarkProvider>(builder: (context, snapshot, _) {
                   return snapshot.allBookmarkedVerses.isEmpty
                       ? Center(
-                          child: Text(
-                            AppLocalizations.of(context)!.no_bookmarked_verse,
-                            style: TextStyle(color: senaryColor, fontSize: 18),
-                          ),
-                        )
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset('assets/images/yellow_bookmark.png',
+                            width: 70, // Set the desired width
+                            height: 70, // Set the desired height
+                            ), // Replace 'your_image.png' with your image file
+                            SizedBox(height: 10), // Adjust the height between the image and text as needed
+                            Text(
+                              AppLocalizations.of(context)!.no_bookmarked_verse,
+                              style: TextStyle(color: senaryColor, fontSize: 18),
+                            ),
+                          ],
+                        ),
+                      )
                       : ListView.builder(
                           itemCount: snapshot.allBookmarkedVerses.length,
                           itemBuilder: (context, index) {
@@ -115,7 +125,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   horizontal: 16, vertical: 8),
                               elevation: 4,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(24),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: ListTile(
                                 title: Text(
@@ -126,7 +136,7 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  'Ayat ${bookmarkedVerse.verse}',
+                                  '${AppLocalizations.of(context)!.verse} ${bookmarkedVerse.verse}',
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),
@@ -138,15 +148,23 @@ class GroupBookmarkState extends State<GroupBookmark> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     IconButton(
-                                      icon: Icon(Icons.bookmark),
-                                      onPressed: () {
-                                        // Handle bookmark button tap
+                                      icon: Image.asset(
+                                        'assets/images/trash.png',
+                                        width: 27,
+                                        height: 27,
+                                      ),
+                                       onPressed: () {
+                                        // Find the index of the bookmarked verse
+                                        int index = snapshot.allBookmarkedVerses.indexOf(bookmarkedVerse);
+                                        // Use the BookmarkProvider to delete the bookmarked verse
+                                        Provider.of<BookmarkProvider>(context, listen: false).deleteBookmark(index);
                                       },
                                     ),
                                     IconButton(
-                                      icon: const Icon(
-                                        Icons.share,
-                                        color: Colors.black,
+                                      icon: Image.asset(
+                                        'assets/images/share.png', // Replace with your image asset path
+                                        width: 24, // Adjust width as needed
+                                        height: 24, // Adjust height as needed
                                       ),
                                       onPressed: () {
                                         final customShareText =

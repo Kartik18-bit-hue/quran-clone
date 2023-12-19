@@ -84,19 +84,17 @@ flutter:
     - assets/images/us.png
     - assets/images/malaysia.png
     - assets/images/british.png
-    - assets/images/x-button.png
     - assets/images/PlainBackground.png
+    
     - assets/images/qalqalahSughra.png
     - assets/images/qalqalahKubra.png
     - assets/images/qalqalahAkhbar.png
-
     - assets/images/tafkhim.png
     - assets/images/tarqiq.png
     - assets/images/madAsli.png
     - assets/images/madIwad.png
     - assets/images/madLin.png
     - assets/images/qasirah.png
-    
     - assets/images/mutasir.png
     - assets/images/munfasil.png
     - assets/images/tawilah.png
@@ -104,9 +102,16 @@ flutter:
     - assets/images/ikhfahakiki.png
     - assets/images/idghambilaghunnah.png
     - assets/images/idghambighunnah.png
+
     - assets/images/quran.png
     - assets/images/bookmark.png
     - assets/images/sticky-note.png
+    - assets/images/logoQuranTajweed.png
+    - assets/images/clear_icon.png
+    - assets/images/trash.png
+    - assets/images/share.png
+    - assets/images/yellow_bookmark.png
+
 
   fonts:
     - family: Amiri
@@ -117,7 +122,9 @@ flutter:
       fonts:
         - asset: assets/fonts/me_quran2.ttf
 
-
+    - family: MeQuran
+      fonts:
+        - asset: assets/fonts/me_quran.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

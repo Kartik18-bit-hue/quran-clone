@@ -82,15 +82,17 @@ class _ikhfaState extends State<ikhfa> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: octonary,
+        backgroundColor: septenaryColor,
         appBar: AppBar(
-          backgroundColor: octonary,
-                    leading: IconButton(
-            icon: Icon(Icons.arrow_back_rounded),
-            onPressed: () {
-              hideOverlay(); // Call the hideOverlay function here
-            },
-          ),
+          backgroundColor: septenaryColor,
+          leading: isOverlayVisible
+              ? IconButton(
+                  icon: Icon(Icons.arrow_back_rounded),
+                  onPressed: () {
+                    hideOverlay();
+                  },
+                )
+              : null,
  
               actions: [
                 Container(

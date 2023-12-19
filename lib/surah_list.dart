@@ -25,6 +25,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   List<Map<String, dynamic>> surahId = [];
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
+  bool isConfirmButtonEnabled = false; // Track button status
 
   @override
   void initState() {
@@ -39,7 +40,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final bool isFirstTimeUser = prefs.getBool('isFirstTimeUser') ?? true;
     if (isFirstTimeUser) {
       _showFirstTimeUserAlertDialog(context);
-      prefs.setBool('isFirstTimeUser', true);
+      prefs.setBool('isFirstTimeUser', false);
     }
   }
 
@@ -56,7 +57,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
     await _prefs.setString('selectedLevel', level);
   }
 
- void _showFirstTimeUserAlertDialog(BuildContext context) async {
+  void _showFirstTimeUserAlertDialog(BuildContext context) async {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -64,9 +65,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text(
-                "Select Your Tajweed Level",
-                style: TextStyle(fontSize: 14),
+              title: Text(
+                AppLocalizations.of(context)!.selectTajweedLevel,
+                style: const TextStyle(fontSize: 14),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -74,66 +75,85 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'BEGINNER' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel ==
+                              AppLocalizations.of(context)!.beginnerLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'BEGINNER';
+                        selectedLevel = AppLocalizations.of(context)!.beginnerLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Beginner"),
+                        Text(
+                          AppLocalizations.of(context)!.beginnerLevel,
+                        ),
                       ],
                     ),
                   ),
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'INTERMEDIATE' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel ==
+                              AppLocalizations.of(context)!.intermediateLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'INTERMEDIATE';
+                        selectedLevel = AppLocalizations.of(context)!.intermediateLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Intermediate"),
+                        Text(
+                          AppLocalizations.of(context)!.intermediateLevel,
+                        ),
                       ],
                     ),
                   ),
+                  const SizedBox(height: 5),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:
-                          selectedLevel == 'EXPERT' ? Colors.green : Colors.blue,
+                      backgroundColor: selectedLevel ==
+                              AppLocalizations.of(context)!.expertLevel
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                        selectedLevel = 'EXPERT';
+                        selectedLevel = AppLocalizations.of(context)!.expertLevel;
+                        isConfirmButtonEnabled = true;
                       });
                     },
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.check),
                         SizedBox(width: 8),
-                        Text("Expert"),
+                        Text(
+                          AppLocalizations.of(context)!.expertLevel,
+                        ),
                       ],
                     ),
                   ),
-                   ElevatedButton(
-                    onPressed: () {
-                      _saveSelectedLevel(selectedLevel);
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text('Confirm'),
+                  const SizedBox(height: 5),
+                  ElevatedButton(
+                    onPressed: isConfirmButtonEnabled
+                        ? () {
+                            _saveSelectedLevel(selectedLevel);
+                            Navigator.of(context).pop();
+                          }
+                        : null,
+                    child: Text(
+                      AppLocalizations.of(context)!.confirm,
+                    ),
                   ),
                 ],
               ),
@@ -238,32 +258,41 @@ class _SurahListScreenState extends State<SurahListScreen> {
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: tertiaryColor,
+                  fillColor: secondaryColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
                   border: OutlineInputBorder(
                     borderSide: const BorderSide(color: Colors.black),
                     borderRadius: BorderRadius.circular(27),
                   ),
-                  hintText: 'Search',
-                  hintStyle:
-                      const TextStyle(fontSize: 20.0, color: Colors.black),
-                  prefixIcon: Container(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: const Icon(
-                      color: Colors.black,
-                      size: 40,
+                  hintText: AppLocalizations.of(context)!.search,
+                  hintStyle: const TextStyle(
+                    fontSize: 19.0,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  prefixIcon: const Padding(
+                    padding: EdgeInsets.only(left: 20),
+                    child: Icon(
                       Icons.search,
+                      color: Colors.grey,
+                      size: 25,
                     ),
                   ),
-                  suffixIcon: GestureDetector(
-                    onTap: () {
-                      resetSurahList(); // Call the method to reset the SurahListScreen
-                    },
-                    child: Container(
-                        padding: const EdgeInsets.only(right: 20),
-                        child: Image.asset(
-                            scale: 15, "assets/images/x-button.png")),
-                  ),
+                  suffixIcon: _textEditingController.text.isNotEmpty
+                      ? GestureDetector(
+                          onTap: () {
+                            _textEditingController.clear();
+                            resetSurahList(); // Call the method to reset the SurahListScreen
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.only(right: 20),
+                            child: Image.asset(
+                              "assets/images/clear_icon.png",
+                              scale: 13.0, // Specify the scale here (adjust as needed)
+                            ),
+                          ),
+                        )
+                      : null, // Set suffixIcon to null when no text is present
                 ),
               ),
             ),
@@ -326,6 +355,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                     child: Text(
                                       filteredSurahData[index]['arabic'],
                                       style: const TextStyle(
+                                        fontFamily: 'MeQuran',
                                         fontWeight: FontWeight.bold,
                                         fontSize: 30,
                                         color: Colors.black,
