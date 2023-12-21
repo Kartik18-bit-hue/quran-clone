@@ -1047,6 +1047,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         color: Colors.black,
                       ),
                     ),
+                    const SizedBox(width: 15),
+                    GestureDetector(
+                      onTap: () {
+                        
+                      },
+                      child: const Icon(
+                        Icons.volume_up,
+                        color: Colors.black,
+                      ),
+                    ),
                   ],
                 ),
               ],
