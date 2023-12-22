@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:ui';
-
+import 'package:flutter_sound/flutter_sound.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -19,7 +19,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 import 'hive_manager.dart';
 import 'main.dart';
 import 'surah/Tajwid_Details/idgham.dart';
@@ -31,6 +31,7 @@ import 'surah/Tajwid_Details/qalqalah.dart';
 import 'surah/Tajwid_Details/thickRa.dart';
 import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
 import 'surah/language_page.dart';
+import 'package:audioplayers/audioplayers.dart';
 //import 'tajwid_list.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
@@ -67,9 +68,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isIqlabDetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
-
+ final String baseUrl = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
   bool isAllSwitchesOn = false; //all Tajwid Function
-
+  AudioPlayer player = AudioPlayer();
   void toggleAllSwitches(bool value) {
     setState(() {
       isAllSwitchesOn = value;
@@ -221,9 +222,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
   Future<void> _loadSelectedLevel() async {
     _prefs = await SharedPreferences.getInstance();
-        setState(() {
-          selectedLevel = _prefs.getString('selectedLevel') ?? '';
-        });
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
   }
 
   Future<void> _saveSelectedLevel(String level) async {
@@ -379,14 +380,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.beginnerLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                         selectedLevel =
+                        selectedLevel =
                             AppLocalizations.of(context)!.beginnerLevel;
                         isConfirmButtonEnabled = true;
                       });
@@ -404,7 +405,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.intermediateLevel
                           ? Colors.green
                           : Colors.blue,
@@ -429,14 +430,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.expertLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                       selectedLevel =
+                        selectedLevel =
                             AppLocalizations.of(context)!.expertLevel;
                         isConfirmButtonEnabled = true;
                       });
@@ -452,11 +453,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                   const SizedBox(height: 5),
                   ElevatedButton(
-                    onPressed:  () {
-                            _saveSelectedLevel(selectedLevel);
-                            Navigator.of(context).pop();
-                          }
-                        ,
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
                     child: Text(
                       AppLocalizations.of(context)!.confirm,
                     ),
@@ -468,6 +468,40 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         );
       },
     );
+  }
+
+  Future<void> playAudio(int verseNumber) async {
+    try {
+      String url = await getAudioURLByVerse(verseNumber);
+
+      // Use audioplayers to play the audio
+      await player.setSourceUrl(url);
+      await player.resume();
+      // await player.dispose();
+
+      print('Playing audio for verse $verseNumber');
+    } catch (error) {
+      print('Error: $error');
+    }
+  }
+
+  Future<String> getAudioURLByVerse(int verseNumber) async {
+    String apiUrl = "$baseUrl$verseNumber.mp3";
+
+    try {
+      final response = await http.get(Uri.parse(apiUrl));
+
+      if (response.statusCode == 200) {
+        // API call was successful
+        return apiUrl;
+      } else {
+        // Handle errors, e.g., by throwing an exception
+        throw Exception('Failed to load audio URL');
+      }
+    } catch (error) {
+      // Handle network errors
+      throw Exception('Failed to connect to the API');
+    }
   }
 
   @override
@@ -1048,15 +1082,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       ),
                     ),
                     const SizedBox(width: 15),
-                    GestureDetector(
-                      onTap: () {
-                        
-                      },
-                      child: const Icon(
-                        Icons.volume_up,
-                        color: Colors.black,
-                      ),
-                    ),
+                GestureDetector(
+  onTap: () {
+    playAudio(verse['verse']);
+  },
+  child: const Icon(
+    Icons.volume_up,
+    color: Colors.black,
+  ),
+),
+
                   ],
                 ),
               ],
