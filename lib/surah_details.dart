@@ -68,9 +68,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isIqlabDetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
- final String baseUrl = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
+
+  final player = AudioPlayer();
+
   bool isAllSwitchesOn = false; //all Tajwid Function
-  AudioPlayer player = AudioPlayer();
   void toggleAllSwitches(bool value) {
     setState(() {
       isAllSwitchesOn = value;
@@ -470,37 +471,13 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     );
   }
 
+//audio
   Future<void> playAudio(int verseNumber) async {
     try {
-      String url = await getAudioURLByVerse(verseNumber);
-
-      // Use audioplayers to play the audio
-      await player.setSourceUrl(url);
-      await player.resume();
-      // await player.dispose();
-
-      print('Playing audio for verse $verseNumber');
+      await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
     } catch (error) {
-      print('Error: $error');
-    }
-  }
-
-  Future<String> getAudioURLByVerse(int verseNumber) async {
-    String apiUrl = "$baseUrl$verseNumber.mp3";
-
-    try {
-      final response = await http.get(Uri.parse(apiUrl));
-
-      if (response.statusCode == 200) {
-        // API call was successful
-        return apiUrl;
-      } else {
-        // Handle errors, e.g., by throwing an exception
-        throw Exception('Failed to load audio URL');
-      }
-    } catch (error) {
-      // Handle network errors
-      throw Exception('Failed to connect to the API');
+      print('Error playing audio: $error');
+      // Handle the error, e.g., display a message to the user
     }
   }
 
@@ -1082,16 +1059,30 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       ),
                     ),
                     const SizedBox(width: 15),
-                GestureDetector(
-  onTap: () {
-    playAudio(verse['verse']);
-  },
-  child: const Icon(
-    Icons.volume_up,
-    color: Colors.black,
-  ),
-),
+                    GestureDetector(
+                    onTap: () async {
+                      // Call the API and get the JSON response (surah:ayat)
+                      final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
 
+                      if (response.statusCode == 200) {
+                        // Parse the JSON response
+                        final jsonResponse = json.decode(response.body);
+
+                        // Extract the desired value (e.g., number)
+                        int ayatNumber = jsonResponse['data']['number'];
+
+                        // Play audio using the extracted value
+                        playAudio(ayatNumber);
+                      } else {
+                        // Handle API error
+                        print('Failed to fetch data from the API');
+                      }
+                    },
+                    child: const Icon(
+                      Icons.volume_up,
+                      color: Colors.black,
+                    ),
+                    ),
                   ],
                 ),
               ],
