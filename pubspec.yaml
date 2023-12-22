@@ -109,7 +109,7 @@ flutter:
 
     - assets/images/quran.png
     - assets/images/bookmark.png
-    - assets/images/sticky-note.png
+    - assets/images/note.png
     - assets/images/logoQuranTajweed.png
     - assets/images/clear_icon.png
     - assets/images/trash.png
@@ -141,7 +141,7 @@ assets:
 
    - assets/images/quran.png
    - assets/images/bookmark.png
-   - assets/images/sticky-note.png
+   - assets/images/note.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

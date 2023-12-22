@@ -944,7 +944,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       visible: iconPopupMenu,
                       child: PopupMenuButton<int>(
                         icon: const Icon(
-                          Icons.more_vert,
+                          Icons.info,
                           color: Colors.black,
                         ),
                         onSelected: (int choice) {
@@ -1050,7 +1050,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         },
                       ),
                     ),
-                    const SizedBox(),
+                    const SizedBox(width: 15),
                     GestureDetector(
                       onTap: () {
                         // detectIconButton(

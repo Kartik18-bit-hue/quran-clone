@@ -90,7 +90,7 @@ Widget build(BuildContext context) {
                 BottomNavigationBarItem(
                   backgroundColor: secondaryColor,
                 icon: const Image(
-                  image: AssetImage('assets/images/sticky-note.png'),
+                  image: AssetImage('assets/images/note.png'),
                   width: 30, // Customize the width of the image
                   height: 30, // Customize the height of the image
                   ),
