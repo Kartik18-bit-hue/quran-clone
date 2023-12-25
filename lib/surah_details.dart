@@ -58,7 +58,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
   bool isConfirmButtonEnabled = false; // Track button status
-
+int currentlyPlayingIndex = -1; 
+ List<bool> verseLoadingStates = [];
   //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
@@ -158,6 +159,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       scrollToVerse(widget.verseIndex);
     });
+     verseLoadingStates = List.filled(verses.length, false);
   }
 
   bool isVerseBookmarked(int verseIndex) {
@@ -475,31 +477,48 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   }
 
   //audio
-  Future<void> playAudio(int verseNumber) async {
-    try {
-      await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
-      setState(() {
-        isPlaying = true;
-        iconData = Icons.stop; // Change icon to stop when audio is playing
-      });
+ Future<void> playAudio(int verseNumber, int index) async {
+  try {
+    setState(() {
+      isLoading = true; // Set isLoading to true when starting audio playback
+      verseLoadingStates[index] = true; // Set loading state to true for the specific verse
 
-      // Get the duration of the audio
-      Duration? audioDuration = await player.getDuration();
+    });
 
-      // Set a timer to revert the icon back to the speaker after audio duration (or a reasonable duration)
-      iconTimer = Timer(audioDuration!, () {
-        if (mounted) {
-          setState(() {
-            isPlaying = false;
-            iconData = Icons.volume_up; // Change icon back to speaker after audio ends
-          });
-        }
-      });
-    } catch (error) {
-      print('Error playing audio: $error');
-      // Handle the error, e.g., display a message to the user
-    }
+    await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
+    setState(() {
+      isPlaying = true;
+      iconData = Icons.stop; // Change icon to stop when audio is playing
+      verseLoadingStates[index] = false; // Set loading state to false when audio playback starts
+
+    });
+
+    // Get the duration of the audio
+    Duration? audioDuration = await player.getDuration();
+
+    // Set a timer to revert the icon back to the speaker after audio duration (or a reasonable duration)
+    iconTimer = Timer(audioDuration!, () {
+      if (mounted) {
+        setState(() {
+          isPlaying = false;
+          verseLoadingStates[index] = false;
+          // Change icon back to speaker only for the specific index
+          if (index == currentlyPlayingIndex) {
+            iconData = Icons.volume_up;
+          }
+          isLoading = false; // Set isLoading to false when audio playback ends
+        });
+      }
+    });
+  } catch (error) {
+    print('Error playing audio: $error');
+    // Handle the error, e.g., display a message to the user
+    setState(() {
+      isLoading = false; // Set isLoading to false in case of an error
+      verseLoadingStates[index] = false; // Reset loading state in case of an error
+    });
   }
+}
 
   Future<void> stopAudio() async {
     await player.stop();
@@ -1106,53 +1125,50 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                     ),
                     const SizedBox(width: 15),
 
-                    GestureDetector(
-                      onTap: () async {
-                        final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
-                        
-                        if (response.statusCode == 200) {
-                          final jsonResponse = json.decode(response.body);
-                          int ayatNumber = jsonResponse['data']['number'];
-                          
-                          if (!isPlaying) {
-                            // Show loading animation
-                            setState(() {
-                              isLoading = true;
-                            });
+                  GestureDetector(
+                    onTap: () async {
+                      final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
 
-                            // Start playing audio
-                            await playAudio(ayatNumber);
+                      if (response.statusCode == 200) {
+                        final jsonResponse = json.decode(response.body);
+                        int ayatNumber = jsonResponse['data']['number'];
 
-                            // Hide loading animation after starting audio
-                            setState(() {
-                              isLoading = false;
-                            });
-                          } else {
-                            // Stop playing audio
-                            await stopAudio();
-                          }
+                        if (!isPlaying) {
+                          // Start playing audio for the specific verse
+                          await playAudio(ayatNumber, index);
+                          setState(() {
+                            currentlyPlayingIndex = index; // Set currentlyPlayingIndex to the index of the playing audio
+                          });
                         } else {
-                          // Handle API error or other conditions
-                          print('Failed to fetch data from the API');
+                          // Stop playing audio
+                          await stopAudio();
+                          setState(() {
+                            currentlyPlayingIndex = -1; // Reset currentlyPlayingIndex when audio stops
+                          });
                         }
-                      },
-                      child: Stack(
-                        children: [
-                          Icon(
-                            iconData,
-                            color: Colors.black,
-                          ),
-                          if (isLoading)
-                            Positioned.fill(
-                              child: Container(
-                                color: Colors.white,
-                                child: const Center(
-                                  child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.black), // Change the color here
-                                  ),
+                      } else {
+                        // Handle API error or other conditions
+                        print('Failed to fetch data from the API');
+                      }
+                    },
+                    child: Stack(
+                      children: [
+                        Icon(
+                          currentlyPlayingIndex == index && isPlaying ? Icons.stop : Icons.volume_up,
+                          color: Colors.black,
+                        ),
+                       
+                        if (verseLoadingStates[index] && isLoading == true)
+                          Positioned.fill(
+                            child: Container(
+                              color: Colors.white,
+                              child: const Center(
+                                child: CircularProgressIndicator(
+                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black), // Change the color here
                                 ),
                               ),
                             ),
+                          ),
                         ],
                       ),
                     ),
