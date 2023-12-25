@@ -1156,31 +1156,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                         ],
                       ),
                     ),
-
-                    // GestureDetector(
-                    //   onTap: () async {
-                    //     // Call the API and get the JSON response (surah:ayat)
-                    //     final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
-
-                    //     if (response.statusCode == 200) {
-                    //       // Parse the JSON response
-                    //       final jsonResponse = json.decode(response.body);
-
-                    //       // Extract the desired value (e.g., number)
-                    //       int ayatNumber = jsonResponse['data']['number'];
-
-                    //       // Play audio using the extracted value
-                    //       playAudio(ayatNumber);
-                    //     } else {
-                    //       // Handle API error
-                    //       print('Failed to fetch data from the API');
-                    //     }
-                    //   },
-                    //   child: const Icon(
-                    //     Icons.volume_up,
-                    //     color: Colors.black,
-                    //   ),
-                    // ),
                   ],
                 ),
               ],
