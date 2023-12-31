@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
-
+import 'package:flutter_sound/flutter_sound.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -8,7 +9,6 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
-//import 'package:quran_tajweed3/bookmark/group.dart';
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
@@ -19,7 +19,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 import 'hive_manager.dart';
 import 'main.dart';
 import 'surah/Tajwid_Details/idgham.dart';
@@ -29,9 +29,9 @@ import 'surah/Tajwid_Details/mad2Harakat.dart';
 import 'surah/Tajwid_Details/mad4_5Harakat.dart';
 import 'surah/Tajwid_Details/qalqalah.dart';
 import 'surah/Tajwid_Details/thickRa.dart';
-import 'surah/arabic_numbers.dart'; // Import the file with the getArabicVerseNumber function
+import 'surah/arabic_numbers.dart';
 import 'surah/language_page.dart';
-//import 'tajwid_list.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class SurahDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
@@ -58,7 +58,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
   bool isConfirmButtonEnabled = false; // Track button status
-
+int currentlyPlayingIndex = -1; 
+ List<bool> verseLoadingStates = [];
   //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
@@ -68,8 +69,13 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
 
-  bool isAllSwitchesOn = false; //all Tajwid Function
+  final player = AudioPlayer();
+  IconData iconData = Icons.volume_up; // Initial icon
+  bool isPlaying = false;
+  Timer? iconTimer;
+  bool isLoading = false;
 
+  bool isAllSwitchesOn = false; //all Tajwid Function
   void toggleAllSwitches(bool value) {
     setState(() {
       isAllSwitchesOn = value;
@@ -153,6 +159,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       scrollToVerse(widget.verseIndex);
     });
+     verseLoadingStates = List.filled(verses.length, false);
   }
 
   bool isVerseBookmarked(int verseIndex) {
@@ -221,9 +228,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
   Future<void> _loadSelectedLevel() async {
     _prefs = await SharedPreferences.getInstance();
-        setState(() {
-          selectedLevel = _prefs.getString('selectedLevel') ?? '';
-        });
+    setState(() {
+      selectedLevel = _prefs.getString('selectedLevel') ?? '';
+    });
   }
 
   Future<void> _saveSelectedLevel(String level) async {
@@ -379,14 +386,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.beginnerLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                         selectedLevel =
+                        selectedLevel =
                             AppLocalizations.of(context)!.beginnerLevel;
                         isConfirmButtonEnabled = true;
                       });
@@ -404,7 +411,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.intermediateLevel
                           ? Colors.green
                           : Colors.blue,
@@ -429,14 +436,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor:  selectedLevel2(selectedLevel) ==
+                      backgroundColor: selectedLevel2(selectedLevel) ==
                               AppLocalizations.of(context)!.expertLevel
                           ? Colors.green
                           : Colors.blue,
                     ),
                     onPressed: () {
                       setState(() {
-                       selectedLevel =
+                        selectedLevel =
                             AppLocalizations.of(context)!.expertLevel;
                         isConfirmButtonEnabled = true;
                       });
@@ -452,11 +459,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ),
                   const SizedBox(height: 5),
                   ElevatedButton(
-                    onPressed:  () {
-                            _saveSelectedLevel(selectedLevel);
-                            Navigator.of(context).pop();
-                          }
-                        ,
+                    onPressed: () {
+                      _saveSelectedLevel(selectedLevel);
+                      Navigator.of(context).pop();
+                    },
                     child: Text(
                       AppLocalizations.of(context)!.confirm,
                     ),
@@ -470,6 +476,75 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     );
   }
 
+  //audio
+ Future<void> playAudio(int verseNumber, int index) async {
+  try {
+    setState(() {
+      isLoading = true; // Set isLoading to true when starting audio playback
+      verseLoadingStates[index] = true; // Set loading state to true for the specific verse
+
+    });
+
+    await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
+    setState(() {
+      isPlaying = true;
+      iconData = Icons.stop; // Change icon to stop when audio is playing
+      verseLoadingStates[index] = false; // Set loading state to false when audio playback starts
+
+    });
+
+    // Get the duration of the audio
+    Duration? audioDuration = await player.getDuration();
+
+    // Set a timer to revert the icon back to the speaker after audio duration (or a reasonable duration)
+    iconTimer = Timer(audioDuration!, () {
+      if (mounted) {
+        setState(() {
+          isPlaying = false;
+          verseLoadingStates[index] = false;
+          // Change icon back to speaker only for the specific index
+          if (index == currentlyPlayingIndex) {
+            iconData = Icons.volume_up;
+          }
+          isLoading = false; // Set isLoading to false when audio playback ends
+        });
+      }
+    });
+  } catch (error) {
+    print('Error playing audio: $error');
+    // Handle the error, e.g., display a message to the user
+    setState(() {
+      isLoading = false; // Set isLoading to false in case of an error
+      verseLoadingStates[index] = false; // Reset loading state in case of an error
+    });
+  }
+}
+
+  Future<void> stopAudio() async {
+    await player.stop();
+    setState(() {
+      isPlaying = false;
+      iconData = Icons.volume_up; // Change icon back to speaker when audio stops
+    });
+    iconTimer?.cancel(); // Cancel the timer when audio is manually stopped
+  }
+
+  @override
+  void dispose() {
+    player.dispose(); // Release resources when the widget is disposed
+    iconTimer?.cancel(); // Cancel the timer when disposing the widget
+    super.dispose();
+  }
+
+   // Future<void> playAudio(int verseNumber) async {
+  //   try {
+  //     await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
+  //   } catch (error) {
+  //     print('Error playing audio: $error');
+  //     // Handle the error, e.g., display a message to the user
+  //   }
+  // }
+  
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
@@ -831,6 +906,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           ),
         ),
         body: ListView.builder(
+          
           controller: _scrollController,
           itemCount: verses.length,
           itemBuilder: (BuildContext context, int index) {
@@ -1045,6 +1121,55 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                       child: const Icon(
                         Icons.share,
                         color: Colors.black,
+                      ),
+                    ),
+                    const SizedBox(width: 15),
+
+                  GestureDetector(
+                    onTap: () async {
+                      final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
+
+                      if (response.statusCode == 200) {
+                        final jsonResponse = json.decode(response.body);
+                        int ayatNumber = jsonResponse['data']['number'];
+
+                        if (!isPlaying) {
+                          // Start playing audio for the specific verse
+                          await playAudio(ayatNumber, index);
+                          setState(() {
+                            currentlyPlayingIndex = index; // Set currentlyPlayingIndex to the index of the playing audio
+                          });
+                        } else {
+                          // Stop playing audio
+                          await stopAudio();
+                          setState(() {
+                            currentlyPlayingIndex = -1; // Reset currentlyPlayingIndex when audio stops
+                          });
+                        }
+                      } else {
+                        // Handle API error or other conditions
+                        print('Failed to fetch data from the API');
+                      }
+                    },
+                    child: Stack(
+                      children: [
+                        Icon(
+                          currentlyPlayingIndex == index && isPlaying ? Icons.stop : Icons.volume_up,
+                          color: Colors.black,
+                        ),
+                       
+                        if (verseLoadingStates[index] && isLoading == true)
+                          Positioned.fill(
+                            child: Container(
+                              color: Colors.white,
+                              child: const Center(
+                                child: CircularProgressIndicator(
+                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black), // Change the color here
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
