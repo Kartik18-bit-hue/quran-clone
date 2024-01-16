@@ -107,11 +107,11 @@ class _idgham_bilaGhunnahState extends State<idgham_bilaGhunnah> {
               ],
 
           title: Text(
-            AppLocalizations.of(context)!.idgham_title,
+            AppLocalizations.of(context)!.idghamBilaGhunnah_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 23,
+              fontSize: 22.7,
               fontWeight: FontWeight.bold, // Set font weight to bold
             ),
           ),

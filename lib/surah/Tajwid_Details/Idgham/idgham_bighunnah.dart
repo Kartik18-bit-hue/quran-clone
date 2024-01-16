@@ -107,7 +107,7 @@ class _idgham_bighunnahState extends State<idgham_bighunnah> {
               ],
 
           title: Text(
-            AppLocalizations.of(context)!.idgham_title,
+            AppLocalizations.of(context)!.idghamBiGhunnah_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
