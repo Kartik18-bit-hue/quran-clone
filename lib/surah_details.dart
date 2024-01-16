@@ -373,9 +373,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => thickRaTafkhimBottomSheet(context);
       case 2:
         return () => thickRaTarqiqBottomSheet(context);
-      case 6:
-        return () => qalqalahBottomSheet(context);
-      // Add cases for other choices as needed
+      case 3:
+        return () => iqlabBottomSheet(context);
+      
       default:
         return () {}; // Default case, an empty function
     }
@@ -1277,7 +1277,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                             nipisRa(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(2, context);
                                               infoCallback(); // Invoke the callback
-                                          } 
+                                          }
+                                          if (characterColor == Colors.purple &&
+                                            iqlabCharacter(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(3, context);
+                                              infoCallback(); // Invoke the callback
+                                          }  
                                         },
                                     ),
                                 ],
