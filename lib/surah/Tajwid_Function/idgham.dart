@@ -90,11 +90,11 @@ bool idghamBilaghunnah(String verse, int currentIndex) {
 
 
 ////////////////////////////
-/// IDGHAM MAALGHUNNAH ///
+/// IDGHAM BIGHUNNAH ///
 ///////////////////////////
 
 
-bool idghamMaalghunnah(String verse, int currentIndex) {
+bool idghamBiGhunnah(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];

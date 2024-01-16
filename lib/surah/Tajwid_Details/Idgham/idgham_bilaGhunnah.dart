@@ -6,14 +6,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../../../const.dart';
+import '../../../../const.dart';
 
-class idgham extends StatefulWidget {
+class idgham_bilaGhunnah extends StatefulWidget {
   @override
-  _idghamState createState() => _idghamState();
+  _idgham_bilaGhunnahState createState() => _idgham_bilaGhunnahState();
 }
 
-class _idghamState extends State<idgham> {
+class _idgham_bilaGhunnahState extends State<idgham_bilaGhunnah> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
@@ -41,7 +41,7 @@ class _idghamState extends State<idgham> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [4, 5];
+    final desiredIds = [5];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();

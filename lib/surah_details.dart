@@ -14,6 +14,8 @@ import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tafkhim.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tarqiq.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Idgham/idgham.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Idgham/idgham_bighunnah.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
@@ -26,7 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'hive_manager.dart';
 import 'main.dart';
-import 'surah/Tajwid_Details/idgham.dart';
+import 'surah/Tajwid_Details/Idgham/idgham_bilaGhunnah.dart';
 import 'surah/Tajwid_Details/ikhfa.dart';
 import 'surah/Tajwid_Details/iqlab_details.dart';
 import 'surah/Tajwid_Details/mad2Harakat.dart';
@@ -359,7 +361,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
           idghamBilaghunnah(verse, currentIndex)) {
         return Colors.yellow;
       } else if (isIdghamDetectedInVerse &&
-          idghamMaalghunnah(verse, currentIndex)) {
+          idghamBiGhunnah(verse, currentIndex)) {
         return Colors.yellow;
       }
     }
@@ -375,7 +377,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => thickRaTarqiqBottomSheet(context);
       case 3:
         return () => iqlabBottomSheet(context);
-      
+      case 4:
+        return () => ikhfaBottomSheet(context);
+      case 5:
+        return () => idghamBiGhunnahBottomSheet(context);
+      case 6:
+        return () => idghamBilaGhunnahBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1269,7 +1276,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                           VoidCallback infoCallback;
 
                                          if (characterColor == Colors.blue && 
-                                         raTebal(verse['text'] as String, i)) {                                       
+                                            raTebal(verse['text'] as String, i)) {                                       
                                               infoCallback = getInfoCallback(1, context);
                                               infoCallback(); // Invoke the callback
                                           }
@@ -1282,7 +1289,21 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                             iqlabCharacter(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(3, context);
                                               infoCallback(); // Invoke the callback
-                                          }  
+                                          } 
+                                          if (characterColor == Colors.indigo) {
+                                              infoCallback = getInfoCallback(4, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.yellow &&
+                                            idghamBiGhunnah(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(5, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.yellow &&
+                                            idghamBilaghunnah(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(6, context);
+                                              infoCallback(); // Invoke the callback
+                                          }   
                                         },
                                     ),
                                 ],
@@ -1544,6 +1565,46 @@ void idghamBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: idgham(),
+        ),
+      );
+    },
+  );
+}
+
+void idghamBiGhunnahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: idgham_bighunnah(),
+        ),
+      );
+    },
+  );
+}
+
+void idghamBilaGhunnahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: idgham_bilaGhunnah(),
         ),
       );
     },
