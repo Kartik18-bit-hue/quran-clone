@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +12,8 @@ import 'package:provider/provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmark_provider.dart';
 import 'package:quran_tajweed3/bookmark/bookmarked_verse_model.dart' as model;
 import 'package:quran_tajweed3/const.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tafkhim.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tarqiq.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
@@ -28,7 +32,7 @@ import 'surah/Tajwid_Details/iqlab_details.dart';
 import 'surah/Tajwid_Details/mad2Harakat.dart';
 import 'surah/Tajwid_Details/mad4_5Harakat.dart';
 import 'surah/Tajwid_Details/qalqalah.dart';
-import 'surah/Tajwid_Details/thickRa.dart';
+import 'surah/Tajwid_Details/Hukum_Ra/thickRa.dart';
 import 'surah/arabic_numbers.dart';
 import 'surah/language_page.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -58,8 +62,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   late SharedPreferences _prefs;
   String selectedLevel = ''; // Track the selected level
   bool isConfirmButtonEnabled = false; // Track button status
-int currentlyPlayingIndex = -1; 
- List<bool> verseLoadingStates = [];
+  int currentlyPlayingIndex = -1;
+  List<bool> verseLoadingStates = [];
   //Tajwid Function
   bool isQalqalahInVerse = false;
   bool isThickRaDetectedInVerse = false;
@@ -74,6 +78,10 @@ int currentlyPlayingIndex = -1;
   bool isPlaying = false;
   Timer? iconTimer;
   bool isLoading = false;
+  String? imagePath; // Change to nullable
+  double imageWidth = 0; // Initialize to 0
+  double imageHeight = 0; // Initialize to 0
+ 
 
   bool isAllSwitchesOn = false; //all Tajwid Function
   void toggleAllSwitches(bool value) {
@@ -159,7 +167,7 @@ int currentlyPlayingIndex = -1;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       scrollToVerse(widget.verseIndex);
     });
-     verseLoadingStates = List.filled(verses.length, false);
+    verseLoadingStates = List.filled(verses.length, false);
   }
 
   bool isVerseBookmarked(int verseIndex) {
@@ -243,7 +251,7 @@ int currentlyPlayingIndex = -1;
   Color getCharacterColor(
       String currentCharacter, String verse, int currentIndex) {
     if (currentIndex >= 1 && currentIndex < verse.length - 1) {
-      if (isThickRaDetectedInVerse && thickRa(verse, currentIndex)) {
+      if (isThickRaDetectedInVerse && raTebal(verse, currentIndex)) {
         return Colors.blue;
       } else if (isQalqalahInVerse && qalqalahSughra(verse, currentIndex)) {
         return Colors.pink;
@@ -356,6 +364,21 @@ int currentlyPlayingIndex = -1;
       }
     }
     return Colors.black;
+  }
+
+  // Function to get info widget based on choice
+  VoidCallback getInfoCallback(int choice, BuildContext context) {
+    switch (choice) {
+      case 1:
+        return () => thickRaTafkhimBottomSheet(context);
+      case 2:
+        return () => thickRaTarqiqBottomSheet(context);
+      case 6:
+        return () => qalqalahBottomSheet(context);
+      // Add cases for other choices as needed
+      default:
+        return () {}; // Default case, an empty function
+    }
   }
 
   String selectedLevel2(String level) {
@@ -477,54 +500,58 @@ int currentlyPlayingIndex = -1;
   }
 
   //audio
- Future<void> playAudio(int verseNumber, int index) async {
-  try {
-    setState(() {
-      isLoading = true; // Set isLoading to true when starting audio playback
-      verseLoadingStates[index] = true; // Set loading state to true for the specific verse
+  Future<void> playAudio(int verseNumber, int index) async {
+    try {
+      setState(() {
+        isLoading = true; // Set isLoading to true when starting audio playback
+        verseLoadingStates[index] =
+            true; // Set loading state to true for the specific verse
+      });
 
-    });
+      await player.play(UrlSource(
+          "https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
+      setState(() {
+        isPlaying = true;
+        iconData = Icons.stop; // Change icon to stop when audio is playing
+        verseLoadingStates[index] =
+            false; // Set loading state to false when audio playback starts
+      });
 
-    await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
-    setState(() {
-      isPlaying = true;
-      iconData = Icons.stop; // Change icon to stop when audio is playing
-      verseLoadingStates[index] = false; // Set loading state to false when audio playback starts
+      // Get the duration of the audio
+      Duration? audioDuration = await player.getDuration();
 
-    });
-
-    // Get the duration of the audio
-    Duration? audioDuration = await player.getDuration();
-
-    // Set a timer to revert the icon back to the speaker after audio duration (or a reasonable duration)
-    iconTimer = Timer(audioDuration!, () {
-      if (mounted) {
-        setState(() {
-          isPlaying = false;
-          verseLoadingStates[index] = false;
-          // Change icon back to speaker only for the specific index
-          if (index == currentlyPlayingIndex) {
-            iconData = Icons.volume_up;
-          }
-          isLoading = false; // Set isLoading to false when audio playback ends
-        });
-      }
-    });
-  } catch (error) {
-    print('Error playing audio: $error');
-    // Handle the error, e.g., display a message to the user
-    setState(() {
-      isLoading = false; // Set isLoading to false in case of an error
-      verseLoadingStates[index] = false; // Reset loading state in case of an error
-    });
+      // Set a timer to revert the icon back to the speaker after audio duration (or a reasonable duration)
+      iconTimer = Timer(audioDuration!, () {
+        if (mounted) {
+          setState(() {
+            isPlaying = false;
+            verseLoadingStates[index] = false;
+            // Change icon back to speaker only for the specific index
+            if (index == currentlyPlayingIndex) {
+              iconData = Icons.volume_up;
+            }
+            isLoading =
+                false; // Set isLoading to false when audio playback ends
+          });
+        }
+      });
+    } catch (error) {
+      print('Error playing audio: $error');
+      // Handle the error, e.g., display a message to the user
+      setState(() {
+        isLoading = false; // Set isLoading to false in case of an error
+        verseLoadingStates[index] =
+            false; // Reset loading state in case of an error
+      });
+    }
   }
-}
 
   Future<void> stopAudio() async {
     await player.stop();
     setState(() {
       isPlaying = false;
-      iconData = Icons.volume_up; // Change icon back to speaker when audio stops
+      iconData =
+          Icons.volume_up; // Change icon back to speaker when audio stops
     });
     iconTimer?.cancel(); // Cancel the timer when audio is manually stopped
   }
@@ -536,7 +563,7 @@ int currentlyPlayingIndex = -1;
     super.dispose();
   }
 
-   // Future<void> playAudio(int verseNumber) async {
+  // Future<void> playAudio(int verseNumber) async {
   //   try {
   //     await player.play(UrlSource("https://cdn.islamic.network/quran/audio/128/ar.alafasy/$verseNumber.mp3"));
   //   } catch (error) {
@@ -544,7 +571,7 @@ int currentlyPlayingIndex = -1;
   //     // Handle the error, e.g., display a message to the user
   //   }
   // }
-  
+
   @override
   Widget build(BuildContext context) {
     var bookmark = Provider.of<BookmarkProvider>(context);
@@ -906,7 +933,6 @@ int currentlyPlayingIndex = -1;
           ),
         ),
         body: ListView.builder(
-          
           controller: _scrollController,
           itemCount: verses.length,
           itemBuilder: (BuildContext context, int index) {
@@ -1124,51 +1150,55 @@ int currentlyPlayingIndex = -1;
                       ),
                     ),
                     const SizedBox(width: 15),
+                    GestureDetector(
+                      onTap: () async {
+                        final response = await http.get(Uri.parse(
+                            "https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
 
-                  GestureDetector(
-                    onTap: () async {
-                      final response = await http.get(Uri.parse("https://api.alquran.cloud/v1/ayah/${verse['id']}:${verse['verse']}/en.asad"));
+                        if (response.statusCode == 200) {
+                          final jsonResponse = json.decode(response.body);
+                          int ayatNumber = jsonResponse['data']['number'];
 
-                      if (response.statusCode == 200) {
-                        final jsonResponse = json.decode(response.body);
-                        int ayatNumber = jsonResponse['data']['number'];
-
-                        if (!isPlaying) {
-                          // Start playing audio for the specific verse
-                          await playAudio(ayatNumber, index);
-                          setState(() {
-                            currentlyPlayingIndex = index; // Set currentlyPlayingIndex to the index of the playing audio
-                          });
+                          if (!isPlaying) {
+                            // Start playing audio for the specific verse
+                            await playAudio(ayatNumber, index);
+                            setState(() {
+                              currentlyPlayingIndex =
+                                  index; // Set currentlyPlayingIndex to the index of the playing audio
+                            });
+                          } else {
+                            // Stop playing audio
+                            await stopAudio();
+                            setState(() {
+                              currentlyPlayingIndex =
+                                  -1; // Reset currentlyPlayingIndex when audio stops
+                            });
+                          }
                         } else {
-                          // Stop playing audio
-                          await stopAudio();
-                          setState(() {
-                            currentlyPlayingIndex = -1; // Reset currentlyPlayingIndex when audio stops
-                          });
+                          // Handle API error or other conditions
+                          print('Failed to fetch data from the API');
                         }
-                      } else {
-                        // Handle API error or other conditions
-                        print('Failed to fetch data from the API');
-                      }
-                    },
-                    child: Stack(
-                      children: [
-                        Icon(
-                          currentlyPlayingIndex == index && isPlaying ? Icons.stop : Icons.volume_up,
-                          color: Colors.black,
-                        ),
-                       
-                        if (verseLoadingStates[index] && isLoading == true)
-                          Positioned.fill(
-                            child: Container(
-                              color: Colors.white,
-                              child: const Center(
-                                child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black), // Change the color here
+                      },
+                      child: Stack(
+                        children: [
+                          Icon(
+                            currentlyPlayingIndex == index && isPlaying
+                                ? Icons.stop
+                                : Icons.volume_up,
+                            color: Colors.black,
+                          ),
+                          if (verseLoadingStates[index] && isLoading == true)
+                            Positioned.fill(
+                              child: Container(
+                                color: Colors.white,
+                                child: const Center(
+                                  child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        Colors.black), // Change the color here
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -1211,7 +1241,6 @@ int currentlyPlayingIndex = -1;
                             padding: const EdgeInsets.all(8.0),
                             child: RichText(
                               textAlign: TextAlign.right,
-                              // Add this line to align the entire RichText to the right
                               text: TextSpan(
                                 style: const TextStyle(
                                   fontSize: 25,
@@ -1229,6 +1258,27 @@ int currentlyPlayingIndex = -1;
                                           i,
                                         ),
                                       ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          Color characterColor =
+                                              getCharacterColor(
+                                            verseText[i],
+                                            verse['text'] as String,
+                                            i,
+                                          );
+                                          VoidCallback infoCallback;
+
+                                         if (characterColor == Colors.blue && 
+                                         raTebal(verse['text'] as String, i)) {                                       
+                                              infoCallback = getInfoCallback(1, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.blue &&
+                                            nipisRa(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(2, context);
+                                              infoCallback(); // Invoke the callback
+                                          } 
+                                        },
                                     ),
                                 ],
                               ),
@@ -1307,7 +1357,7 @@ int currentlyPlayingIndex = -1;
   }
 }
 
-//bottom Sheet
+//bottom Sheet (Ra fathah)
 void thickRaBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
@@ -1322,6 +1372,48 @@ void thickRaBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: thick_Ra(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet (Ra fathah)
+void thickRaTafkhimBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: thickRa_tafkhim(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet (Ra kasrah)
+void thickRaTarqiqBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: thickRa_tarqiq(),
         ),
       );
     },

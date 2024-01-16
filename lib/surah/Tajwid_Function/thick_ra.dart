@@ -4,7 +4,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
 /// THICK RA ///
 ////////////////
 
-bool thickRa(String verse, int currentIndex) {
+bool raTebal(String verse, int currentIndex) {
   if (currentIndex >= 1 && currentIndex < verse.length - 1) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];

@@ -6,7 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../../const.dart';
+import '../../../const.dart';
 
 class thick_Ra extends StatefulWidget {
   @override
