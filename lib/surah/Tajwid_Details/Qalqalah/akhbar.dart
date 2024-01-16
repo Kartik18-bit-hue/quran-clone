@@ -6,14 +6,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../../const.dart';
+import '../../../const.dart';
 
-class qalqalah extends StatefulWidget {
+class akhbar extends StatefulWidget {
   @override
-  _qalqalahState createState() => _qalqalahState();
+  _akhbarState createState() => _akhbarState();
 }
 
-class _qalqalahState extends State<qalqalah> {
+class _akhbarState extends State<akhbar> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
@@ -41,7 +41,7 @@ class _qalqalahState extends State<qalqalah> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [24, 25, 26];
+    final desiredIds = [26];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
@@ -107,7 +107,7 @@ class _qalqalahState extends State<qalqalah> {
               ],
 
           title: Text(
-            AppLocalizations.of(context)!.qalqalah_title,
+            AppLocalizations.of(context)!.akhbar_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,

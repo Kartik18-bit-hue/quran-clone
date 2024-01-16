@@ -5,7 +5,7 @@ import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
 ////////////////
 
 bool qalqalahAkbarTengah(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
+  if (currentIndex >= 4 && currentIndex < verse.length - 3) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];

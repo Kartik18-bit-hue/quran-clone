@@ -15,6 +15,9 @@ import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tafkhim.dar
 import 'package:quran_tajweed3/surah/Tajwid_Details/Hukum_Ra/thickRa_tarqiq.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Details/Idgham/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Details/Idgham/idgham_bighunnah.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Qalqalah/akhbar.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Qalqalah/kubra.dart';
+import 'package:quran_tajweed3/surah/Tajwid_Details/Qalqalah/sughra.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/surah/Tajwid_Function/iqlab.dart';
@@ -32,7 +35,7 @@ import 'surah/Tajwid_Details/ikhfa.dart';
 import 'surah/Tajwid_Details/iqlab_details.dart';
 import 'surah/Tajwid_Details/mad2Harakat.dart';
 import 'surah/Tajwid_Details/mad4_5Harakat.dart';
-import 'surah/Tajwid_Details/qalqalah.dart';
+import 'surah/Tajwid_Details/Qalqalah/qalqalah.dart';
 import 'surah/Tajwid_Details/Hukum_Ra/thickRa.dart';
 import 'surah/arabic_numbers.dart';
 import 'surah/language_page.dart';
@@ -315,9 +318,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 3) {
-      if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
-        return Colors.pink;
-      } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
+      if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madSilahTawilah(verse, currentIndex)) {
         return Colors.green;
@@ -362,7 +363,9 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isIdghamDetectedInVerse &&
           idghamBiGhunnah(verse, currentIndex)) {
         return Colors.yellow;
-      }
+      } else if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
+        return Colors.pink;
+      }  
     }
     return Colors.black;
   }
@@ -382,6 +385,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => idghamBiGhunnahBottomSheet(context);
       case 6:
         return () => idghamBilaGhunnahBottomSheet(context);
+      case 7:
+        return () => qalqalahSughraBottomSheet(context);
+      case 8:
+        return () => qalqalahKubraBottomSheet(context);
+      case 9:
+        return () => qalqalahAkhbarBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1302,7 +1311,28 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                             idghamBilaghunnah(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(6, context);
                                               infoCallback(); // Invoke the callback
-                                          }   
+                                          }
+                                          if (characterColor == Colors.pink &&
+                                            qalqalahSughra(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(7, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.pink &&
+                                            qalqalahKubra(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(8, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.pink &&
+                                            qalqalahAkbar(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(9, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.pink &&
+                                            qalqalahAkbarTengah(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(9, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                                 
                                         },
                                     ),
                                 ],
@@ -1460,6 +1490,69 @@ void qalqalahBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: qalqalah(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void qalqalahSughraBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: sughra(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void qalqalahKubraBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: kubra(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void qalqalahAkhbarBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: akhbar(),
         ),
       );
     },
