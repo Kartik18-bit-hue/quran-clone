@@ -18,6 +18,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham_bighunnah.dar
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/akhbar.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/kubra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/sughra.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_asli.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/iqlab.dart';
@@ -367,6 +368,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.pink;
       }  
     }
+
+    if (currentIndex >= 1 && currentIndex < verse.length - 5) {
+       if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
+        return Colors.orange;
+      } 
+    }
     return Colors.black;
   }
 
@@ -391,6 +398,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => qalqalahKubraBottomSheet(context);
       case 9:
         return () => qalqalahAkhbarBottomSheet(context);
+      case 10:
+        return () => madAsliBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1332,6 +1341,36 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                               infoCallback = getInfoCallback(9, context);
                                               infoCallback(); // Invoke the callback
                                           }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli2(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli3(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli4(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli5(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madAsli6(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
                                                  
                                         },
                                     ),
@@ -1581,27 +1620,6 @@ void mad4_5HarakatBottomSheet(BuildContext context) {
 }
 
 //bottom Sheet
-void mad2HarakatBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true, // Ensure it's scrollable
-    builder: (BuildContext context) {
-      return ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(30), // Adjust the radius as needed
-          topRight: Radius.circular(30),
-        ),
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height /
-              1.5, // Set half of the screen height
-          child: mad2Harakat(),
-        ),
-      );
-    },
-  );
-}
-
-//bottom Sheet
 void iqlabBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
@@ -1697,6 +1715,48 @@ void idghamBilaGhunnahBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: idgham_bilaGhunnah(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void mad2HarakatBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad2Harakat(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madAsliBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_Asli(),
         ),
       );
     },

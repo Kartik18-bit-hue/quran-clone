@@ -8,7 +8,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Function/baris_huruf.dart';
 ////////////////
 
 bool madAsli(String verse, int currentIndex) {
-  if (currentIndex >= 4 && currentIndex < verse.length) {
+  if (currentIndex >= 5 && currentIndex < verse.length - 4) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
@@ -137,25 +137,6 @@ bool madAsli(String verse, int currentIndex) {
         (nextCharacter2 != harakat)) {
       return true;
     }
-
-    // if ((currentCharacter == "ئ") &&
-    //     (nextCharacter == kasrah ||
-    //         nextCharacter == fathah ||
-    //         nextCharacter == dhammah) &&
-    //         (beforeChar != harakat)
-    //         ) {
-    //   return true;
-    // }
-
-    // if ((currentCharacter == kasrah ||
-    //      currentCharacter == fathah ||
-    //     currentCharacter == dhammah) &&
-    //     (beforeChar == "ئ") &&
-    //     (beforeChar2 != harakat)
-
-    //     ) {
-    //   return true;
-    // }
   }
 
   return false;
@@ -314,47 +295,47 @@ bool madAridhLissukun(String verse, int currentIndex) {
 ////////////////
 
 bool madBadal(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
-    String currentCharacter = verse[currentIndex];
-    String beforeChar = verse[currentIndex - 1];
-    String beforeChar2 = verse[currentIndex - 2];
-    String nextCharacter = verse[currentIndex + 1];
-    String nextCharacter2 = verse[currentIndex + 2];
-    String nextCharacter3 = verse[currentIndex + 3];
+  // if (currentIndex >= 3 && currentIndex < verse.length) {
+  //   String currentCharacter = verse[currentIndex];
+  //   String beforeChar = verse[currentIndex - 1];
+  //   String beforeChar2 = verse[currentIndex - 2];
+  //   String nextCharacter = verse[currentIndex + 1];
+  //   String nextCharacter2 = verse[currentIndex + 2];
+  //   String nextCharacter3 = verse[currentIndex + 3];
 
-    if ((currentCharacter == "ا" ||
-            currentCharacter == "و" ||
-            currentCharacter == "ي") &&
-        (nextCharacter != sukun) &&
-        (beforeChar == fathah ||
-            beforeChar == kasrah ||
-            beforeChar == dhammah) &&
-        (beforeChar2 == "ء")) {
-      return true;
-    }
+  //   if ((currentCharacter == "ا" ||
+  //           currentCharacter == "و" ||
+  //           currentCharacter == "ي") &&
+  //       (nextCharacter != sukun) &&
+  //       (beforeChar == fathah ||
+  //           beforeChar == kasrah ||
+  //           beforeChar == dhammah) &&
+  //       (beforeChar2 == "ء")) {
+  //     return true;
+  //   }
 
-    if ((currentCharacter == "ء") &&
-        (nextCharacter == fathah ||
-            nextCharacter == kasrah ||
-            nextCharacter == dhammah) &&
-        (nextCharacter2 == "ا" ||
-            nextCharacter2 == "و" ||
-            nextCharacter2 == "ي") &&
-        (nextCharacter3 != sukun)) {
-      return true;
-    }
+  //   if ((currentCharacter == "ء") &&
+  //       (nextCharacter == fathah ||
+  //           nextCharacter == kasrah ||
+  //           nextCharacter == dhammah) &&
+  //       (nextCharacter2 == "ا" ||
+  //           nextCharacter2 == "و" ||
+  //           nextCharacter2 == "ي") &&
+  //       (nextCharacter3 != sukun)) {
+  //     return true;
+  //   }
 
-    if ((currentCharacter == fathah ||
-            currentCharacter == kasrah ||
-            currentCharacter == dhammah) &&
-        (beforeChar == "ء") &&
-        (nextCharacter == "ا" ||
-            nextCharacter == "و" ||
-            nextCharacter == "ي") &&
-        (nextCharacter2 != sukun)) {
-      return true;
-    }
-  }
+  //   if ((currentCharacter == fathah ||
+  //           currentCharacter == kasrah ||
+  //           currentCharacter == dhammah) &&
+  //       (beforeChar == "ء") &&
+  //       (nextCharacter == "ا" ||
+  //           nextCharacter == "و" ||
+  //           nextCharacter == "ي") &&
+  //       (nextCharacter2 != sukun)) {
+  //     return true;
+  //   }
+  // }
 
   return false;
 }
