@@ -19,6 +19,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/akhbar.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/kubra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/sughra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_asli.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_iwad.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/iqlab.dart';
@@ -297,11 +298,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-        // } else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
-        //   return Colors.orange;
-        // } else if (isHarakat2DetectedInVerse && madIwad3(verse, currentIndex)) {
-        //   return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
+      } 
+      // else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
+      //   return Colors.orange;
+      // } 
+      else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
         return Colors.orange;
@@ -348,8 +349,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
       if (isHarakat2DetectedInVerse && madLin2(verse, currentIndex)) {
-        return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
         return Colors.orange;
       } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
         return Colors.green;
@@ -400,6 +399,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => qalqalahAkhbarBottomSheet(context);
       case 10:
         return () => madAsliBottomSheet(context);
+      case 11:
+        return () => madIwadBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1371,6 +1372,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                               infoCallback = getInfoCallback(10, context);
                                               infoCallback(); // Invoke the callback
                                           }
+                                          if (characterColor == Colors.orange &&
+                                            madIwad(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(11, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
                                                  
                                         },
                                     ),
@@ -1757,6 +1763,27 @@ void madAsliBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad_Asli(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madIwadBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_iwad(),
         ),
       );
     },
