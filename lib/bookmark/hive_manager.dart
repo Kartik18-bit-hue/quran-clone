@@ -1,7 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 
-import 'bookmark/bookmarked_verse_model.dart';
+import 'bookmarked_verse_model.dart';
 
 Future<void> clearHiveData() async {
   // This line will delete the Hive database from disk.

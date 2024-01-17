@@ -4,7 +4,7 @@ import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 import 'package:lottie/lottie.dart';
 import 'package:quran_tajweed3/const.dart';
 import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
-import 'package:quran_tajweed3/navigation_screen.dart';
+import 'package:quran_tajweed3/navigation/navigation_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

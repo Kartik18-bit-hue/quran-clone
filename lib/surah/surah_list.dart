@@ -8,8 +8,8 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:string_similarity/string_similarity.dart';
 
-import '../const.dart';
-import '../main.dart';
+import '../../const.dart';
+import '../../main.dart';
 import 'surah_details.dart';
 
 class SurahListScreen extends StatefulWidget {

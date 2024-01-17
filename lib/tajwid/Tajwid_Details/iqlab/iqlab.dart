@@ -6,14 +6,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../../const.dart';
+import '../../../const.dart';
 
-class mad2Harakat extends StatefulWidget {
+class iqlabBottom extends StatefulWidget {
   @override
-  _mad2HarakatState createState() => _mad2HarakatState();
+  _iqlabBottomState createState() => _iqlabBottomState();
 }
 
-class _mad2HarakatState extends State<mad2Harakat> {
+class _iqlabBottomState extends State<iqlabBottom> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
@@ -41,7 +41,7 @@ class _mad2HarakatState extends State<mad2Harakat> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [2, 14, 15, 20];
+    final desiredIds = [6];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
@@ -93,6 +93,7 @@ class _mad2HarakatState extends State<mad2Harakat> {
                   },
                 )
               : null,
+ 
               actions: [
                 Container(
                   padding: EdgeInsets.all(8),
@@ -106,7 +107,7 @@ class _mad2HarakatState extends State<mad2Harakat> {
               ],
 
           title: Text(
-            AppLocalizations.of(context)!.mad2Harakat_title,
+            AppLocalizations.of(context)!.iqlab_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,
@@ -296,7 +297,7 @@ class _mad2HarakatState extends State<mad2Harakat> {
                             style: textStyle,
                           ),
                           textAlign: TextAlign.justify,
-                        ),                       
+                        ),
                       ],
                     ),
                   ),

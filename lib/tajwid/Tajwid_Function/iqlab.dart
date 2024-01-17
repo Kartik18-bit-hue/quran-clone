@@ -1,4 +1,4 @@
-import 'package:quran_tajweed3/surah/Tajwid_Function/baris_huruf.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Function/baris_huruf.dart';
 
 ////////////////
 /// IQLAB ///
