@@ -6,14 +6,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import '../../const.dart';
+import '../../../const.dart';
 
-class mad6Harakat extends StatefulWidget {
+class mad_jaizMunfasil extends StatefulWidget {
   @override
-  _mad6HarakatState createState() => _mad6HarakatState();
+  _mad_jaizMunfasilState createState() => _mad_jaizMunfasilState();
 }
 
-class _mad6HarakatState extends State<mad6Harakat> {
+class _mad_jaizMunfasilState extends State<mad_jaizMunfasil> {
   List<Map<String, dynamic>> surahData = [];
   bool isOverlayVisible = false;
   Map<String, dynamic>? selectedSurahData;
@@ -41,7 +41,7 @@ class _mad6HarakatState extends State<mad6Harakat> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [13, 15, 16, 17, 18, 19];
+    final desiredIds = [12];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
@@ -107,7 +107,7 @@ class _mad6HarakatState extends State<mad6Harakat> {
               ],
 
           title: Text(
-            AppLocalizations.of(context)!.mad6Harakat_title,
+            AppLocalizations.of(context)!.madJaizMunfasil_title,
             textAlign: TextAlign.start,
             style: const TextStyle(
               color: Colors.black,

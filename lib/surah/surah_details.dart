@@ -15,21 +15,20 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/hukum_Ra/thickRa_tafkhim.da
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/hukum_Ra/thickRa_tarqiq.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham_bighunnah.dart';
-import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/akhbar.dart';
-import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/kubra.dart';
-import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/sughra.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_jaiz_munfasil.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/akhbar.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/kubra.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/sughra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/madAridh.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_Silah_qasirah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_asli.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_iwad.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_lin.dart';
-import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad6Harakat.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/iqlab.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/mad2_harakat.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/mad45_harakat.dart';
-import 'package:quran_tajweed3/tajwid/Tajwid_Function/mad6_harakat.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/qalqalah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/thick_ra.dart';
 import 'package:share/share.dart';
@@ -41,8 +40,8 @@ import '../tajwid/Tajwid_Details/idgham/idgham_bilaGhunnah.dart';
 import '../tajwid/Tajwid_Details/ikhfa/ikhfa.dart';
 import '../tajwid/Tajwid_Details/iqlab/iqlab.dart';
 import '../tajwid/Tajwid_Details/mad2_harakat/mad2Harakat.dart';
-import '../tajwid/Tajwid_Details/mad4_5Harakat.dart';
-import '../tajwid/Tajwid_Details/Qalqalah/qalqalah.dart';
+import '../tajwid/Tajwid_Details/mad4_5harakat/mad4_5Harakat.dart';
+import '../tajwid/Tajwid_Details/qalqalah/qalqalah.dart';
 import '../tajwid/Tajwid_Details/hukum_Ra/thickThinRa.dart';
 import 'arabic_numbers.dart';
 import 'language_page.dart';
@@ -94,7 +93,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isIqlabDetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
-  bool isHarakat6DetectedInVerse = false;
 
   bool isAllSwitchesOn = false; //all Tajwid Function
   void toggleAllSwitches(bool value) {
@@ -107,7 +105,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       isIqlabDetectedInVerse = value;
       isIdghamDetectedInVerse = value;
       isIkhfaHakikiDetectedInVerse = value;
-      isHarakat6DetectedInVerse = value;
     });
   }
 
@@ -323,8 +320,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli6(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat6DetectedInVerse && kalimiMuthaqqal2(verse, currentIndex)) {
-        return Colors.lime;
       }
     }
 
@@ -363,9 +358,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
-      if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
-        return Colors.green;
-      } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
+      if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
       } else if (isIqlabDetectedInVerse &&
           iqlabCharacter(verse, currentIndex)) {
@@ -385,8 +378,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     if (currentIndex >= 1 && currentIndex < verse.length - 5) {
       if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
         return Colors.orange;
-      } else if (isHarakat6DetectedInVerse && kalimiMuthaqqal(verse, currentIndex)) {
-        return Colors.lime;
+      } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
       }
     }
     return Colors.black;
@@ -423,6 +416,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => madSilahQasirahBottomSheet(context);
       case 14:
         return () => madAridhBottomSheet(context);
+      case 15:
+        return () => madJaizBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -967,31 +962,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                   ],
                 ),
               ),
-              ListTile(
-                leading: const Icon(
-                  Icons.bookmarks,
-                  color: Colors.lime,
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Mad 6 Harakat',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    Switch(
-                      value: isHarakat6DetectedInVerse,
-                      onChanged: (value) {
-                        setState(() {
-                          isHarakat6DetectedInVerse = value;
-                        });
-                      },
-                      activeColor: Colors.lime,
-                      inactiveThumbColor: Colors.black,
-                    ),
-                  ],
-                ),
-              ),
 
             ],
           ),
@@ -1007,7 +977,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
             bool iconMad2Harakat = false;
             bool iconMad4or5Harakat = false;
-            bool iconMad6Harakat = false;
             bool iconQalqalah = false;
             bool iconThickRa = false;
             bool iconIqlab = false;
@@ -1017,7 +986,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
             Color mad2Harakat = Colors.orange;
             Color mad4or5Harakat = Colors.green;
-            Color mad6Harakat = Colors.lime;
             Color qalqalah = Colors.pink;
             Color thickRa = Colors.blue;
             Color iqlab = Colors.purple;
@@ -1061,11 +1029,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                 iconIdgham = true;
                 iconPopupMenu = true;
               }
-              if (mad6Harakat ==
-                  getCharacterColor(verseText[i], verse['text'] as String, i)) {
-                iconMad6Harakat = true;
-                iconPopupMenu = true;
-              }
             }
 
             final subtitle = Row(
@@ -1102,8 +1065,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                             idghamBottomSheet(context);
                           } else if (choice == 7) {
                             ikhfaBottomSheet(context);
-                          } else if (choice == 8) {
-                            mad6HarakatBottomSheet(context);
                           }
                         },
                         itemBuilder: (BuildContext context) {
@@ -1186,17 +1147,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                   title: Text('Ikhfa Haqiqi'),
                                 ),
                               ),
-                              if (iconMad6Harakat)
-                              const PopupMenuItem<int>(
-                                value: 8,
-                                child: ListTile(
-                                  leading: Icon(
-                                    Icons.circle,
-                                    color: Colors.lime,
-                                  ),
-                                  title: Text('Mad 6 Harakat'),
-                                ),
-                              ),
+                              
                           ]
                               // ignore: unnecessary_null_comparison
                               .where((item) => item != null)
@@ -1417,64 +1368,27 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                                 getInfoCallback(8, context);
                                             infoCallback(); // Invoke the callback
                                           }
-                                          if (characterColor == Colors.pink &&
-                                              qalqalahAkbar(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(9, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.pink &&
-                                              qalqalahAkbarTengah(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(9, context);
-                                            infoCallback(); // Invoke the callback
+                                          if (characterColor == Colors.pink) {
+                                            if (qalqalahAkbar(verse['text'] as String, i) ||
+                                                qalqalahAkbarTengah(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(9, context);
+                                              infoCallback(); // Invoke the callback
+                                            }
                                           }
 
-                                          //Mad 2 Harakat
-                                          if (characterColor == Colors.orange &&
-                                              madAsli(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
+                                          //Mad 2/4/5 Harakat
+                                          if (characterColor == Colors.orange) {
+                                            if (madAsli(verse['text'] as String, i) ||
+                                                madAsli2(verse['text'] as String, i) ||
+                                                madAsli3(verse['text'] as String, i) ||
+                                                madAsli4(verse['text'] as String, i) ||
+                                                madAsli5(verse['text'] as String, i) ||
+                                                madAsli6(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(10, context);
+                                              infoCallback(); // Invoke the callback
+                                            }
                                           }
-                                          if (characterColor == Colors.orange &&
-                                              madAsli2(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madAsli3(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madAsli4(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madAsli5(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madAsli6(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(10, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
+
                                           if (characterColor == Colors.orange &&
                                               madIwad(
                                                   verse['text'] as String, i)) {
@@ -1482,49 +1396,33 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                                 getInfoCallback(11, context);
                                             infoCallback(); // Invoke the callback
                                           }
-                                          if (characterColor == Colors.orange &&
-                                              madLin(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(12, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madSilahQasirah(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(13, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madSilahQasirah2(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(13, context);
-                                            infoCallback(); // Invoke the callback
-                                          }
-                                          if (characterColor == Colors.orange &&
-                                              madAridhLissukun(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(14, context);
+                                          if ((characterColor == Colors.green && madLin4Harakat(verse['text'] as String, i)) ||
+                                              (characterColor == Colors.orange && madLin(verse['text'] as String, i))) {
+                                            infoCallback = getInfoCallback(12, context);
                                             infoCallback(); // Invoke the callback
                                           }
 
-                                          //Mad 4/5/6 Harakat
-                                          if (characterColor == Colors.green &&
-                                              madLin4Harakat(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(12, context);
+                                          if (characterColor == Colors.orange &&
+                                              (madSilahQasirah(verse['text'] as String, i) ||
+                                              madSilahQasirah2(verse['text'] as String, i))) {
+                                            infoCallback = getInfoCallback(13, context);
+                                            infoCallback(); // Invoke the callback
+                                          }
+
+                                          if (characterColor == Colors.orange &&
+                                              madAridhLissukun(verse['text'] as String, i) ||
+                                              madAridhLissukun4Harakat(verse['text'] as String, i)) {
+                                            infoCallback = getInfoCallback(14, context);
                                             infoCallback(); // Invoke the callback
                                           }                                       
-                                          if (characterColor == Colors.green &&
-                                              madAridhLissukun4Harakat(
-                                                  verse['text'] as String, i)) {
-                                            infoCallback =
-                                                getInfoCallback(14, context);
-                                            infoCallback(); // Invoke the callback
+                                          
+                                          if (characterColor == Colors.green) {
+                                            if (madJaizMunfasil(verse['text'] as String, i) ||
+                                                madJaizMunfasil2(verse['text'] as String, i) ||
+                                                madJaizMunfasil3(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(15, context);
+                                              infoCallback(); // Invoke the callback
+                                            }
                                           }
                                         },
                                     ),
@@ -1746,27 +1644,6 @@ void qalqalahAkhbarBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: akhbar(),
-        ),
-      );
-    },
-  );
-}
-
-//bottom Sheet
-void mad4_5HarakatBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true, // Ensure it's scrollable
-    builder: (BuildContext context) {
-      return ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(30), // Adjust the radius as needed
-          topRight: Radius.circular(30),
-        ),
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height /
-              1.5, // Set half of the screen height
-          child: mad4_5Harakat(),
         ),
       );
     },
@@ -2002,7 +1879,7 @@ void madAridhBottomSheet(BuildContext context) {
 }
 
 //bottom Sheet
-void mad6HarakatBottomSheet(BuildContext context) {
+void mad4_5HarakatBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Ensure it's scrollable
@@ -2015,7 +1892,28 @@ void mad6HarakatBottomSheet(BuildContext context) {
         child: SizedBox(
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
-          child: mad6Harakat(),
+          child: mad4_5Harakat(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madJaizBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_jaizMunfasil(),
         ),
       );
     },
