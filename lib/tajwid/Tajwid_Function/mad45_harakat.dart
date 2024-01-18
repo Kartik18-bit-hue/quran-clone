@@ -54,11 +54,11 @@ bool madLin4Harakat(String verse, int currentIndex) {
     }
   }
 
-  if (verse.length != 4) {
-    if (currentIndex == verse.length - 4) {
+  if (verse.length >= 4) {
+    if (currentIndex >= 3 && currentIndex == verse.length - 4) {
       String forthLastChar = verse[currentIndex];
 
-      if (currentIndex + 2 < verse.length) {
+      if (currentIndex - 1 >= 0 && currentIndex + 2 < verse.length) {
         String beforeChar = verse[currentIndex - 1];
         String beforeChar2 = verse[currentIndex - 2];
         String nextChar = verse[currentIndex + 1];
@@ -77,6 +77,7 @@ bool madLin4Harakat(String verse, int currentIndex) {
       }
     }
   }
+
 
   if (verse.length != 5) {
     if (currentIndex == verse.length - 5) {
@@ -106,7 +107,7 @@ bool madLin4Harakat(String verse, int currentIndex) {
 
 
 bool madJaizMunfasil(String verse, int currentIndex) {
-  if (currentIndex >= 4 && currentIndex < verse.length) {
+  if (currentIndex >= 5 && currentIndex < verse.length -4) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];

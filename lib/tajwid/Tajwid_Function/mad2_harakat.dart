@@ -571,11 +571,11 @@ bool madLin(String verse, int currentIndex) {
     }
   }
 
-  if (verse.length != 4) {
-    if (currentIndex == verse.length - 4) {
+  if (verse.length >= 4) {
+    if (currentIndex >= 3 && currentIndex == verse.length - 4) {
       String forthLastChar = verse[currentIndex];
 
-      if (currentIndex + 2 < verse.length) {
+      if (currentIndex - 1 >= 0 && currentIndex + 2 < verse.length) {
         String beforeChar = verse[currentIndex - 1];
         String beforeChar2 = verse[currentIndex - 2];
         String nextChar = verse[currentIndex + 1];
