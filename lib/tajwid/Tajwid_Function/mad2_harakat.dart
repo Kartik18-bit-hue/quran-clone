@@ -377,47 +377,6 @@ bool madBadal(String verse, int currentIndex) {
 ////////////////
 /// MAD IWAD ///
 ////////////////
-// bool madIwad2(String verse, int currentIndex) {
-//   if (currentIndex == verse.length - 1) {
-//     String lastChar = verse[currentIndex];
-
-//       String beforeChar = verse[currentIndex - 1];
-//       String beforeChar2 = verse[currentIndex - 2];
-
-//       if ((lastChar == "ا") &&
-//           (beforeChar == tanwinAtas) &&
-//           (beforeChar2 == "ب" ||
-//               beforeChar2 == "ت" ||
-//               beforeChar2 == "ث" ||
-//               beforeChar2 == "ج" ||
-//               beforeChar2 == "ح" ||
-//               beforeChar2 == "خ" ||
-//               beforeChar2 == "د" ||
-//               beforeChar2 == "ذ" ||
-//               beforeChar2 == "ر" ||
-//               beforeChar2 == "ز" ||
-//               beforeChar2 == "س" ||
-//               beforeChar2 == "ش" ||
-//               beforeChar2 == "ص" ||
-//               beforeChar2 == "ض" ||
-//               beforeChar2 == "ط" ||
-//               beforeChar2 == "ظ" ||
-//               beforeChar2 == "ع" ||
-//               beforeChar2 == "غ" ||
-//               beforeChar2 == "ف" ||
-//               beforeChar2 == "ق" ||
-//               beforeChar2 == "ك" ||
-//               beforeChar2 == "ل" ||
-//               beforeChar2 == "م" ||
-//               beforeChar2 == "ن" ||
-//               beforeChar2 == "ه" ||
-//               beforeChar2 == "و" ||
-//               beforeChar2 == "ي")) {
-//         return true;
-//       }
-//   }
-//   return false;
-// }
 
 bool madIwad(String verse, int currentIndex) {
   if (verse.length != 1) {
@@ -547,6 +506,46 @@ bool madIwad(String verse, int currentIndex) {
     }
   }
 
+  // bool madIwad2(String verse, int currentIndex) {
+//   if (currentIndex == verse.length - 1) {
+//     String lastChar = verse[currentIndex];
+
+//       String beforeChar = verse[currentIndex - 1];
+//       String beforeChar2 = verse[currentIndex - 2];
+
+//       if ((lastChar == "ا") &&
+//           (beforeChar == tanwinAtas) &&
+//           (beforeChar2 == "ب" ||
+//               beforeChar2 == "ت" ||
+//               beforeChar2 == "ث" ||
+//               beforeChar2 == "ج" ||
+//               beforeChar2 == "ح" ||
+//               beforeChar2 == "خ" ||
+//               beforeChar2 == "د" ||
+//               beforeChar2 == "ذ" ||
+//               beforeChar2 == "ر" ||
+//               beforeChar2 == "ز" ||
+//               beforeChar2 == "س" ||
+//               beforeChar2 == "ش" ||
+//               beforeChar2 == "ص" ||
+//               beforeChar2 == "ض" ||
+//               beforeChar2 == "ط" ||
+//               beforeChar2 == "ظ" ||
+//               beforeChar2 == "ع" ||
+//               beforeChar2 == "غ" ||
+//               beforeChar2 == "ف" ||
+//               beforeChar2 == "ق" ||
+//               beforeChar2 == "ك" ||
+//               beforeChar2 == "ل" ||
+//               beforeChar2 == "م" ||
+//               beforeChar2 == "ن" ||
+//               beforeChar2 == "ه" ||
+//               beforeChar2 == "و" ||
+//               beforeChar2 == "ي")) {
+//         return true;
+//       }
+//   }
+
   return false;
 }
 
@@ -578,6 +577,7 @@ bool madLin(String verse, int currentIndex) {
 
       if (currentIndex + 2 < verse.length) {
         String beforeChar = verse[currentIndex - 1];
+        String beforeChar2 = verse[currentIndex - 2];
         String nextChar = verse[currentIndex + 1];
 
         if ((forthLastChar == "ي" || forthLastChar == "و") &&
@@ -587,8 +587,8 @@ bool madLin(String verse, int currentIndex) {
         }
 
         if ((forthLastChar == sukun) &&
-            (nextChar == "ي" || nextChar == "و") &&
-            (beforeChar == fathah)) {
+            (beforeChar == "ي" || beforeChar == "و") &&
+            (beforeChar2 == fathah)) {
           return true;
         }
       }
@@ -608,54 +608,12 @@ bool madLin(String verse, int currentIndex) {
             (beforeChar == fathah)) {
           return true;
         }
+        
+
       }
     }
   }
 
-  return false;
-}
-
-bool madLin2(String verse, int currentIndex) {
-  if (currentIndex >= 5 && currentIndex < verse.length - 4) {
-    String currentCharacter = verse[currentIndex];
-    String beforeChar = verse[currentIndex - 1];
-    String beforeChar2 = verse[currentIndex - 2];
-    // String beforeChar3 = verse[currentIndex - 3];
-    // String beforeChar4 = verse[currentIndex - 4];
-    String nextCharacter = verse[currentIndex + 1];
-    String nextCharacter3 = verse[currentIndex + 3];
-    String nextCharacter4 = verse[currentIndex + 4];
-
-    if ((currentCharacter == sukun) &&
-        (beforeChar == "ي" || beforeChar == "و") &&
-        (beforeChar2 == fathah)) {
-      return true;
-    }
-
-    if ((currentCharacter == "ي" || currentCharacter == "و") &&
-        (nextCharacter == sukun) &&
-        (beforeChar == fathah)) {
-      return true;
-    }
-
-    if ((currentCharacter == "ي") &&
-        (nextCharacter == sukun) &&
-        (nextCharacter4 == wakafJaiz)) {
-      return true;
-    }
-
-    if ((currentCharacter == sukun) &&
-        (beforeChar == "ي") &&
-        (nextCharacter3 == wakafJaiz)) {
-      return true;
-    }
-
-    // if ((currentCharacter == wakafJaiz) &&
-    //     (beforeChar3 == sukun) &&
-    //     (beforeChar4 == "ي")) {
-    //   return true;
-    // }
-  }
   return false;
 }
 
@@ -664,7 +622,7 @@ bool madLin2(String verse, int currentIndex) {
 ////////////////
 
 bool madSilahQasirah(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
+  if (currentIndex >= 4 && currentIndex < verse.length - 3) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];

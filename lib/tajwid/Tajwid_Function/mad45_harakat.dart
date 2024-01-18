@@ -3,6 +3,108 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Function/baris_huruf.dart';
 /// MAD 4-5 HARAKAT ///
 ////////////////
 
+////////////////
+/// MAD ARIDH LISSUKUN
+////////////////
+
+bool madAridhLissukun4Harakat(String verse, int currentIndex) {
+  if (verse.length != 3) {
+    if (currentIndex == verse.length - 3) {
+      String thirdLastChar = verse[currentIndex];
+
+      if (currentIndex + 2 < verse.length) {
+        String beforeChar = verse[currentIndex - 1];
+
+        if ((thirdLastChar == "ي") && (beforeChar == kasrah)) {
+          return true;
+        }
+
+        if ((thirdLastChar == "و") && (beforeChar == dhammah)) {
+          return true;
+        }
+
+        if ((thirdLastChar == "ا") && (beforeChar == fathah)) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+////////////////
+/// MAD LIN ///
+////////////////
+
+bool madLin4Harakat(String verse, int currentIndex) {
+  if (verse.length != 3) {
+    if (currentIndex == verse.length - 3) {
+      String thirdLastChar = verse[currentIndex];
+
+      if (currentIndex + 2 < verse.length) {
+        String beforeChar = verse[currentIndex - 1];
+        String beforeChar2 = verse[currentIndex - 2];
+
+        if ((thirdLastChar == sukun) &&
+            (beforeChar == "ي" || beforeChar == "و") &&
+            (beforeChar2 == fathah)) {
+          return true;
+        }
+      }
+    }
+  }
+
+  if (verse.length != 4) {
+    if (currentIndex == verse.length - 4) {
+      String forthLastChar = verse[currentIndex];
+
+      if (currentIndex + 2 < verse.length) {
+        String beforeChar = verse[currentIndex - 1];
+        String beforeChar2 = verse[currentIndex - 2];
+        String nextChar = verse[currentIndex + 1];
+
+        if ((forthLastChar == "ي" || forthLastChar == "و") &&
+            (nextChar == sukun) &&
+            (beforeChar == fathah)) {
+          return true;
+        }
+
+        if ((forthLastChar == sukun) &&
+            (beforeChar == "ي" || beforeChar == "و") &&
+            (beforeChar2 == fathah)) {
+          return true;
+        }
+      }
+    }
+  }
+
+  if (verse.length != 5) {
+    if (currentIndex == verse.length - 5) {
+      String fifthLastChar = verse[currentIndex];
+
+      if (currentIndex + 2 < verse.length) {
+        String beforeChar = verse[currentIndex - 1];
+        String nextChar = verse[currentIndex + 1];
+
+        if ((fifthLastChar == "ي" || fifthLastChar == "و") &&
+            (nextChar == sukun) &&
+            (beforeChar == fathah)) {
+          return true;
+        }
+        
+
+      }
+    }
+  }
+
+  return false;
+}
+
+////////////////
+/// MAD JAIZ MUNFASIL ///
+////////////////
+
+
 bool madJaizMunfasil(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
     String currentCharacter = verse[currentIndex];
@@ -101,7 +203,9 @@ bool madJaizMunfasil3(String verse, int currentIndex) {
   return false;
 }
 
-///////////////////////////////////////////////////////////////////////////////
+////////////////
+/// MAD WAIB MUTASSIL ///
+////////////////
 
 bool madWajibMuttasil(String verse, int currentIndex) {
   if (currentIndex >= 4 && currentIndex < verse.length) {
@@ -318,7 +422,10 @@ bool madWajibMuttasil5(String verse, int currentIndex) {
   return false;
 }
 
-/////////////////////////////////////////////////////////////////
+////////////////
+/// MAD SILAH TAWILAH ///
+////////////////
+
 
 bool madSilahTawilah(String verse, int currentIndex) {
   if (currentIndex >= 3 && currentIndex < verse.length) {

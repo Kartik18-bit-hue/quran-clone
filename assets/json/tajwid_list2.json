@@ -144,11 +144,11 @@
       "malay":"Mad Aridh berlaku apabila Mad Asli bertemu dengan sukun sementara disebabkan oleh waqaf atau berhenti.",
       "harakat": "2,4,6 harakat",
       "image": {
-        "path": "assets/images/sukun.png",
-        "width": 140,
-        "height": 100
+        "path": "assets/images/madAridh.png",
+        "width": 150,
+        "height": 90
       },
-      "exampleAyat": "AL-BAQARAH (2) : 4"
+      "exampleAyat": "AL-FATIHAH (1) : 3"
     },
 
     {

@@ -18,6 +18,8 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham_bighunnah.dar
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/akhbar.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/kubra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/sughra.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/madAridh.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_Silah_qasirah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_asli.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_iwad.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_lin.dart';
@@ -39,7 +41,7 @@ import '../tajwid/Tajwid_Details/iqlab/iqlab.dart';
 import '../tajwid/Tajwid_Details/mad2_harakat/mad2Harakat.dart';
 import '../tajwid/Tajwid_Details/mad4_5Harakat.dart';
 import '../tajwid/Tajwid_Details/Qalqalah/qalqalah.dart';
-import '../tajwid/Tajwid_Details/hukum_Ra/thickRa.dart';
+import '../tajwid/Tajwid_Details/hukum_Ra/thickThinRa.dart';
 import 'arabic_numbers.dart';
 import 'language_page.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -88,7 +90,6 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   String? imagePath; // Change to nullable
   double imageWidth = 0; // Initialize to 0
   double imageHeight = 0; // Initialize to 0
- 
 
   bool isAllSwitchesOn = false; //all Tajwid Function
   void toggleAllSwitches(bool value) {
@@ -297,14 +298,19 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isHarakat2DetectedInVerse &&
           madAridhLissukun(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isMadInVerse &&
+          madAridhLissukun4Harakat(verse, currentIndex)) {
+        return Colors.green;
       } else if (isHarakat2DetectedInVerse && madIwad(verse, currentIndex)) {
         return Colors.orange;
-      } 
+      }
       // else if (isHarakat2DetectedInVerse && madIwad2(verse, currentIndex)) {
       //   return Colors.orange;
-      // } 
+      // }
       else if (isHarakat2DetectedInVerse && madLin(verse, currentIndex)) {
         return Colors.orange;
+      } else if (isMadInVerse && madLin4Harakat(verse, currentIndex)) {
+        return Colors.green;
       } else if (isHarakat2DetectedInVerse && madAsli4(verse, currentIndex)) {
         return Colors.orange;
       } else if (isHarakat2DetectedInVerse && madAsli5(verse, currentIndex)) {
@@ -362,15 +368,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isIdghamDetectedInVerse &&
           idghamBiGhunnah(verse, currentIndex)) {
         return Colors.yellow;
-      } else if (isQalqalahInVerse && qalqalahAkbarTengah(verse, currentIndex)) {
+      } else if (isQalqalahInVerse &&
+          qalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
-      }  
+      }
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 5) {
-       if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
-        return Colors.orange;
-      } else if (isHarakat2DetectedInVerse && madLin2(verse, currentIndex)) {
+      if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
         return Colors.orange;
       } 
     }
@@ -404,6 +409,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => madIwadBottomSheet(context);
       case 12:
         return () => madLinBottomSheet(context);
+      case 13:
+        return () => madSilahQasirahBottomSheet(context);
+      case 14:
+        return () => madAridhBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1295,102 +1304,179 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                             i,
                                           );
                                           VoidCallback infoCallback;
-
-                                         if (characterColor == Colors.blue && 
-                                            raTebal(verse['text'] as String, i)) {                                       
-                                              infoCallback = getInfoCallback(1, context);
-                                              infoCallback(); // Invoke the callback
+                                          
+                                          //Hukum Ra
+                                          if (characterColor == Colors.blue &&
+                                              raTebal(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(1, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.blue &&
-                                            nipisRa(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(2, context);
-                                              infoCallback(); // Invoke the callback
+                                              nipisRa(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(2, context);
+                                            infoCallback(); // Invoke the callback
                                           }
+
+                                          //Iqlab
                                           if (characterColor == Colors.purple &&
-                                            iqlabCharacter(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(3, context);
-                                              infoCallback(); // Invoke the callback
-                                          } 
+                                              iqlabCharacter(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(3, context);
+                                            infoCallback(); // Invoke the callback
+                                          }
+
+                                          //Ikhfa
                                           if (characterColor == Colors.indigo) {
-                                              infoCallback = getInfoCallback(4, context);
-                                              infoCallback(); // Invoke the callback
+                                            infoCallback =
+                                                getInfoCallback(4, context);
+                                            infoCallback(); // Invoke the callback
+                                          }
+
+                                          //Idgham
+                                          if (characterColor == Colors.yellow &&
+                                              idghamBiGhunnah(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(5, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.yellow &&
-                                            idghamBiGhunnah(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(5, context);
-                                              infoCallback(); // Invoke the callback
+                                              idghamBilaghunnah(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(6, context);
+                                            infoCallback(); // Invoke the callback
                                           }
-                                          if (characterColor == Colors.yellow &&
-                                            idghamBilaghunnah(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(6, context);
-                                              infoCallback(); // Invoke the callback
+
+                                          //Qalqalah
+                                          if (characterColor == Colors.pink &&
+                                              qalqalahSughra(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(7, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.pink &&
-                                            qalqalahSughra(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(7, context);
-                                              infoCallback(); // Invoke the callback
+                                              qalqalahKubra(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(8, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.pink &&
-                                            qalqalahKubra(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(8, context);
-                                              infoCallback(); // Invoke the callback
+                                              qalqalahAkbar(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(9, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.pink &&
-                                            qalqalahAkbar(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(9, context);
-                                              infoCallback(); // Invoke the callback
+                                              qalqalahAkbarTengah(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(9, context);
+                                            infoCallback(); // Invoke the callback
                                           }
-                                          if (characterColor == Colors.pink &&
-                                            qalqalahAkbarTengah(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(9, context);
-                                              infoCallback(); // Invoke the callback
+
+                                          //Mad 2 Harakat
+                                          if (characterColor == Colors.orange &&
+                                              madAsli(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madAsli2(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli2(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madAsli3(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli3(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madAsli4(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli4(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madAsli5(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli5(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madAsli6(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(10, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madAsli6(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(10, context);
-                                              infoCallback(); // Invoke the callback
+                                              madIwad(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(11, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madIwad(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(11, context);
-                                              infoCallback(); // Invoke the callback
+                                              madLin(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(12, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madLin(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(12, context);
-                                              infoCallback(); // Invoke the callback
+                                              madSilahQasirah(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(13, context);
+                                            infoCallback(); // Invoke the callback
                                           }
                                           if (characterColor == Colors.orange &&
-                                            madLin2(verse['text'] as String, i)) {
-                                              infoCallback = getInfoCallback(12, context);
-                                              infoCallback(); // Invoke the callback
+                                              madSilahQasirah2(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(13, context);
+                                            infoCallback(); // Invoke the callback
                                           }
-                                                 
+                                          if (characterColor == Colors.orange &&
+                                              madAridhLissukun(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(14, context);
+                                            infoCallback(); // Invoke the callback
+                                          }
+
+                                          //Mad 4/5/6 Harakat
+                                          if (characterColor == Colors.green &&
+                                              madLin4Harakat(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(12, context);
+                                            infoCallback(); // Invoke the callback
+                                          }                                       
+                                          if (characterColor == Colors.green &&
+                                              madAridhLissukun4Harakat(
+                                                  verse['text'] as String, i)) {
+                                            infoCallback =
+                                                getInfoCallback(14, context);
+                                            infoCallback(); // Invoke the callback
+                                          }
                                         },
                                     ),
                                 ],
@@ -1818,6 +1904,48 @@ void madLinBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad_Lin(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madSilahQasirahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: madSilah_Qasirah(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madAridhBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: madAridhLilSukun(),
         ),
       );
     },

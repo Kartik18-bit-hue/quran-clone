@@ -41,7 +41,7 @@ class _mad4_5HarakatState extends State<mad4_5Harakat> {
     final List<dynamic> jsonData = json.decode(jsonString);
 
     // Filter the list to include only the desired IDs (25, 26, 27)
-    final desiredIds = [11, 12, 21];
+    final desiredIds = [11, 12, 13, 15, 21];
     surahData = jsonData.cast<Map<String, dynamic>>().where((data) {
       return desiredIds.contains(data['id']);
     }).toList();
