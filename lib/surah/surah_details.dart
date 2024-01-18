@@ -16,6 +16,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/hukum_Ra/thickRa_tarqiq.dar
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham_bighunnah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_jaiz_munfasil.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_wajib_muttasil.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/akhbar.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/kubra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/sughra.dart';
@@ -418,6 +419,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => madAridhBottomSheet(context);
       case 15:
         return () => madJaizBottomSheet(context);
+      case 16:
+        return () => madWajibBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1422,7 +1425,18 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                                 madJaizMunfasil3(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(15, context);
                                               infoCallback(); // Invoke the callback
-                                            }
+                                            }  
+                                          }
+
+                                          if (characterColor == Colors.green) {
+                                            if (madWajibMuttasil(verse['text'] as String, i) ||
+                                                madWajibMuttasil2(verse['text'] as String, i) ||
+                                                madWajibMuttasil3(verse['text'] as String, i) ||
+                                                madWajibMuttasil4(verse['text'] as String, i) ||
+                                                madWajibMuttasil5(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(16, context);
+                                              infoCallback(); // Invoke the callback
+                                            }  
                                           }
                                         },
                                     ),
@@ -1914,6 +1928,27 @@ void madJaizBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad_jaizMunfasil(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madWajibBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_wajibMuttasil(),
         ),
       );
     },
