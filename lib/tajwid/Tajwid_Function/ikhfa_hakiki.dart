@@ -119,6 +119,8 @@ bool ikhfaHakiki(String verse, int currentIndex) {
 }
 
 bool ikhfaHakiki2(String verse, int currentIndex) {
+
+
   if (verse.length != 3) {
     if (currentIndex < verse.length && currentIndex == 2) {
       String thirdFirstChar = verse[currentIndex];
@@ -129,7 +131,33 @@ bool ikhfaHakiki2(String verse, int currentIndex) {
 
         if ((thirdFirstChar == "ن") &&
             (nextCharacter == " ") &&
-            (nextCharacter2 == "ش")) {
+            (nextCharacter2 == "ب" ||
+                nextCharacter2 == "ت" ||
+                nextCharacter2 == "ث" ||
+                nextCharacter2 == "ج" ||
+                nextCharacter2 == "ح" ||
+                nextCharacter2 == "خ" ||
+                nextCharacter2 == "د" ||
+                nextCharacter2 == "ذ" ||
+                nextCharacter2 == "ر" ||
+                nextCharacter2 == "ز" ||
+                nextCharacter2 == "س" ||
+                nextCharacter2 == "ش" ||
+                nextCharacter2 == "ص" ||
+                nextCharacter2 == "ض" ||
+                nextCharacter2 == "ط" ||
+                nextCharacter2 == "ظ" ||
+                nextCharacter2 == "ع" ||
+                nextCharacter2 == "غ" ||
+                nextCharacter2 == "ف" ||
+                nextCharacter2 == "ق" ||
+                nextCharacter2 == "ك" ||
+                nextCharacter2 == "ل" ||
+                nextCharacter2 == "م" ||
+                nextCharacter2 == "ن" ||
+                nextCharacter2 == "ه" ||
+                nextCharacter2 == "و" ||
+                nextCharacter2 == "ي")) {
           return true;
         }
       }
