@@ -16,6 +16,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/hukum_Ra/thickRa_tarqiq.dar
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/idgham/idgham_bighunnah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_jaiz_munfasil.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_silah_tawilah.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad4_5harakat/mad_wajib_muttasil.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/akhbar.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/qalqalah/kubra.dart';
@@ -335,15 +336,11 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return Colors.green;
       } else if (isMadInVerse && madSilahTawilah(verse, currentIndex)) {
         return Colors.green;
-      } else if (isMadInVerse && madSilahTawilah2(verse, currentIndex)) {
-        return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madJaizMunfasil2(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madJaizMunfasil3(verse, currentIndex)) {
-        return Colors.green;
-      } else if (isMadInVerse && madWajibMuttasil3(verse, currentIndex)) {
         return Colors.green;
       } else if (isHarakat2DetectedInVerse &&
           madSilahQasirah(verse, currentIndex)) {
@@ -359,9 +356,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
-      if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
-        return Colors.green;
-      } else if (isIqlabDetectedInVerse &&
+      if (isIqlabDetectedInVerse &&
           iqlabCharacter(verse, currentIndex)) {
         return Colors.purple;
       } else if (isIdghamDetectedInVerse &&
@@ -373,6 +368,10 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       } else if (isQalqalahInVerse &&
           qalqalahAkbarTengah(verse, currentIndex)) {
         return Colors.pink;
+      } else if (isMadInVerse && madWajibMuttasil3(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && madSilahTawilah2(verse, currentIndex)) {
+        return Colors.green;
       }
     }
 
@@ -380,6 +379,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
         return Colors.orange;
       } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
+        return Colors.green;
+      } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
       }
     }
@@ -421,6 +422,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => madJaizBottomSheet(context);
       case 16:
         return () => madWajibBottomSheet(context);
+      case 17:
+        return () => madSilahBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1438,6 +1441,14 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                               infoCallback(); // Invoke the callback
                                             }  
                                           }
+
+                                          if (characterColor == Colors.green) {
+                                            if (madSilahTawilah(verse['text'] as String, i) ||
+                                                madSilahTawilah2(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(17, context);
+                                              infoCallback(); // Invoke the callback
+                                            }  
+                                          }
                                         },
                                     ),
                                 ],
@@ -1954,3 +1965,25 @@ void madWajibBottomSheet(BuildContext context) {
     },
   );
 }
+
+//bottom Sheet
+void madSilahBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_silahTawilah(),
+        ),
+      );
+    },
+  );
+}
+

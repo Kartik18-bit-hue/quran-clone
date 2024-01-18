@@ -205,11 +205,11 @@ bool madJaizMunfasil3(String verse, int currentIndex) {
 }
 
 ////////////////
-/// MAD WAIB MUTASSIL ///
+/// MAD WAJIB MUTASSIL ///
 ////////////////
 
 bool madWajibMuttasil(String verse, int currentIndex) {
-  if (currentIndex >= 4 && currentIndex < verse.length) {
+  if (currentIndex >= 5 && currentIndex < verse.length - 4) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];
@@ -346,14 +346,14 @@ bool madWajibMuttasil2(String verse, int currentIndex) {
 }
 
 bool madWajibMuttasil3(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
+  if (currentIndex >= 4 && currentIndex < verse.length - 3) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];
-    String nextCharacter3 = verse[currentIndex + 3];
 
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];
+    String beforeChar3 = verse[currentIndex - 3];
 
     if ((currentCharacter == "ا") &&
         (nextCharacter == harakat) &&
@@ -369,25 +369,14 @@ bool madWajibMuttasil3(String verse, int currentIndex) {
       return true;
     }
 
-    if ((currentCharacter == "ا") &&
-        (nextCharacter == harakat) &&
-        (nextCharacter2 == " ") &&
-        (nextCharacter3 == "ء" ||
-            nextCharacter3 == "أ" ||
-            nextCharacter3 == "ﺇ") &&
-        beforeChar == fathah) {
+     if ((currentCharacter == "ء") &&
+        (beforeChar == harakat) &&
+        beforeChar2 == "ا" &&
+        beforeChar3 == fathah) {
       return true;
     }
 
-    if ((currentCharacter == harakat) &&
-        (nextCharacter == " ") &&
-        (nextCharacter2 == "ء" ||
-            nextCharacter2 == "أ" ||
-            nextCharacter2 == "ﺇ") &&
-        beforeChar == "ا" &&
-        beforeChar2 == fathah) {
-      return true;
-    }
+
   }
   return false;
 }
@@ -451,7 +440,7 @@ bool madSilahTawilah(String verse, int currentIndex) {
 }
 
 bool madSilahTawilah2(String verse, int currentIndex) {
-  if (currentIndex >= 3 && currentIndex < verse.length) {
+  if (currentIndex >= 4 && currentIndex < verse.length - 3) {
     String currentCharacter = verse[currentIndex];
     String nextCharacter = verse[currentIndex + 1];
     String nextCharacter2 = verse[currentIndex + 2];

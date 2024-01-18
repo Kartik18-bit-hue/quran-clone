@@ -16,13 +16,10 @@ const septenaryColor =Color.fromARGB(255, 247, 167, 118); //Light Brown
 // Surah List
 // 1. Background Color Line : 96
 // 2. Search Bar Background Line : 118 (fill Color)
-// 3.
 
 // Surah Detail
 // 1. Card background Quran Line : 598 (Card Color)
-// 2.
 // Deep Brown      : Color(0xff9c6644);
 // Half Dark Brown : Color(0xffA47A69);
 // light Brown     : Color(0xffC9A479);
 // List of Surah Background Color(0xffE9E0D8);
-//try push from mira

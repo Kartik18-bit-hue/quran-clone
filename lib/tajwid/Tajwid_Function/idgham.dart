@@ -1,10 +1,4 @@
-const String fathah = "\u064E"; //baris atas
-const String kasrah = "\u0650"; //baris bawah
-const String dhammah = "\u064F"; //baris depan
-const String syaddah = "\u0651"; //syaddah @ sabdu
-const String tanwinBawah = "\u064D"; //baris bawah (tanwin)
-const String tanwinDepan = "\u064C"; //baris depan (tanwin)
-const String tanwinAtas = "\u064B"; //baris atas (tanwin)
+import 'package:quran_tajweed3/tajwid/Tajwid_Function/baris_huruf.dart';
 
 ////////////////////////////
 /// IDGHAM BILAGHUNNAH ///

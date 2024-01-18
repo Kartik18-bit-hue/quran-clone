@@ -52,5 +52,5 @@ bool nipisRa(String verse, int currentIndex) {
     }
 
   }
-  return false; // Return the updated value
+  return false;
 }
