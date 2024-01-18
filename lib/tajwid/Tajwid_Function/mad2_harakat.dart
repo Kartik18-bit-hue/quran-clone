@@ -616,7 +616,7 @@ bool madLin(String verse, int currentIndex) {
 }
 
 bool madLin2(String verse, int currentIndex) {
-  if (currentIndex >= 4 && currentIndex < verse.length) {
+  if (currentIndex >= 5 && currentIndex < verse.length - 4) {
     String currentCharacter = verse[currentIndex];
     String beforeChar = verse[currentIndex - 1];
     String beforeChar2 = verse[currentIndex - 2];

@@ -20,6 +20,7 @@ import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/kubra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/Qalqalah/sughra.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_asli.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_iwad.dart';
+import 'package:quran_tajweed3/tajwid/Tajwid_Details/mad2_harakat/mad_lin.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/idgham.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/ikhfa_hakiki.dart';
 import 'package:quran_tajweed3/tajwid/Tajwid_Function/iqlab.dart';
@@ -348,9 +349,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
     }
 
     if (currentIndex >= 1 && currentIndex < verse.length - 4) {
-      if (isHarakat2DetectedInVerse && madLin2(verse, currentIndex)) {
-        return Colors.orange;
-      } else if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
+      if (isMadInVerse && madJaizMunfasil(verse, currentIndex)) {
         return Colors.green;
       } else if (isMadInVerse && madWajibMuttasil(verse, currentIndex)) {
         return Colors.green;
@@ -370,6 +369,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
 
     if (currentIndex >= 1 && currentIndex < verse.length - 5) {
        if (isHarakat2DetectedInVerse && madAsli(verse, currentIndex)) {
+        return Colors.orange;
+      } else if (isHarakat2DetectedInVerse && madLin2(verse, currentIndex)) {
         return Colors.orange;
       } 
     }
@@ -401,6 +402,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
         return () => madAsliBottomSheet(context);
       case 11:
         return () => madIwadBottomSheet(context);
+      case 12:
+        return () => madLinBottomSheet(context);
       default:
         return () {}; // Default case, an empty function
     }
@@ -1377,6 +1380,16 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                               infoCallback = getInfoCallback(11, context);
                                               infoCallback(); // Invoke the callback
                                           }
+                                          if (characterColor == Colors.orange &&
+                                            madLin(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(12, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
+                                          if (characterColor == Colors.orange &&
+                                            madLin2(verse['text'] as String, i)) {
+                                              infoCallback = getInfoCallback(12, context);
+                                              infoCallback(); // Invoke the callback
+                                          }
                                                  
                                         },
                                     ),
@@ -1784,6 +1797,27 @@ void madIwadBottomSheet(BuildContext context) {
           height: MediaQuery.of(context).size.height /
               1.5, // Set half of the screen height
           child: mad_iwad(),
+        ),
+      );
+    },
+  );
+}
+
+//bottom Sheet
+void madLinBottomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // Ensure it's scrollable
+    builder: (BuildContext context) {
+      return ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(30), // Adjust the radius as needed
+          topRight: Radius.circular(30),
+        ),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height /
+              1.5, // Set half of the screen height
+          child: mad_Lin(),
         ),
       );
     },
