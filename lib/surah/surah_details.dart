@@ -95,6 +95,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
   bool isIqlabDetectedInVerse = false;
   bool isIdghamDetectedInVerse = false;
   bool isIkhfaHakikiDetectedInVerse = false;
+  bool isTranslationVisible = false;
 
   bool isAllSwitchesOn = false; //all Tajwid Function
   void toggleAllSwitches(bool value) {
@@ -109,6 +110,12 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
       isIkhfaHakikiDetectedInVerse = value;
     });
   }
+  void toggleTranslationSwitch(bool value) {
+    setState(() {
+      isTranslationVisible = value;
+    });
+  }
+
 
   // Add a variable to track the current translation language
   late String currentTranslationLanguage;
@@ -775,6 +782,23 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
               //     ),
               //   ],
               // ),
+              // Translation toggle switch
+              SwitchListTile(
+                title: Text(
+                  isTranslationVisible
+                      ? AppLocalizations.of(context)!.translation
+                      : AppLocalizations.of(context)!.translation,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.normal,fontSize: 18
+                  ),
+                ),
+                value: isTranslationVisible,
+                onChanged: (value) {
+                  toggleTranslationSwitch(!isTranslationVisible);
+                },
+                activeColor: Colors.black,
+                inactiveThumbColor: Colors.grey[700],
+              ),
               SwitchListTile(
                 title: Text(
                   isAllSwitchesOn
@@ -979,7 +1003,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
             final verse = verses[index];
             final verseNumber = getArabicVerseNumber(
                 verse['verse']); // Arabic verse number retrieval
-            final verseText = '${verse['text']} ${('﴿$verseNumber﴾',)}';
+            final verseText = '${verse['text']} ${'ﳁ$verseNumberﳀ'}';
 
             bool iconMad2Harakat = false;
             bool iconMad4or5Harakat = false;
@@ -1282,7 +1306,8 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                           alignment: Alignment.centerRight,
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: RichText(
+                            child:
+                            RichText(
                               textAlign: TextAlign.right,
                               text: TextSpan(
                                 style: const TextStyle(
@@ -1310,7 +1335,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                             i,
                                           );
                                           VoidCallback infoCallback;
-                                          
+
                                           //Hukum Ra
                                           if (characterColor == Colors.blue &&
                                               raTebal(
@@ -1420,15 +1445,15 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                               madAridhLissukun4Harakat(verse['text'] as String, i)) {
                                             infoCallback = getInfoCallback(14, context);
                                             infoCallback(); // Invoke the callback
-                                          }                                       
-                                          
+                                          }
+
                                           if (characterColor == Colors.green) {
                                             if (madJaizMunfasil(verse['text'] as String, i) ||
                                                 madJaizMunfasil2(verse['text'] as String, i) ||
                                                 madJaizMunfasil3(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(15, context);
                                               infoCallback(); // Invoke the callback
-                                            }  
+                                            }
                                           }
 
                                           if (characterColor == Colors.green) {
@@ -1439,7 +1464,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                                 madWajibMuttasil5(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(16, context);
                                               infoCallback(); // Invoke the callback
-                                            }  
+                                            }
                                           }
 
                                           if (characterColor == Colors.green) {
@@ -1447,7 +1472,7 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                                                 madSilahTawilah2(verse['text'] as String, i)) {
                                               infoCallback = getInfoCallback(17, context);
                                               infoCallback(); // Invoke the callback
-                                            }  
+                                            }
                                           }
                                         },
                                     ),
@@ -1468,37 +1493,57 @@ class SurahDetailsScreenState extends State<SurahDetailsScreen> {
                           child: subtitle,
                         ),
                       ),
-                      if (translation1 != null && translation2 != null)
-                        Container(
-                          padding: const EdgeInsets.all(8.0),
-                          margin: const EdgeInsets.all(8.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                                10), // Adjust the radius as needed
-                            boxShadow: [
-                              BoxShadow(
-                                color: septenaryColor.withOpacity(0.6),
-                                spreadRadius: 4.5,
-                                blurRadius: 3,
-                                offset: const Offset(0, 3),
+                      if (isTranslationVisible && translation1 != null && translation2 != null)
+                        IntrinsicHeight(
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 8.0,
+                                vertical: 8.0), // Add horizontal margin for spacing
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors
+                                  .white, // Set the background color for the translation box
+                              boxShadow: [
+                                BoxShadow(
+                                  color: septenaryColor.withOpacity(0.5),
+                                  spreadRadius: 5,
+                                  blurRadius: 7,
+                                  offset: const Offset(0, 3),
+                                ),
+                              ],
+                            ),
+                            child: Container(
+                              width: double.infinity,
+                              height: double.infinity,
+                              padding: const EdgeInsets.all(8.0),
+                              decoration: BoxDecoration(
+                                color: const Color.fromARGB(255, 250, 200,
+                                    173), // Set the background color for the translation box
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: septenaryColor.withOpacity(0.6),
+                                    spreadRadius: 4.5,
+                                    blurRadius: 3,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                                borderRadius: BorderRadius.circular(10),
                               ),
-                            ],
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                currentTranslationLanguage != 'ms_MY'
-                                    ? translation1![index].text
-                                    : translation2![index].text,
-                                textAlign: TextAlign
-                                    .center, // Align the text at the center
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: senaryColor,
+                              child: Center(
+                                child: Text(
+                                  currentTranslationLanguage != 'ms_MY'
+                                      ? translation1![index].text
+                                      : translation2![index].text,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color:
+                                    senaryColor, // Match the color of Arabic text
+                                  ),
                                 ),
                               ),
-                            ],
+                            ),
                           ),
                         ),
                     ],
