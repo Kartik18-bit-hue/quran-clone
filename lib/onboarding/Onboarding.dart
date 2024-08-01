@@ -3,8 +3,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_onboarding_slider/flutter_onboarding_slider.dart';
 import 'package:lottie/lottie.dart';
 import 'package:quran_tajweed3/const.dart';
-import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
 import 'package:quran_tajweed3/navigation/navigation_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart'; // Import shared_preferences
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -41,7 +41,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (!isNewUser) {
       // User has already completed the onboarding, so navigate to another screen.
-      return const NavigationScreen(index: 0,);
+      return const NavigationScreen(
+        index: 0,
+      );
     }
 
     return MaterialApp(
@@ -58,7 +60,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => const NavigationScreen(index: 0,)));
+                    builder: (context) => const NavigationScreen(
+                          index: 0,
+                        )));
           },
           skipTextButton: Text(
             AppLocalizations.of(context)!.skip,
